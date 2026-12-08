@@ -99,8 +99,8 @@
   const MISI1_TANPA_LKPD = {
     judul: "Misi 1 • Kubus Satuan",
     langkah: [
-      { adegan: "satu", eksplorasi: true,
-        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus di atas alas. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Kalau sudah puas mengamati, mulai LKPD digital.",
+      { adegan: "asli", eksplorasi: true,
+        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Kalau sudah puas mengamati, mulai LKPD digital.",
         labelLanjut: "Mulai LKPD ➜" },
       { adegan: "satu", ulang: true,
         tanya: "<b>Pertanyaan 1 dari 3.</b> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
@@ -270,12 +270,8 @@
       const m = sheet.classList.toggle("mini");
       mini.textContent = m ? "Tampilkan ▴" : "Sembunyikan ▾";
     };
-    const x = el("button", "misi-mini", "✕");
-    x.type = "button";
-    x.setAttribute("aria-label", "Tutup misi");
-    x.style.marginLeft = "6px";
-    x.onclick = () => { const cb = st.opsi.onKeluar; tutup(); if (cb) cb(); };
-    kanan.append(mini, x);
+    // Tidak ada tombol ✕ di lembar misi: siswa keluar lewat tombol di bilah atas layar
+    kanan.append(mini);
     head.appendChild(kanan);
     sheet.appendChild(head);
     const bar = el("div", "misi-bar");

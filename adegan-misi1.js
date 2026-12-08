@@ -6,12 +6,16 @@
    y = 0, pelat tengah selebar ±2,05 sehingga muat kubus 2 × 2 × 2.
 
    Dipakai bersama oleh Studio 3D (index.html) dan Meja AR (meja-stabil.html).
-   Tahap: "satu" (1 kubus), "dua" (2 kubus), "delapan" (kubus besar 2×2×2).
+   Tahap: "asli" (objek Misi 1 asli + animasinya, untuk eksplorasi bebas),
+   "satu" (1 kubus), "dua" (2 kubus), "delapan" (kubus besar 2×2×2).
    ========================================================================= */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const ALAS_SRC = "./models/alas.glb?v=1";
+// Objek asli Misi 1 buatan Puguh (Blender) untuk tahap eksplorasi bebas
+const ASLI_SRC = "./models/m1_kubus.glb?v=3";
+const SKALA_ASLI = 0.9;         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
 const SISI = 0.96;              // sedikit lebih kecil dari 1 agar tiap kubus tetap terlihat terpisah
 const DURASI_GESER = 0.45;      // detik
 const DURASI_JATUH = 0.55;
@@ -119,12 +123,28 @@ export function buatAdeganMisi1() {
   label.add(lp, ll, lt);
   group.add(label);
 
-  const siap = new GLTFLoader().loadAsync(ALAS_SRC).then((gltf) => {
+  const wadahAlas = new THREE.Group();
+  group.add(wadahAlas);
+  const wadahAsli = new THREE.Group();
+  wadahAsli.visible = false;
+  group.add(wadahAsli);
+  let mixerAsli = null;
+
+  const loader = new GLTFLoader();
+  const siapAlas = loader.loadAsync(ALAS_SRC).then((gltf) => {
     const alas = gltf.scene;
     let jumlahMesh = 0;
     alas.traverse((o) => { if (o.isMesh) { jumlahMesh++; o.receiveShadow = true; } });
-    group.add(jumlahMesh ? alas : alasCadangan());
-  }).catch(() => { group.add(alasCadangan()); });
+    wadahAlas.add(jumlahMesh ? alas : alasCadangan());
+  }).catch(() => { wadahAlas.add(alasCadangan()); });
+  const siapAsli = loader.loadAsync(ASLI_SRC).then((gltf) => {
+    gltf.scene.scale.setScalar(SKALA_ASLI);
+    gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    wadahAsli.add(gltf.scene);
+    mixerAsli = new THREE.AnimationMixer(gltf.scene);
+    gltf.animations.forEach((c) => mixerAsli.clipAction(c).play());
+  }).catch(() => {});
+  const siap = Promise.all([siapAlas, siapAsli]).then(() => {});
 
   function tambahKubus() {
     const k = buatKubus();
@@ -139,6 +159,18 @@ export function buatAdeganMisi1() {
   }
 
   function setTahap(nama, langsung = false) {
+    const asli = nama === "asli" && wadahAsli.children.length > 0;
+    wadahAsli.visible = asli;
+    wadahAlas.visible = !asli;
+    if (asli) {
+      tahapIni = nama;
+      label.visible = false;
+      kubus.forEach((k) => { k.visible = false; });
+      animasi.splice(0).forEach((a) => a.res());
+      if (mixerAsli) mixerAsli.setTime(0);
+      return Promise.resolve();
+    }
+    if (nama === "asli") nama = "satu"; // objek asli gagal dimuat: pakai kubus satuan
     const susunan = SUSUNAN[nama];
     if (!susunan) return Promise.resolve();
     tahapIni = nama;
@@ -164,6 +196,7 @@ export function buatAdeganMisi1() {
 
   function update(dt) {
     waktu += dt;
+    if (mixerAsli && wadahAsli.visible) mixerAsli.update(dt);
     for (let i = animasi.length - 1; i >= 0; i--) {
       const a = animasi[i];
       if (waktu < a.mulai) continue;

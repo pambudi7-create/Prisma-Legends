@@ -69,7 +69,7 @@
     body.misi-aktif .ar-bottom { display: none !important; }
     body.mode-misi #model-row { display: none; }
   </style>
-  <script src="./misi.js?v=5"></script>
+  <script src="./misi.js?v=6"></script>
   <script type="importmap">
     {
       "imports": {
@@ -134,7 +134,7 @@
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-    import { buatAdeganMisi1 } from "./adegan-misi1.js?v=1";
+    import { buatAdeganMisi1 } from "./adegan-misi1.js?v=2";
 
     // Model & skala sama persis dengan Mode Meja di index.html (ukuran fisik ±17 cm)
     const MODEL_VERSION = "3";
@@ -250,7 +250,7 @@
         currentModel = adeganM1.group;
         currentModel.scale.setScalar(SKALA_ADEGAN);
         spinner.add(currentModel);
-        adeganM1.setTahap("satu", true);
+        adeganM1.setTahap("asli", true);
         setAnimJeda(false);
         tandaiGantiObjek();
         return;

@@ -29,7 +29,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=5"></script>
+  <script src="./misi.js?v=6"></script>
 
   <style>
     /* ===================================================================== */
@@ -5155,7 +5155,7 @@
       const THREE = await import("three");
       const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
-      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=1");
+      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=2");
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -5225,7 +5225,7 @@
           adegan: (nama) => adegan.setTahap(nama)
         },
         mulaiUlang() {
-          adegan.setTahap("satu", true);
+          adegan.setTahap("asli", true);
           camera.position.set(5.2, 4.4, 6.6);
           kontrol.target.set(0, 0.8, 0);
           nyala();
