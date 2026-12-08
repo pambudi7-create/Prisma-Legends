@@ -1,9 +1,17 @@
-const CACHE_NAME = "prisma-legends-v3.5";
+const CACHE_NAME = "prisma-legends-v3.6";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./misi.js?v=4",
+  "./meja-stabil.html",
+  "./misi.js?v=5",
+  "./adegan-misi1.js?v=1",
+  "./models/alas.glb?v=1",
+  "./vendor/three/three.module.min.js",
+  "./vendor/three/addons/loaders/GLTFLoader.js",
+  "./vendor/three/addons/controls/OrbitControls.js",
+  "./vendor/three/addons/environments/RoomEnvironment.js",
+  "./vendor/three/addons/utils/BufferGeometryUtils.js",
   "./icons/logo-prisma.png",
   "./fonts/Urbanist-var.woff2",
   "./fonts/Sora-var.woff2",

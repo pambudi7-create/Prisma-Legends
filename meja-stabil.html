@@ -60,12 +60,12 @@
     body.misi-aktif .ar-bottom { display: none !important; }
     body.mode-misi #model-row { display: none; }
   </style>
-  <script src="./misi.js?v=4"></script>
+  <script src="./misi.js?v=5"></script>
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/addons/"
       }
     }
   </script>
@@ -125,6 +125,7 @@
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+    import { buatAdeganMisi1 } from "./adegan-misi1.js?v=1";
 
     // Model & skala sama persis dengan Mode Meja di index.html (ukuran fisik ±17 cm)
     const MODEL_VERSION = "3";
@@ -217,12 +218,34 @@
     let currentClips = [];
     let userScale = 1;
 
+    // Misi 1 jalur Tanpa LKPD: alas arena + kubus satuan dari kode (objek berubah tiap pertanyaan)
+    const SKALA_ADEGAN = 0.04;    // 1 satuan ≈ 4 cm, alas ±23 cm
+    let adeganM1 = null;
+    const pakaiAdegan = (idx) => MODE_MISI && idx === 0;
+
     function loadModel(idx) {
+      if (pakaiAdegan(idx)) {
+        if (!adeganM1) adeganM1 = buatAdeganMisi1();
+        return adeganM1.siap;
+      }
       if (!cache[idx]) cache[idx] = loader.loadAsync(MODELS[idx].src);
       return cache[idx];
     }
 
     async function pasangModel(idx) {
+      if (pakaiAdegan(idx)) {
+        await loadModel(idx);
+        if (currentModel) spinner.remove(currentModel);
+        if (mixer) mixer.stopAllAction();
+        mixer = null; actions = []; currentClips = [];
+        currentModel = adeganM1.group;
+        currentModel.scale.setScalar(SKALA_ADEGAN);
+        spinner.add(currentModel);
+        adeganM1.setTahap("satu", true);
+        setAnimJeda(false);
+        tandaiGantiObjek();
+        return;
+      }
       const gltf = await loadModel(idx);
       if (currentModel) spinner.remove(currentModel);
       if (mixer) mixer.stopAllAction();
@@ -388,10 +411,14 @@
 
     // ---------------- Misi LKPD digital di Meja AR ----------------
     function mulaiMisi() {
+      const m1 = pakaiAdegan(activeIdx) && adeganM1;
       Misi.mulai({
         idx: activeIdx,
         root: overlay,
-        player: Misi.pemutarMixer(() => mixer, () => currentClips),
+        misi: m1 ? Misi.MISI1_TANPA_LKPD : undefined,
+        player: m1
+          ? { putar: () => Promise.resolve(false), adegan: (nama) => adeganM1.setTahap(nama) }
+          : Misi.pemutarMixer(() => mixer, () => currentClips),
         onSelesai: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onKeluar: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onPushRank: () => { tujuanKeluar = "./index.html?pushRank=1"; if (session) session.end(); else kembaliKeAplikasi(); }
@@ -474,6 +501,7 @@
     renderer.setAnimationLoop((t, frame) => {
       const dt = clock.getDelta();
       if (mixer && !animJeda) mixer.update(dt);
+      if (adeganM1) adeganM1.update(dt);
       if (frame && refSpace) {
         // 1) Cari permukaan datar (hanya bidang horizontal seperti meja/lantai)
         lastHit = null;

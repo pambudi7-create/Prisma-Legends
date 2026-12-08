@@ -22,9 +22,14 @@
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
+  <!-- three.js lokal (vendor/three) untuk Studio 3D Misi 1: tetap jalan tanpa internet -->
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=4"></script>
+  <script src="./misi.js?v=5"></script>
 
   <style>
     /* ===================================================================== */
@@ -3624,6 +3629,17 @@
     @media (prefers-reduced-motion: reduce) {
       #misi-list .misi-item.aktif, #misi-list .misi-item.goyang, .misi-petunjuk.peringatan { animation: none; }
     }
+  
+    /* STUDIO 3D MISI 1 */
+    #screen-studio-m1 {
+      position: fixed; inset: 0; z-index: 300; width: 100vw; height: 100dvh;
+      background: radial-gradient(circle at 50% 30%, #2E1A72 0%, #120A2E 55%, #08050F 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    [data-theme="light"] #screen-studio-m1 { background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #E9E0FF 55%, #D6C8FA 100%); }
+    #studio-m1-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+    #studio-m1-muat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 700 14px var(--font-hud); pointer-events: none; }
+    body.misi-aktif #studio-m1-stage { padding-bottom: 0; }
   </style>
 </head>
 <body>
@@ -4124,6 +4140,19 @@
   <!-- ===================================================================== -->
   <!-- LAYAR MODE MEJA AR 360° & SURFACE TRACKING (MODEL-VIEWER ARCORE)      -->
   <!-- ===================================================================== -->
+  <!-- STUDIO 3D MISI 1 (Tanpa LKPD): alas arena + kubus satuan dari kode -->
+  <div id="screen-studio-m1" class="hidden">
+    <div class="table-ar-topbar">
+      <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(false)">⬅ Daftar Misi</button>
+      <div class="ar-pill" style="color:#fde047;">🧊 Studio 3D • Misi 1</div>
+      <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(true)" aria-label="Kembali ke beranda">🏠</button>
+    </div>
+    <div class="table-viewer-stage" id="studio-m1-stage">
+      <div class="table-gesture-hint">☝️ Geser: Putar • 🤏 Cubit: Perbesar</div>
+      <div id="studio-m1-muat">Memuat objek 3D...</div>
+    </div>
+  </div>
+
   <div id="screen-table-ar" class="hidden">
     <div class="table-ar-topbar">
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="kembaliKeScanLKPD()">⬅ Scan LKPD</button>
@@ -5057,7 +5086,7 @@
       document.getElementById("screen-table-ar").classList.add("hidden");
       document.getElementById("screen-misi").classList.remove("hidden");
       const tuntas = Misi.bacaTuntas();
-      const sub = ["Volume 1 kubus, 2 kubus, 4 kubus", "Lapisan demi lapisan menuju p × l × t", "Setengah balok, luas alas segitiga", "Tiga prisma segitiga jadi satu"];
+      const sub = ["Eksplorasi bebas, lalu 3 pertanyaan: 1, 2, dan 8 kubus", "Lapisan demi lapisan menuju p × l × t", "Setengah balok, luas alas segitiga", "Tiga prisma segitiga jadi satu"];
       // Peta misi berurutan: misi berikutnya terbuka setelah misi sebelumnya tuntas
       const GEMBOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Zm3 4a1.6 1.6 0 0 0-.8 3v2h1.6v-2a1.6 1.6 0 0 0-.8-3Z"/></svg>';
       document.getElementById("misi-list").innerHTML = Misi.DATA.map((m, i) => {
@@ -5092,6 +5121,119 @@
       return dukungARMejaStabil;
     }
 
+    // ---------- Studio 3D Misi 1 (three.js lokal, objek berubah tiap pertanyaan) ----------
+    let studioM1 = null;
+    async function mulaiStudioMisi1() {
+      sembunyikanSemuaLayar();
+      document.getElementById("screen-table-ar").classList.add("hidden");
+      document.getElementById("screen-studio-m1").classList.remove("hidden");
+      const muat = document.getElementById("studio-m1-muat");
+      muat.textContent = "Memuat objek 3D...";
+      try {
+        if (!studioM1) studioM1 = await buatStudioMisi1(document.getElementById("studio-m1-stage"));
+      } catch (e) {
+        console.error(e);
+        muat.textContent = "Objek 3D gagal dimuat. Muat ulang halaman lalu coba lagi.";
+        return;
+      }
+      muat.textContent = "";
+      studioM1.mulaiUlang();
+      Misi.mulai(Object.assign({ idx: 0, misi: Misi.MISI1_TANPA_LKPD, player: studioM1.player }, MISI_CALLBACK, {
+        onSelesai: () => keluarStudioMisi1(false),
+        onKeluar: () => {}
+      }));
+    }
+
+    function keluarStudioMisi1(keBeranda) {
+      Misi.tutup();
+      document.getElementById("screen-studio-m1").classList.add("hidden");
+      if (studioM1) studioM1.jeda();
+      if (keBeranda) pindahTab("beranda"); else bukaDaftarMisi();
+    }
+
+    async function buatStudioMisi1(wadah) {
+      const THREE = await import("three");
+      const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
+      const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=1");
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      wadah.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2a66, 0.7));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+      sun.position.set(3, 6, 4);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 });
+      scene.add(sun);
+
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      camera.position.set(5.2, 4.4, 6.6);
+      const kontrol = new OrbitControls(camera, renderer.domElement);
+      kontrol.target.set(0, 0.8, 0);
+      kontrol.enableDamping = true;
+      kontrol.enablePan = false;
+      kontrol.minDistance = 3; kontrol.maxDistance = 16;
+      kontrol.maxPolarAngle = Math.PI * 0.49;
+      kontrol.update();
+
+      const adegan = buatAdeganMisi1();
+      scene.add(adegan.group);
+      await adegan.siap;
+
+      // Saat lembar misi terbuka, objek digeser ke atas agar tidak tertutup
+      let geserY = 0;
+      function ukuran() {
+        const w = wadah.clientWidth || window.innerWidth, h = wadah.clientHeight || window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(ukuran).observe(wadah);
+      ukuran();
+
+      const jam = new THREE.Clock();
+      let jalan = false;
+      function loop() {
+        if (!jalan) return;
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.05, jam.getDelta());
+        adegan.update(dt);
+        const sheet = document.querySelector(".misi-sheet:not(.mini)");
+        const tinggi = sheet ? sheet.getBoundingClientRect().height : 0;
+        // Bagian layar yang tertutup lembar misi (0..0.65): objek digeser ke tengah sisa layar dan sedikit diperkecil
+        const target = Math.min(0.65, tinggi / Math.max(1, wadah.clientHeight));
+        geserY += (target - geserY) * 0.12;
+        camera.zoom = 1 - 0.5 * geserY;
+        camera.setViewOffset(wadah.clientWidth, wadah.clientHeight, 0, wadah.clientHeight * geserY * 0.5, wadah.clientWidth, wadah.clientHeight);
+        kontrol.update();
+        renderer.render(scene, camera);
+      }
+      function nyala() { if (!jalan) { jalan = true; jam.getDelta(); loop(); } }
+
+      return {
+        player: {
+          putar: () => Promise.resolve(false),
+          adegan: (nama) => adegan.setTahap(nama)
+        },
+        mulaiUlang() {
+          adegan.setTahap("satu", true);
+          camera.position.set(5.2, 4.4, 6.6);
+          kontrol.target.set(0, 0.8, 0);
+          nyala();
+        },
+        jeda() { jalan = false; }
+      };
+    }
+
     async function mulaiMisiTanpaLKPD(idx) {
       if (!Misi.terbuka(idx)) {
         const petunjuk = document.getElementById("misi-petunjuk");
@@ -5107,6 +5249,7 @@
         location.href = `./meja-stabil.html?m=${idx}&misi=1`;
         return;
       }
+      if (idx === 0) { mulaiStudioMisi1(); return; }
       mulaiMisiStudio(idx);
     }
 
