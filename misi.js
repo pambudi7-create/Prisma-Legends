@@ -149,38 +149,38 @@
 
   // ---------- Tampilan ----------
   const CSS = `
-  .misi-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;margin:0 auto;max-width:560px;
-    background:var(--card,#10282b);color:var(--text,#eaf4f1);border:1px solid var(--border,#1d4144);border-bottom:0;border-radius:20px 20px 0 0;
+  .misi-sheet{font-family:Urbanist,system-ui,sans-serif;position:fixed;left:0;right:0;bottom:0;z-index:2147483000;margin:0 auto;max-width:560px;
+    background:var(--card,#13224d);color:var(--text,#f1f5ff);border:1px solid var(--border,#263c7c);border-bottom:0;border-radius:28px 28px 0 0;
     padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-family:inherit;box-shadow:0 -10px 30px rgba(0,0,0,.35);
     max-height:62vh;overflow-y:auto;-webkit-tap-highlight-color:transparent}
   .misi-sheet *{box-sizing:border-box}
   .misi-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-  .misi-tag{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold-text,#a3e635);text-transform:uppercase}
-  .misi-mini{background:var(--surface-elevated,#183a3e);color:var(--muted,#8fb0ab);border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800}
-  .misi-bar{height:6px;border-radius:6px;background:var(--surface,#0c2124);margin-bottom:10px;overflow:hidden}
-  .misi-bar>i{display:block;height:100%;background:var(--accent,#a3e635);transition:width .3s}
+  .misi-tag{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold-text,#22d3ee);text-transform:uppercase}
+  .misi-mini{background:var(--surface-elevated,#1d3170);color:var(--muted,#9fb3e0);border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800}
+  .misi-bar{height:6px;border-radius:6px;background:var(--surface,#0e1a3f);margin-bottom:10px;overflow:hidden}
+  .misi-bar>i{display:block;height:100%;background:var(--accent,#22d3ee);transition:width .3s}
   .misi-teks{font-size:14.5px;line-height:1.5;margin:0 0 10px}
-  .misi-teks b{color:var(--gold-text,#a3e635)}
-  .misi-layar{min-height:46px;border:1px solid var(--border,#1d4144);border-radius:14px;background:var(--surface,#0c2124);padding:8px 12px;
+  .misi-teks b{color:var(--gold-text,#22d3ee)}
+  .misi-layar{min-height:46px;border:1px solid var(--border,#263c7c);border-radius:14px;background:var(--surface,#0e1a3f);padding:8px 12px;
     font-size:22px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-  .misi-layar.kosong{color:var(--muted,#8fb0ab);font-size:14px;font-weight:700}
+  .misi-layar.kosong{color:var(--muted,#9fb3e0);font-size:14px;font-weight:700}
   .misi-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-  .misi-pad button{border:0;border-radius:10px;padding:11px 0;font-size:18px;font-weight:900;background:var(--surface-elevated,#183a3e);color:var(--text,#eaf4f1)}
-  .misi-pad button.op{background:var(--surface,#0c2124);color:var(--gold-text,#a3e635);border:1px solid var(--border,#1d4144)}
-  .misi-pad button.hapus{background:var(--surface,#0c2124);color:var(--danger,#f87171);border:1px solid var(--border,#1d4144)}
+  .misi-pad button{border:0;border-radius:14px;padding:11px 0;font-size:18px;font-weight:900;background:var(--surface-elevated,#1d3170);color:var(--text,#f1f5ff)}
+  .misi-pad button.op{background:var(--surface,#0e1a3f);color:var(--gold-text,#22d3ee);border:1px solid var(--border,#263c7c)}
+  .misi-pad button.hapus{background:var(--surface,#0e1a3f);color:var(--danger,#fb7185);border:1px solid var(--border,#263c7c)}
   .misi-pad button:active{transform:scale(.96)}
   .misi-aksi{display:flex;gap:8px}
-  .misi-aksi button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:900}
-  .misi-btn-utama{background:var(--accent,#a3e635);color:var(--accent-ink,#0a1a1c)}
-  .misi-btn-dua{background:var(--surface-elevated,#183a3e);color:var(--text,#eaf4f1)}
+  .misi-aksi button{flex:1;border:0;border-radius:999px;padding:12px;font-size:15px;font-weight:900}
+  .misi-btn-utama{background:var(--accent,#22d3ee);color:var(--accent-ink,#061026)}
+  .misi-btn-dua{background:var(--surface-elevated,#1d3170);color:var(--text,#f1f5ff)}
   .misi-umpan{font-size:13px;line-height:1.45;margin-top:8px;padding:8px 10px;border-radius:10px;display:none}
   .misi-umpan.tampil{display:block}
-  .misi-umpan.ok{background:rgba(95,211,141,.14);color:var(--success,#5fd38d)}
-  .misi-umpan.no{background:rgba(248,113,113,.13);color:var(--danger,#f87171)}
-  .misi-umpan.info{background:var(--surface,#0c2124);color:var(--score-text,#7dd3c8)}
+  .misi-umpan.ok{background:rgba(95,211,141,.14);color:var(--success,#34d399)}
+  .misi-umpan.no{background:rgba(248,113,113,.13);color:var(--danger,#fb7185)}
+  .misi-umpan.info{background:var(--surface,#0e1a3f);color:var(--score-text,#67e8f9)}
   .misi-sheet.mini .misi-isi{display:none}
-  .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--score-text,#7dd3c8)}
-  .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#a3e635);animation:misiDenyut 1s infinite}
+  .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--score-text,#67e8f9)}
+  .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#22d3ee);animation:misiDenyut 1s infinite}
   @keyframes misiDenyut{50%{opacity:.25}}
   `;
 
@@ -387,6 +387,8 @@
   // ---------- Kemajuan (hanya di perangkat ini, tanpa nilai) ----------
   const KEY = "PRISMA_LEGENDS_MISI_TUNTAS";
   function bacaTuntas() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  // Misi berurutan: misi ke-idx terbuka bila misi sebelumnya sudah tuntas
+  function terbuka(idx) { return idx <= 0 || bacaTuntas().includes(idx - 1); }
   function simpanTuntas(idx) {
     const t = bacaTuntas();
     if (!t.includes(idx)) { t.push(idx); try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {} }
@@ -433,7 +435,7 @@
   }
 
   window.Misi = {
-    DATA: MISI, mulai, tutup, bacaTuntas,
+    DATA: MISI, mulai, tutup, bacaTuntas, terbuka,
     aktif: () => !!aktif,
     pemutarMixer, pemutarModelViewer,
     _uji: { kanonik, periksa, tokenDariTeks, nilaiAngka }

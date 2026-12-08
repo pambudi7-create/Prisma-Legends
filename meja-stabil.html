@@ -60,7 +60,7 @@
     body.misi-aktif .ar-bottom { display: none !important; }
     body.mode-misi #model-row { display: none; }
   </style>
-  <script src="./misi.js?v=2"></script>
+  <script src="./misi.js?v=4"></script>
   <script type="importmap">
     {
       "imports": {
@@ -398,6 +398,12 @@
       });
     }
     if (MODE_MISI) {
+      // Misi berurutan: misi yang masih terkunci dialihkan ke misi terbuka berikutnya
+      if (window.Misi && Misi.terbuka && !Misi.terbuka(activeIdx)) {
+        const t = Misi.bacaTuntas();
+        activeIdx = [0, 1, 2, 3].find((i) => !t.includes(i) && Misi.terbuka(i)) || 0;
+        tandaiPilihan(); tandaiGantiObjek();
+      }
       document.body.classList.add("mode-misi");
       const h1 = document.querySelector("#start-screen h1");
       if (h1 && window.Misi) h1.textContent = "📱 " + Misi.DATA[activeIdx].judul;
