@@ -3517,6 +3517,18 @@
     [data-theme="light"] .brand-word .bw-bot { color: var(--emas-3) !important; -webkit-text-fill-color: currentColor; background: none; }
     #screen-table-ar { background: radial-gradient(circle at 50% 30%, #2E1A72 0%, #120A2E 55%, #08050F 100%) !important; }
 
+    /* Bagian panjang dilipat, dibuka saat diketuk */
+    .pl-lipat summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; cursor: pointer; list-style: none; }
+    .pl-lipat summary::-webkit-details-marker { display: none; }
+    .pl-lipat summary .pl-h3 { margin: 0; }
+    .pl-lipat summary::after { content: ""; flex-shrink: 0; width: 9px; height: 9px; margin-right: 6px; border-right: 2.5px solid var(--gold-text); border-bottom: 2.5px solid var(--gold-text); transform: rotate(45deg); transition: transform 0.2s ease; }
+    .pl-lipat[open] summary { margin-bottom: 10px; }
+    .pl-lipat[open] summary::after { transform: rotate(225deg); }
+
+    /* Saat nama siswa tampil di header, nama aplikasi disusun dua baris agar tidak terpotong */
+    .app-bar:has(#pl-id-pill:not(.hidden)) .pl-brand { display: flex; flex-direction: column; font-size: 13px; line-height: 1.1; }
+    .app-bar:has(#pl-id-pill:not(.hidden)) .pl-brand span { margin: 0; }
+
     /* ===================================================================== */
     /* PETA MISI: misi berurutan dihubungkan jalur putus-putus berliku.      */
     /* Misi berikutnya terbuka setelah misi sebelumnya tuntas (gembok).      */
@@ -3657,7 +3669,7 @@
   <nav id="pl-nav" class="pl-nav" aria-label="Menu utama">
     <button type="button" data-tab="beranda" class="on" onclick="pindahTab('beranda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Beranda</button>
     <button type="button" data-tab="cptp" onclick="pindahTab('cptp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>CP &amp; TP</button>
-    <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Pengembang</button>
+    <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg>Tentang</button>
     <button type="button" data-tab="airef" onclick="pindahTab('airef')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>AI &amp; Ref.</button>
   </nav>
 
@@ -3746,21 +3758,23 @@
       <section class="pl-card">
         <div class="pl-h3">Identitas</div>
         <p class="pl-p">Matematika SMP kelas 8 · Fase D · Elemen Pengukuran dan Geometri · Tema: Volume Prisma</p>
-        <div class="pl-h3">Capaian Pembelajaran (CP)</div>
+      </section>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Capaian Pembelajaran (CP)</span></summary>
         <blockquote class="pl-quote">Menjelaskan cara untuk menentukan luas permukaan dan volume bangun ruang (prisma, tabung, bola, limas dan kerucut) dan menyelesaikan masalah yang terkait.</blockquote>
         <blockquote class="pl-quote">Membuat jaring-jaring bangun ruang (prisma, tabung, limas dan kerucut) dan membuat bangun ruang dari jaring-jaringnya.</blockquote>
         <p class="pl-small">Sumber: Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025.</p>
-      </section>
-      <section class="pl-card">
-        <div class="pl-h3">Tujuan Pembelajaran</div>
+      </details>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Tujuan Pembelajaran</span></summary>
         <ol class="pl-list">
           <li>Menjelaskan volume sebagai banyaknya kubus satuan yang mengisi bangun ruang.</li>
           <li>Menemukan sendiri cara menentukan volume balok, prisma segitiga, dan prisma segilima melalui pengamatan model 3D.</li>
           <li>Menggunakan cara tersebut untuk menyelesaikan masalah kontekstual tentang volume prisma.</li>
         </ol>
-      </section>
-      <section class="pl-card">
-        <div class="pl-h3">Indikator per misi</div>
+      </details>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Indikator per misi</span></summary>
         <ul class="pl-ind">
           <li><b>Misi 1</b><span>Menentukan volume susunan kubus satuan dengan membilang kubus satuan.</span></li>
           <li><b>Misi 2</b><span>Menyatakan banyak kubus satuan pada balok sebagai 3 × 4 × 3, lalu menyimpulkan V = p × l × t = luas alas × tinggi.</span></li>
@@ -3768,27 +3782,41 @@
           <li><b>Misi 4</b><span>Menunjukkan volume prisma segilima sebagai jumlah volume tiga prisma segitiga, lalu menyimpulkan V = luas alas × tinggi.</span></li>
           <li><b>Push Rank</b><span>Menerapkan rumus volume prisma untuk menyelesaikan soal kontekstual.</span></li>
         </ul>
-      </section>
+      </details>
     </div>
 
-    <!-- ===== TAB 3: PENGEMBANG ===== -->
+    <!-- ===== TAB 3: TENTANG APLIKASI ===== -->
     <div id="screen-dev" class="pl-tab hidden">
-      <p class="pl-kicker">Profil</p>
-      <h1 class="pl-h1">Pengembang</h1>
-      <section class="pl-card pl-person">
-        <div class="pl-ava">PS</div>
-        <div><b>Puguh Sri Pambudi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 6 Yogyakarta</span></div>
-      </section>
-      <section class="pl-card pl-person">
-        <div class="pl-ava">DP</div>
-        <div><b>Diana Prastiwi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 5 Yogyakarta</span></div>
+      <p class="pl-kicker">Tentang</p>
+      <h1 class="pl-h1">Tentang Aplikasi</h1>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Deskripsi</span></summary>
+        <p class="pl-p"><b>PRISMA LEGENDS</b> adalah aplikasi web pembelajaran volume prisma untuk siswa SMP kelas 8. Siswa mengamati bangun ruang tiga dimensi lewat Augmented Reality (AR), menyelesaikan 4 misi penemuan terbimbing secara berurutan, lalu menguji pemahamannya di kuis Push Rank.</p>
+        <p class="pl-p">Aplikasi ini bisa dipakai dengan atau tanpa LKPD cetak. Siswa tidak langsung diberi rumus, tetapi diajak menemukannya sendiri.</p>
+      </details>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Latar belakang aplikasi</span></summary>
+        <ul class="pl-ind">
+          <li><b>Konsep</b><span>Masih banyak guru mengajarkan volume prisma dengan ilustrasi luasan alas tipis yang disusun lapis demi lapis. Konsep ini keliru, karena bidang datar tidak punya tebal sehingga tidak bisa ditumpuk menjadi volume.</span></li>
+          <li><b>Media</b><span>Media AR biasanya berat. PRISMA LEGENDS ringan dan bahkan bisa diakses tanpa menginstal.</span></li>
+          <li><b>Semangat</b><span>Semangat siswa saat bermain game ingin dibawa ke pelajaran matematika.</span></li>
+        </ul>
+      </details>
+      <section class="pl-card">
+        <div class="pl-h3">Profil pengembang</div>
+        <div>
+          <div class="pl-person">
+            <div class="pl-ava">PS</div>
+            <div><b>Puguh Sri Pambudi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 6 Yogyakarta</span></div>
+          </div>
+          <div class="pl-person" style="margin-top:12px;">
+            <div class="pl-ava">DP</div>
+            <div><b>Diana Prastiwi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 5 Yogyakarta</span></div>
+          </div>
+        </div>
       </section>
       <section class="pl-card">
-        <div class="pl-h3">Latar belakang</div>
-        <p class="pl-p">Kedua pengembang adalah alumni Magister Pendidikan Matematika Universitas Negeri Yogyakarta (UNY) dan Program Pendidikan Profesi Guru (PPG) Universitas Sanata Dharma (USD).</p>
-        <div class="pl-h3">Tentang media</div>
-        <p class="pl-p">PRISMA LEGENDS adalah pengembangan dari <b>VOLAR – MTK Legend</b>, Juara 1 Lomba Media Pembelajaran Inovatif Universitas Sanata Dharma. Versi ini menambahkan LKPD digital berupa 4 misi penemuan terbimbing yang bisa dipakai dengan atau tanpa LKPD cetak.</p>
-        <div class="pl-h3">Kontak</div>
+        <div class="pl-h3">Kontak pengembang</div>
         <p class="pl-p">Email: puguh.sri2@guru.smp.belajar.id<br />Instagram &amp; TikTok: @puguh.pambudi_</p>
       </section>
     </div>
@@ -3800,12 +3828,13 @@
       <section class="pl-card">
         <div class="pl-h3">AI yang digunakan</div>
         <ul class="pl-list">
-          <li><b>Claude (Anthropic)</b>: membantu penulisan dan perbaikan kode aplikasi.</li>
-          <li><b>ChatGPT (OpenAI)</b>: membuat gambar 10 lencana rank Push Rank.</li>
-          <li><b>Gemini (Google)</b>: merancang ulang tampilan tema arena (CSS warna, kartu, dan efek).</li>
+          <li><b>Claude</b>: membantu menulis kode.</li>
+          <li><b>ChatGPT</b>: membuat gambar.</li>
+          <li><b>Gemini</b>: membantu mendesain tampilan.</li>
         </ul>
         <div class="pl-h3">Platform &amp; pustaka</div>
         <ul class="pl-list">
+          <li><b>Visual Studio Code</b>: menulis kode.</li>
           <li><b>MindAR</b> dan <b>A-Frame</b>: pelacakan marker AR di LKPD.</li>
           <li><b>Three.js (WebXR)</b>: mode Meja AR tanpa marker.</li>
           <li><b>Google model-viewer</b>: Studio 3D.</li>
@@ -3818,8 +3847,7 @@
         <div class="pl-h3">Referensi materi</div>
         <ul class="pl-list">
           <li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2025). <i>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran</i>. Kemendikdasmen.</li>
-          <!-- TODO(Puguh): lengkapi judul dan penerbit Bartol (1893), serta buku teks yang dipakai. -->
-          <li>Bartol (1893), tentang penyusunan volume prisma dari potongan prisma segitiga.</li>
+          <li>Bartol, W. C. (1893). <i>The Elements of Solid Geometry</i>.</li>
         </ul>
       </section>
     </div>
