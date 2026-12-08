@@ -92,6 +92,33 @@
     }
   ];
 
+  // ---------- Misi 1 jalur Tanpa LKPD (Studio 3D / Meja AR) ----------
+  // Isi baru, bukan salinan LKPD cetak. Eksplorasi bebas dulu, lalu 3 pertanyaan.
+  // Objek 3D ikut berubah tiap pertanyaan lewat player.adegan(nama).
+  // Jawaban salah cukup diberi tahu, siswa boleh mencoba lagi (tanpa petunjuk bertahap).
+  const MISI1_TANPA_LKPD = {
+    judul: "Misi 1 • Kubus Satuan",
+    langkah: [
+      { adegan: "asli", eksplorasi: true,
+        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Kalau sudah puas mengamati, mulai LKPD digital.",
+        labelLanjut: "Mulai LKPD ➜" },
+      { adegan: "satu", ulang: true,
+        tanya: "<b>Pertanyaan 1 dari 3.</b> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
+        terima: ["1"], cukupNilai: true, tombol: ANGKA,
+        benarTeks: "✅ Tepat! Volume 1 kubus satuan = <b>1 satuan volume</b>." },
+      { adegan: "dua", ulang: true,
+        tanya: "<b>Pertanyaan 2 dari 3.</b> Sekarang ada <b>2 kubus satuan</b>. Berapa volumenya?",
+        terima: ["2"], cukupNilai: true, tombol: ANGKA,
+        benarTeks: "✅ Tepat! 2 kubus satuan = <b>2 satuan volume</b>." },
+      { adegan: "delapan", ulang: true,
+        tanya: "<b>Pertanyaan 3 dari 3.</b> <b>8 kubus satuan</b> disusun menjadi 1 kubus besar. Berapa volume kubus besar ini?",
+        terima: ["8"], cukupNilai: true, tombol: ANGKA,
+        benarTeks: "✅ Tepat! Kubus besar ini volumenya <b>8 satuan volume</b>." },
+      { adegan: "delapan",
+        info: "<b>Temuanmu:</b> volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!" }
+    ]
+  };
+
   // ---------- Pemeriksa jawaban ----------
   const TAMPIL = { V1: "V₁", V2: "V₂", V3: "V₃", La1: "La₁", La2: "La₂", La3: "La₃" };
   const tampilToken = (t) => TAMPIL[t] || t;
@@ -208,7 +235,7 @@
     if (!document.getElementById("misi-css")) {
       const st = el("style"); st.id = "misi-css"; st.textContent = CSS; document.head.appendChild(st);
     }
-    const misi = MISI[opsi.idx];
+    const misi = opsi.misi || MISI[opsi.idx];
     const sheet = el("div", "misi-sheet");
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-label", misi.judul);
@@ -243,12 +270,8 @@
       const m = sheet.classList.toggle("mini");
       mini.textContent = m ? "Tampilkan ▴" : "Sembunyikan ▾";
     };
-    const x = el("button", "misi-mini", "✕");
-    x.type = "button";
-    x.setAttribute("aria-label", "Tutup misi");
-    x.style.marginLeft = "6px";
-    x.onclick = () => { const cb = st.opsi.onKeluar; tutup(); if (cb) cb(); };
-    kanan.append(mini, x);
+    // Tidak ada tombol ✕ di lembar misi: siswa keluar lewat tombol di bilah atas layar
+    kanan.append(mini);
     head.appendChild(kanan);
     sheet.appendChild(head);
     const bar = el("div", "misi-bar");
@@ -273,6 +296,9 @@
       tutup();
       if (cb) cb(idx);
       return;
+    }
+    if (l.adegan && st.opsi.player && st.opsi.player.adegan) {
+      try { st.opsi.player.adegan(l.adegan); } catch (e) {}
     }
     if (l.anim) return langkahAnim(st, l);
     if (l.tanya) return langkahTanya(st, l);
@@ -311,7 +337,7 @@
       aksi.appendChild(pr);
     }
     const b = el("button", l.akhir && st.opsi.onPushRank ? "misi-btn-dua" : "misi-btn-utama",
-      st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜");
+      l.labelLanjut || (st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜"));
     b.type = "button";
     b.onclick = () => lanjut(st);
     aksi.appendChild(b);
@@ -357,11 +383,13 @@
     function pesan(kelas, html) {
       umpan.className = `misi-umpan tampil ${kelas}`;
       umpan.innerHTML = html;
+      // Pastikan umpan balik terlihat walau lembar misi bergulir
+      try { umpan.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
     }
     cek.onclick = () => {
       const h = periksa(l, st.tokens);
       if (h.status === "benar") {
-        pesan("ok", "✅ Tepat sekali!");
+        pesan("ok", l.benarTeks || "✅ Tepat sekali!");
         pad.querySelectorAll("button").forEach((b) => (b.disabled = true));
         cek.textContent = "Lanjut ➜";
         cek.onclick = () => lanjut(st);
@@ -371,6 +399,11 @@
       if (h.status === "format") { pesan("info", "Jawabanmu belum lengkap. Pastikan tidak diawali atau diakhiri tanda × atau +."); return; }
       if (h.status === "nilaiSaja") { pesan("info", `Hasilnya memang ${l.nilai}! Sekarang tuliskan <b>cara menghitungnya</b> memakai tanda ×, tanpa membilang satu per satu.`); return; }
       st.salah += 1;
+      if (l.ulang) {
+        pesan("no", "❌ Belum tepat. Amati lagi objeknya, lalu coba lagi.");
+        st.tokens = []; gambar();
+        return;
+      }
       const p = l.petunjuk || [];
       if (st.salah <= p.length) {
         pesan("no", `Belum tepat. 💡 Petunjuk: ${p[st.salah - 1]}`);
@@ -435,7 +468,7 @@
   }
 
   window.Misi = {
-    DATA: MISI, mulai, tutup, bacaTuntas, terbuka,
+    DATA: MISI, MISI1_TANPA_LKPD, mulai, tutup, bacaTuntas, terbuka,
     aktif: () => !!aktif,
     pemutarMixer, pemutarModelViewer,
     _uji: { kanonik, periksa, tokenDariTeks, nilaiAngka }
