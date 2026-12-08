@@ -24,6 +24,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="./misi.js?v=1"></script>
 
   <style>
     /* ===================================================================== */
@@ -206,6 +207,28 @@
       animation: emblemFloat 3.2s ease-in-out infinite;
     }
 
+
+    /* ===== PRISMA LEGENDS: PILIHAN EKSPLORASI & DAFTAR MISI ===== */
+    body.misi-aktif .ar-bottom-stack, body.misi-aktif #table-panel, body.misi-aktif #table-model-switcher { display: none !important; }
+    .pilih-jalur { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
+    .jalur-btn { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 16px; padding: 14px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; font-family: inherit; }
+    .jalur-btn .ikon { font-size: 28px; line-height: 1; }
+    .jalur-btn b { display: block; font-size: 15px; margin-bottom: 3px; }
+    .jalur-btn span.ket { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .misi-list { display: flex; flex-direction: column; gap: 9px; }
+    .misi-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 16px; padding: 12px 14px; cursor: pointer; color: var(--text); font-family: inherit; text-align: left; width: 100%; }
+    .misi-item .no { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 900;
+      background: var(--primary); color: #fff; flex-shrink: 0; }
+    .misi-item.tuntas .no { background: var(--success); }
+    .misi-item .ttl { font-weight: 800; font-size: 14px; }
+    .misi-item .sub { font-size: 12px; color: var(--muted); }
+    .mode-badge { font-size: 12px; font-weight: 800; color: var(--score-text); background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; line-height: 1.45; }
+    .btn-mulai-misi-ar { display: none; width: 100%; margin-top: 8px; border: 0; border-radius: 12px; padding: 11px;
+      font-weight: 900; font-size: 14px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1f1300; }
+    .btn-mulai-misi-ar.tampil { display: block; }
 
     /* ===== PRISMA LEGENDS: WORDMARK & KARTU HALAMAN AWAL (V2) ===== */
     .app-logo-gem { font-size: 22px; color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251,191,36,.6)); flex-shrink: 0; }
@@ -1196,6 +1219,25 @@
     </div>
   </div>
 
+
+  <!-- V2: PILIHAN JALUR EKSPLORASI (DENGAN / TANPA LKPD CETAK) -->
+  <div id="modal-jalur" class="modal-backdrop hidden" onclick="tutupPilihanEksplorasi()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="home-section-title" style="text-align:center;">🚀 Pilih Cara Eksplorasi</div>
+      <div class="pilih-jalur">
+        <button type="button" class="jalur-btn" onclick="pilihJalur('lkpd')">
+          <span class="ikon">📄</span>
+          <span><b>Dengan LKPD Cetak</b><span class="ket">Untuk di kelas. Scan marker pada LKPD, lalu misi muncul di atas kertasmu.</span></span>
+        </button>
+        <button type="button" class="jalur-btn" onclick="pilihJalur('tanpa')">
+          <span class="ikon">📱</span>
+          <span><b>Tanpa LKPD</b><span class="ket">Cukup HP. Bila HP mendukung ARCore, objek ditaruh di meja; bila tidak, tampil di Studio 3D.</span></span>
+        </button>
+      </div>
+      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="tutupPilihanEksplorasi()">Batal</button>
+    </div>
+  </div>
+
   <!-- APP BAR ATAS -->
   <div class="app-bar">
     <div class="app-title-container" onclick="kembaliKeBeranda()">
@@ -1227,14 +1269,14 @@
         </div>
 
         <!-- MENU UTAMA 1: KARTU HERO EKSPLORASI AR (LEBAR PENUH) -->
-        <button type="button" class="ar-hero-btn" onclick="bukaModeAR()">
+        <button type="button" class="ar-hero-btn" onclick="bukaPilihanEksplorasi()">
           <div class="ar-hero-left">
-            <div class="ar-mode-badge">🧊 MODE LKPD • 4 MARKER</div>
+            <div class="ar-mode-badge">🧊 4 MISI • DENGAN / TANPA LKPD</div>
             <div class="ar-hero-title">Eksplorasi AR 3D</div>
             <div class="ar-hero-desc">
-              Arahkan kameramu ke gambar marker pada LKPD untuk mengamati animasi prisma 3D secara nyata.
+              Amati animasi prisma 3D, jawab pertanyaan di tiap misi, dan temukan sendiri rumus volume prisma.
             </div>
-            <div class="ar-hero-cta">📷 MULAI SCAN AR ➔</div>
+            <div class="ar-hero-cta">🚀 MULAI EKSPLORASI ➔</div>
           </div>
           <div class="ar-hero-visual">🧊</div>
         </button>
@@ -1384,6 +1426,15 @@
           </div>
         </div>
       </div>
+    </div>
+
+
+    <!-- V2: DAFTAR 4 MISI (JALUR TANPA LKPD) -->
+    <div id="screen-misi" class="card hidden">
+      <div class="home-section-title">🧭 Pilih Misi</div>
+      <div class="mode-badge" id="misi-mode-badge">Memeriksa kemampuan HP...</div>
+      <div class="misi-list" id="misi-list"></div>
+      <button type="button" class="btn btn-secondary" style="width:100%; margin-top:12px;" onclick="kembaliKeBeranda()">⬅ Kembali ke Beranda</button>
     </div>
 
     <!-- 2. FORM IDENTITAS PUSH RANK (TANPA SSO) -->
@@ -1637,6 +1688,7 @@
           <h3 id="ar-info-title">Arahkan Kamera ke Marker 1 – 4 pada LKPD</h3>
           <p id="ar-info-desc">Letakkan LKPD mendatar di tempat terang dan posisikan marker di tengah layar. Arahkan HP miring 35°–60°, atau tekan tombol Lihat di Studio 3D / Meja di bawah untuk melihat bangun ruang dari samping.</p>
         </div>
+        <button type="button" id="btn-mulai-misi-ar" class="btn-mulai-misi-ar" onclick="mulaiMisiMarker()">▶ Mulai Misi</button>
         <button type="button" id="btn-open-table-ar" class="btn-table-mode-ar" onclick="bukaModeMejaDariAR()">
           📐 Lihat di Studio 3D / Meja
         </button>
@@ -2038,7 +2090,7 @@
     // 4. NAVIGASI LAYAR UTAMA, WEBAR MINDAR & MODE MEJA 360° (MODEL-VIEWER)
     // =========================================================================
     function sembunyikanSemuaLayar() {
-      ["screen-home", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
+      ["screen-home", "screen-misi", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById("bottom-bar").classList.add("hidden");
@@ -2169,6 +2221,7 @@
             this.actions = [];
             this.el.addEventListener("model-loaded", (e) => {
               const model = e.detail.model;
+              this.clips = model.animations || [];
               if (model.animations && model.animations.length > 0) {
                 this.mixer = new THREE.AnimationMixer(model);
                 this.actions = model.animations.map((clip) => {
@@ -2258,6 +2311,9 @@
 
           btnTable.classList.add("highlight-gold");
           btnTable.textContent = "📐 Lihat di Studio 3D / Meja";
+          const bm = document.getElementById("btn-mulai-misi-ar");
+          bm.textContent = `▶ Mulai ${Misi.DATA[i].judul}`;
+          bm.classList.add("tampil");
         });
         el.addEventListener("targetLost", () => {
           document.getElementById("ar-status-badge").textContent = "Mencari Marker LKPD...";
@@ -2379,11 +2435,13 @@
     })();
 
     function tutupModeAR() {
+      Misi.tutup();
       hentikanKameraMindAR();
       document.getElementById("screen-ar").classList.add("hidden");
     }
 
     function bukaModeMejaDariAR() {
+      Misi.tutup();
       hentikanKameraMindAR();
       document.getElementById("screen-ar").classList.add("hidden");
       document.getElementById("screen-table-ar").classList.remove("hidden");
@@ -2470,14 +2528,117 @@
       pilihModelMeja(idx);
     });
     function kembaliKeScanLKPD() {
+      Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
       bukaModeAR();
     }
 
     function tutupModeMejaKeBeranda() {
+      Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
       kembaliKeBeranda();
     }
+
+
+    // =========================================================================
+    // V2: JALUR EKSPLORASI & MISI LKPD DIGITAL (TANPA PENILAIAN)
+    // =========================================================================
+    function bukaPilihanEksplorasi() { document.getElementById("modal-jalur").classList.remove("hidden"); }
+    function tutupPilihanEksplorasi() { document.getElementById("modal-jalur").classList.add("hidden"); }
+
+    function pilihJalur(jalur) {
+      tutupPilihanEksplorasi();
+      if (jalur === "lkpd") {
+        document.getElementById("btn-mulai-misi-ar").classList.remove("tampil");
+        bukaModeAR();
+      } else {
+        bukaDaftarMisi();
+      }
+    }
+
+    function bukaDaftarMisi() {
+      sembunyikanSemuaLayar();
+      document.getElementById("screen-table-ar").classList.add("hidden");
+      document.getElementById("screen-misi").classList.remove("hidden");
+      const tuntas = Misi.bacaTuntas();
+      const sub = ["Volume 1 kubus, 2 kubus, 4 kubus", "Lapisan demi lapisan menuju p × l × t", "Setengah balok, luas alas segitiga", "Tiga prisma segitiga jadi satu"];
+      document.getElementById("misi-list").innerHTML = Misi.DATA.map((m, i) => `
+        <button type="button" class="misi-item${tuntas.includes(i) ? " tuntas" : ""}" onclick="mulaiMisiTanpaLKPD(${i})">
+          <span class="no">${tuntas.includes(i) ? "✓" : i + 1}</span>
+          <span><span class="ttl">${m.judul}</span><br /><span class="sub">${sub[i]}</span></span>
+        </button>`).join("");
+      perbaruiBadgeModeMisi();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function perbaruiBadgeModeMisi() {
+      const badge = document.getElementById("misi-mode-badge");
+      const ok = await cekDukunganMeja();
+      badge.textContent = ok
+        ? "📱 HP-mu mendukung ARCore: misi akan berjalan di Meja AR. Siapkan meja yang terang."
+        : "🧊 HP-mu belum mendukung ARCore: misi akan berjalan di Studio 3D. Geser untuk memutar, cubit untuk memperbesar.";
+    }
+
+    async function cekDukunganMeja() {
+      if (dukungARMejaStabil) return true;
+      if (!navigator.xr || !navigator.xr.isSessionSupported) return false;
+      try { dukungARMejaStabil = !!(await navigator.xr.isSessionSupported("immersive-ar")); } catch (e) {}
+      return dukungARMejaStabil;
+    }
+
+    async function mulaiMisiTanpaLKPD(idx) {
+      if (await cekDukunganMeja()) {
+        location.href = `./meja-stabil.html?m=${idx}&misi=1`;
+        return;
+      }
+      mulaiMisiStudio(idx);
+    }
+
+    const MISI_CALLBACK = {
+      onSelesai: () => bukaDaftarMisi(),
+      onKeluar: () => {},
+      onPushRank: () => { tutupModeMejaKeBeranda(); bukaFormPushRank(); }
+    };
+
+    function mulaiMisiStudio(idx) {
+      sembunyikanSemuaLayar();
+      document.getElementById("screen-ar").classList.add("hidden");
+      document.getElementById("screen-table-ar").classList.remove("hidden");
+      const viewer = document.getElementById("table-model-viewer");
+      const srcSama = viewer.getAttribute("src") === AR_MODELS[idx].src;
+      pilihModelMeja(idx);
+      const mulai = () => Misi.mulai(Object.assign({ idx, player: Misi.pemutarModelViewer(viewer) }, MISI_CALLBACK, {
+        onKeluar: () => { viewer.animationName = null; viewer.play(); }
+      }));
+      if (srcSama && viewer.loaded) mulai();
+      else viewer.addEventListener("load", mulai, { once: true });
+    }
+
+    function mulaiMisiMarker() {
+      const idx = activeArModelIndex;
+      const ent = document.querySelector(`#ar-container [smooth-anim][data-idx="${idx}"]`);
+      const komp = () => ent && ent.components && ent.components["smooth-anim"];
+      setAnimasiMarkerJeda(false);
+      Misi.mulai(Object.assign({
+        idx,
+        player: Misi.pemutarMixer(() => komp() && komp().mixer, () => komp() && komp().clips)
+      }, MISI_CALLBACK, {
+        onSelesai: () => {},
+        onPushRank: () => { tutupModeAR(); bukaFormPushRank(); }
+      }));
+    }
+
+    // Kembali dari Meja AR setelah misi (index.html?daftarMisi=1)
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      if (params.has("daftarMisi")) {
+        history.replaceState(null, "", location.pathname);
+        bukaDaftarMisi();
+      } else if (params.has("pushRank")) {
+        history.replaceState(null, "", location.pathname);
+        bukaFormPushRank();
+      }
+    });
 
     // =========================================================================
     // 5. LOGIKA KUIS PUSH RANK SISWA (KUNCI PER SOAL + ANTI-CURANG)
