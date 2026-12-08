@@ -56,6 +56,11 @@
     #scan-guide.ketemu #scan-text { color: #bbf7d0; }
     @keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   </style>
+  <style>
+    body.misi-aktif .ar-bottom { display: none !important; }
+    body.mode-misi #model-row { display: none; }
+  </style>
+  <script src="./misi.js?v=2"></script>
   <script type="importmap">
     {
       "imports": {
@@ -138,7 +143,11 @@
     const hintEl = $("ar-hint");
 
     // Kembali ke tampilan 3D di layar (index.html) dengan model yang sama
-    window.kembaliKeAplikasi = () => { location.href = `./index.html?meja=${activeIdx}`; };
+    const MODE_MISI = new URLSearchParams(location.search).has("misi");
+    let tujuanKeluar = null;
+    window.kembaliKeAplikasi = () => {
+      location.href = tujuanKeluar || (MODE_MISI ? "./index.html?daftarMisi=1" : `./index.html?meja=${activeIdx}`);
+    };
 
     let activeIdx = Math.min(3, Math.max(0, parseInt(new URLSearchParams(location.search).get("m") || "0", 10) || 0));
 
@@ -205,6 +214,7 @@
     let currentModel = null;
     let mixer = null;
     let actions = [];
+    let currentClips = [];
     let userScale = 1;
 
     function loadModel(idx) {
@@ -221,6 +231,7 @@
       currentModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
       spinner.add(currentModel);
       mixer = new THREE.AnimationMixer(currentModel);
+      currentClips = gltf.animations;
       actions = gltf.animations.map((clip) => mixer.clipAction(clip));
       actions.forEach((a) => a.reset().play());
       setAnimJeda(false);
@@ -372,6 +383,26 @@
       }
       hintEl.textContent = "🤏 Cubit = zoom • ☝️ Geser = putar • Taruh Ulang bila bergeser";
       ulangAnimasi();
+      if (MODE_MISI && !Misi.aktif()) mulaiMisi();
+    }
+
+    // ---------------- Misi LKPD digital di Meja AR ----------------
+    function mulaiMisi() {
+      Misi.mulai({
+        idx: activeIdx,
+        root: overlay,
+        player: Misi.pemutarMixer(() => mixer, () => currentClips),
+        onSelesai: () => { if (session) session.end(); else kembaliKeAplikasi(); },
+        onKeluar: () => { if (session) session.end(); else kembaliKeAplikasi(); },
+        onPushRank: () => { tujuanKeluar = "./index.html?pushRank=1"; if (session) session.end(); else kembaliKeAplikasi(); }
+      });
+    }
+    if (MODE_MISI) {
+      document.body.classList.add("mode-misi");
+      const h1 = document.querySelector("#start-screen h1");
+      if (h1 && window.Misi) h1.textContent = "📱 " + Misi.DATA[activeIdx].judul;
+      const kembali = document.querySelector("#start-screen .btn-link");
+      if (kembali) kembali.textContent = "⬅ Kembali ke daftar misi";
     }
 
     function onSessionEnd() {
@@ -412,12 +443,12 @@
     let pinchStart = 0, scaleStart = 1, dragX = null, yawStart = 0;
     const jarak = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     overlay.addEventListener("touchstart", (e) => {
-      if (!placed || e.target.closest("button")) { dragX = null; pinchStart = 0; return; }
+      if (!placed || e.target.closest("button, .misi-sheet")) { dragX = null; pinchStart = 0; return; }
       if (e.touches.length === 2) { pinchStart = jarak(e.touches); scaleStart = userScale; dragX = null; }
       else if (e.touches.length === 1) { dragX = e.touches[0].clientX; yawStart = spinner.rotation.y; }
     }, { passive: true });
     overlay.addEventListener("touchmove", (e) => {
-      if (!placed || e.target.closest("button")) return;
+      if (!placed || e.target.closest("button, .misi-sheet")) return;
       if (e.touches.length === 2 && pinchStart > 0) {
         userScale = THREE.MathUtils.clamp(scaleStart * jarak(e.touches) / pinchStart, 0.3, 4);
         spinner.scale.setScalar(userScale);

@@ -1,8 +1,11 @@
-const CACHE_NAME = "prisma-legends-v2.0";
+const CACHE_NAME = "prisma-legends-v2.2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./misi.js?v=2",
+  "./fonts/Inter-var.woff2",
+  "./fonts/BricolageGrotesque-800.woff2",
   "./ranks/warior.png",
   "./ranks/elite.png",
   "./ranks/master.png",

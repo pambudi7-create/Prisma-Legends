@@ -24,81 +24,99 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="./misi.js?v=2"></script>
 
   <style>
     /* ===================================================================== */
     /* SISTEM TEMA DARK & LIGHT MODE MODERN (ESPORTS EDITION)                */
     /* ===================================================================== */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(./fonts/BricolageGrotesque-800.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./fonts/Inter-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+    /* PRISMA LEGENDS: palet gelap hijau kebiruan + satu aksen hijau limau */
     :root, [data-theme="dark"] {
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --score-text: #38bdf8;
-      --bg: #070b14;
-      --bg-accent:
-        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 82% 8%, rgba(124, 58, 237, 0.22) 0%, transparent 50%),
-        radial-gradient(circle at 50% 100%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
-      --card: rgba(19, 28, 49, 0.92);
-      --surface: #0b1120;
-      --surface-elevated: #1e293b;
-      --border: #283655;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #f43f5e;
-      --gold: #fbbf24;
-      --gold-text: #fbbf24;
-      --star-empty: #334155;
-      --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.72);
-      --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
-      --header-bg: linear-gradient(135deg, #131136 0%, #241f66 55%, #312e81 100%);
-      --bottom-bar-bg: rgba(15, 23, 42, 0.95);
-      --victory-card-bg: radial-gradient(circle at 50% 24%, rgba(79, 70, 229, 0.3) 0%, #111827 60%, #090d16 100%);
-      --wing-bg: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
-      --hero-card-bg: linear-gradient(160deg, rgba(23, 33, 62, 0.96) 0%, rgba(11, 17, 32, 0.98) 100%);
-      --ar-banner-bg: linear-gradient(135deg, #0f2557 0%, #1d4ed8 55%, #0284c7 100%);
-      --push-card-bg: linear-gradient(155deg, rgba(88, 28, 135, 0.42) 0%, rgba(19, 28, 49, 0.95) 65%);
-      --info-card-bg: linear-gradient(155deg, rgba(14, 116, 144, 0.38) 0%, rgba(19, 28, 49, 0.95) 65%);
+      --primary: #1f5a5e;
+      --primary-dark: #163f42;
+      --score-text: #7dd3c8;
+      --accent: #a3e635;
+      --accent-ink: #0a1a1c;
+      --bg: #0a1a1c;
+      --bg-accent: radial-gradient(120% 50% at 50% 0%, #12343a 0%, rgba(10, 26, 28, 0) 70%);
+      --card: #10282b;
+      --surface: #0c2124;
+      --surface-elevated: #183a3e;
+      --border: #1d4144;
+      --text: #eaf4f1;
+      --muted: #8fb0ab;
+      --success: #5fd38d;
+      --warning: #f5b84b;
+      --danger: #f87171;
+      --gold: #a3e635;
+      --gold-text: #a3e635;
+      --star-empty: #284a4d;
+      --shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+      --shadow-sm: 0 3px 10px -4px rgba(0, 0, 0, 0.45);
+      --header-bg: #0a1a1c;
+      --bottom-bar-bg: #0f2427;
+      --victory-card-bg: #10282b;
+      --wing-bg: #10282b;
+      --hero-card-bg: #10282b;
+      --ar-banner-bg: #10282b;
+      --push-card-bg: #10282b;
+      --info-card-bg: #10282b;
     }
 
     [data-theme="light"] {
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --score-text: #2563eb;
-      --bg: #eef2f8;
-      --bg-accent:
-        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 82% 8%, rgba(99, 102, 241, 0.14) 0%, transparent 50%);
+      --primary: #1f5a5e;
+      --primary-dark: #163f42;
+      --score-text: #1b6b63;
+      --accent: #a3e635;
+      --accent-ink: #0a1a1c;
+      --bg: #eef4f2;
+      --bg-accent: radial-gradient(120% 50% at 50% 0%, #dcebe7 0%, rgba(238, 244, 242, 0) 70%);
       --card: #ffffff;
-      --surface: #f1f5f9;
-      --surface-elevated: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #64748b;
-      --success: #059669;
-      --warning: #d97706;
-      --danger: #e11d48;
-      --gold: #f59e0b;
-      --gold-text: #b45309;
-      --star-empty: #cbd5e1;
-      --shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.13);
-      --shadow-sm: 0 3px 8px -2px rgba(15, 23, 42, 0.08);
-      --header-bg: linear-gradient(135deg, #2e2a7c 0%, #4338ca 55%, #4f46e5 100%);
-      --bottom-bar-bg: rgba(255, 255, 255, 0.95);
-      --victory-card-bg: radial-gradient(circle at 50% 24%, rgba(99, 102, 241, 0.16) 0%, #ffffff 62%, #f8fafc 100%);
-      --wing-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
-      --hero-card-bg: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
-      --ar-banner-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
-      --push-card-bg: linear-gradient(155deg, #fffbeb 0%, #ffffff 70%);
-      --info-card-bg: linear-gradient(155deg, #ecfeff 0%, #ffffff 70%);
+      --surface: #f3f8f6;
+      --surface-elevated: #e3efec;
+      --border: #cfe0dc;
+      --text: #0e2426;
+      --muted: #5a7470;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --gold: #65a30d;
+      --gold-text: #3f6212;
+      --star-empty: #cfe0dc;
+      --shadow: 0 10px 24px -14px rgba(14, 36, 38, 0.25);
+      --shadow-sm: 0 3px 8px -4px rgba(14, 36, 38, 0.15);
+      --header-bg: #eef4f2;
+      --bottom-bar-bg: #ffffff;
+      --victory-card-bg: #ffffff;
+      --wing-bg: #ffffff;
+      --hero-card-bg: #ffffff;
+      --ar-banner-bg: #ffffff;
+      --push-card-bg: #ffffff;
+      --info-card-bg: #ffffff;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0; padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg);
       background-image: var(--bg-accent);
       background-attachment: fixed;
@@ -111,9 +129,9 @@
     /* APP BAR ATAS (LOGO UTUH TRANSPARAN)                                   */
     /* ===================================================================== */
     .app-bar {
-      position: sticky; top: 0; background: var(--header-bg); color: white;
-      padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;
-      z-index: 100; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); border-bottom: 2px solid #fbbf24;
+      position: sticky; top: 0; background: var(--header-bg); color: var(--text);
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      z-index: 100; border-bottom: 1px solid var(--border);
     }
 
     .app-title-container { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
@@ -206,6 +224,84 @@
       animation: emblemFloat 3.2s ease-in-out infinite;
     }
 
+
+
+    /* ===== PRISMA LEGENDS: KOMPONEN TAMPILAN BARU ===== */
+    .pl-brand { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; }
+    .pl-brand span { color: var(--gold-text); margin-left: 6px; }
+    .pl-ibtn { width: 38px; height: 38px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 16px; display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .pl-pill { display: flex; align-items: center; gap: 7px; max-width: 132px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px 4px 4px; color: var(--text); font: 700 12px Inter, sans-serif; cursor: pointer; }
+    .pl-pill .pl-ava-s { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 11px; flex-shrink: 0; }
+    .pl-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pl-kicker { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+    .pl-h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.06; letter-spacing: -0.6px; margin: 0 0 6px; color: var(--text); }
+    .pl-lead { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 14px; }
+    .pl-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+    .pl-card-grid { display: grid; grid-template-columns: 1fr 108px; gap: 8px; align-items: center; }
+    .pl-chip { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent-ink); background: var(--accent); border-radius: 6px; padding: 3px 7px; }
+    .pl-card-title { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; margin: 8px 0 4px; color: var(--text); }
+    .pl-card-desc { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0 0 12px; }
+    .pl-art { width: 108px; height: 108px; color: var(--text); }
+    .pl-art .f1 { fill: var(--surface-elevated); } .pl-art .f2 { fill: var(--border); } .pl-art .f3 { fill: var(--surface); }
+    .pl-art .hl { stroke: var(--gold); }
+    .pl-rank-box { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+    .pl-rank-box img { width: 92px; height: 92px; object-fit: contain; }
+    .pl-rank-box img.kosong { filter: grayscale(1); opacity: .35; }
+    .pl-rank-box b { font-size: 11.5px; color: var(--text); }
+    .pl-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .pl-muted { color: var(--muted); }
+    .pl-bar { height: 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .pl-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .4s; }
+    .pl-btn { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 13px; font: 800 14.5px Inter, sans-serif; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+    .pl-btn-alt { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
+    .pl-foot { text-align: center; font-size: 11px; color: var(--muted); margin: 6px 0 0; }
+    .pl-h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 10px; color: var(--text); }
+    .pl-h3 { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--gold-text); margin: 4px 0 8px; }
+    .pl-p, .pl-list, .pl-steps { font-size: 13.5px; line-height: 1.55; color: var(--text); margin: 0 0 12px; }
+    .pl-list, .pl-steps { padding-left: 18px; } .pl-list li, .pl-steps li { margin-bottom: 6px; }
+    .pl-small { font-size: 11.5px; color: var(--muted); margin: 0; }
+    .pl-quote { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--gold); background: var(--surface); border-radius: 0 12px 12px 0; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+    .pl-ind { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .pl-ind li { display: grid; grid-template-columns: 78px 1fr; gap: 8px; font-size: 13px; line-height: 1.45; color: var(--text); }
+    .pl-ind b { color: var(--gold-text); }
+    .pl-person { display: flex; align-items: center; gap: 14px; }
+    .pl-person b { display: block; font-size: 14.5px; color: var(--text); } .pl-person span { font-size: 12.5px; }
+    .pl-ava { width: 48px; height: 48px; border-radius: 16px; background: var(--surface-elevated); color: var(--gold-text); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+    .pl-guide { max-height: 86vh; overflow-y: auto; }
+    .pl-nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 516px; margin: 0 auto; z-index: 90;
+      background: var(--bottom-bar-bg); border: 1px solid var(--border); border-radius: 22px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px; box-shadow: var(--shadow); }
+    .pl-nav button { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; font: 700 10.5px Inter, sans-serif; color: var(--muted); padding: 8px 0; border-radius: 14px; cursor: pointer; }
+    .pl-nav button.on { background: var(--surface-elevated); color: var(--gold-text); }
+    .pl-nav svg { width: 22px; height: 22px; }
+    .pl-nav.hidden { display: none; }
+    .modal-box { background: var(--card) !important; border: 1px solid var(--border) !important; border-radius: 22px !important; }
+    .jalur-btn, .misi-item { background: var(--card); border-color: var(--border); border-radius: 18px; }
+    .jalur-btn:first-child { border-color: var(--gold); }
+    .misi-item .no { background: var(--surface-elevated); color: var(--gold-text); }
+    .misi-item.tuntas .no { background: var(--accent); color: var(--accent-ink); }
+    .card { border-radius: 22px; }
+
+    /* ===== PRISMA LEGENDS: PILIHAN EKSPLORASI & DAFTAR MISI ===== */
+    body.misi-aktif .ar-bottom-stack, body.misi-aktif #table-panel, body.misi-aktif #table-model-switcher { display: none !important; }
+    .pilih-jalur { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
+    .jalur-btn { text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 16px; padding: 14px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; font-family: inherit; }
+    .jalur-btn .ikon { font-size: 28px; line-height: 1; }
+    .jalur-btn b { display: block; font-size: 15px; margin-bottom: 3px; }
+    .jalur-btn span.ket { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .misi-list { display: flex; flex-direction: column; gap: 9px; }
+    .misi-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 16px; padding: 12px 14px; cursor: pointer; color: var(--text); font-family: inherit; text-align: left; width: 100%; }
+    .misi-item .no { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 900;
+      background: var(--primary); color: #fff; flex-shrink: 0; }
+    .misi-item.tuntas .no { background: var(--success); }
+    .misi-item .ttl { font-weight: 800; font-size: 14px; }
+    .misi-item .sub { font-size: 12px; color: var(--muted); }
+    .mode-badge { font-size: 12px; font-weight: 800; color: var(--score-text); background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; line-height: 1.45; }
+    .btn-mulai-misi-ar { display: none; width: 100%; margin-top: 8px; border: 0; border-radius: 12px; padding: 11px;
+      font-weight: 900; font-size: 14px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1f1300; }
+    .btn-mulai-misi-ar.tampil { display: block; }
 
     /* ===== PRISMA LEGENDS: WORDMARK & KARTU HALAMAN AWAL (V2) ===== */
     .app-logo-gem { font-size: 22px; color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251,191,36,.6)); flex-shrink: 0; }
@@ -419,10 +515,10 @@
       flex: 1; padding: 13px; border: none; border-radius: 12px;
       font-weight: 800; font-size: 14px; cursor: pointer; text-align: center; transition: all 0.2s;
     }
-    .btn-primary { background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%); color: white; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
     .btn-success { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: white; }
-    .btn-gold { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f172a; border: 1.5px solid #fde047; }
+    .btn-gold { background: var(--accent); color: var(--accent-ink); border: 0; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* ===================================================================== */
@@ -1111,7 +1207,28 @@
     .rank-delta-new { background: rgba(251, 191, 36, 0.2); color: var(--gold-text); }
 
     .hidden { display: none !important; }
-  </style>
+  
+    /* ===== PRISMA LEGENDS: PENYELARASAN LAYAR AR, STUDIO, & KUIS (DITARUH TERAKHIR) ===== */
+    .ar-pill, .ar-media-btn, .table-gesture-hint { background: rgba(10, 26, 28, 0.88); border: 1px solid #1d4144; color: #eaf4f1; box-shadow: none; }
+    .ar-media-btn.utama { border: 2px solid #a3e635; color: #a3e635; }
+    .ar-reset-btn { color: #a3e635; }
+    .ar-hud-bottom, .table-ar-bottom { background: rgba(16, 40, 43, 0.96); border: 1px solid #1d4144; border-radius: 20px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .ar-scaf-tag { background: #a3e635; color: #0a1a1c; border: 0; }
+    .ar-hud-bottom h3, .table-ar-bottom h3 { color: #eaf4f1; font-weight: 800; }
+    .ar-hud-bottom p, .table-ar-bottom p { color: #b9d0cb; }
+    .ar-panel-chev { color: #8fb0ab; }
+    .btn-table-mode-ar, .btn-table-mode-ar.highlight-gold { background: #183a3e; color: #eaf4f1; border: 1px solid #2a5a5e; box-shadow: none; }
+    .btn-mulai-misi-ar { background: #a3e635; color: #0a1a1c; }
+    #screen-table-ar { background: radial-gradient(120% 60% at 50% 20%, #12343a 0%, #0a1a1c 70%); }
+    .table-switch-pill { background: rgba(16, 40, 43, 0.9); border: 1px solid #1d4144; color: #8fb0ab; }
+    .table-switch-pill.active { background: #183a3e; border-color: #a3e635; color: #a3e635; box-shadow: none; }
+    .btn-table-ctrl { background: #183a3e; border: 1px solid #2a5a5e; color: #eaf4f1; }
+    .btn-arcore-place { background: #a3e635; color: #0a1a1c; border: 0; box-shadow: none; }
+    .brand-word .bw-top, [data-theme="light"] .brand-word .bw-top { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--text); text-shadow: none; }
+    .brand-word .bw-bot, [data-theme="light"] .brand-word .bw-bot { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--gold-text); text-shadow: none; margin-top: 0; }
+    .brand-word { flex-direction: row; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .brand-word .bw-sub { flex-basis: 100%; text-align: center; color: var(--muted); }
+</style>
 </head>
 <body>
 
@@ -1131,81 +1248,63 @@
 
   <!-- MODAL INFORMASI APLIKASI & PENGEMBANG (BEBAS BOCORAN RUMUS) -->
   <div id="modal-info" class="modal-backdrop hidden" onclick="tutupModalInfo()">
+    <div class="modal-box pl-guide" onclick="event.stopPropagation()">
+      <div class="pl-h2">Petunjuk Penggunaan</div>
+      <ol class="pl-steps">
+        <li><b>Tanpa akun.</b> Aplikasi langsung bisa dipakai. Nama, nomor absen, dan kelas hanya diminta saat masuk Push Rank, lalu tersimpan di HP ini. Juri atau tamu dapat memilih kelas <b>Tamu / Juri</b>.</li>
+        <li><b>Eksplorasi AR.</b> Pilih <b>Dengan LKPD</b> bila kamu punya LKPD cetak, lalu scan markernya. Pilih <b>Tanpa LKPD</b> bila hanya memakai HP: HP dengan ARCore akan menaruh objek di meja, HP lain menampilkannya di Studio 3D.</li>
+        <li><b>Kerjakan misi berurutan</b> dari Misi 1 sampai Misi 4. Amati animasinya, lalu jawab pertanyaan dengan tombol di layar. Ada petunjuk bila jawabanmu belum tepat. Misi tidak dinilai.</li>
+        <li><b>Push Rank.</b> Setelah menemukan rumusnya, uji pemahamanmu di kuis dan naikkan rank-mu.</li>
+        <li><b>Tombol ☀️/🌙</b> mengganti tema gelap dan terang.</li>
+      </ol>
+      <div class="pl-h3">Tips scan marker LKPD</div>
+      <ul class="pl-list">
+        <li>Cetak marker minimal 10 cm di kertas doff, letakkan rata di meja.</li>
+        <li>Gunakan ruangan terang dan jangan sampai bayangan HP menutupi marker.</li>
+        <li>Posisikan marker di tengah layar, HP miring sekitar 45°.</li>
+      </ul>
+      <div class="pl-h3">Untuk guru</div>
+      <p class="pl-p">Ketuk ikon 🔒 di sebelah nama aplikasi, lalu masukkan PIN Guru untuk membuka dasbor proyektor dan kelola soal.</p>
+      <button type="button" class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="tutupModalInfo()">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (TAB KONTEN LOMBA) -->
+  <nav id="pl-nav" class="pl-nav" aria-label="Menu utama">
+    <button type="button" data-tab="beranda" class="on" onclick="pindahTab('beranda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Beranda</button>
+    <button type="button" data-tab="cptp" onclick="pindahTab('cptp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>CP &amp; TP</button>
+    <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Pengembang</button>
+    <button type="button" data-tab="airef" onclick="pindahTab('airef')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>AI &amp; Ref.</button>
+  </nav>
+
+  <!-- V2: PILIHAN JALUR EKSPLORASI (DENGAN / TANPA LKPD CETAK) -->
+  <div id="modal-jalur" class="modal-backdrop hidden" onclick="tutupPilihanEksplorasi()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div style="text-align:center; margin-bottom:14px;">
-        <div class="brand-word"><span class="bw-top">PRISMA</span><span class="bw-bot">LEGENDS</span><span class="bw-sub">AR Volume Prisma • Kelas 8</span></div>
-        
-        <div style="font-size:12px; font-weight:700; color:var(--score-text);">Media Pembelajaran Matematika Berbasis Augmented Reality</div>
+      <div class="home-section-title" style="text-align:center;">🚀 Pilih Cara Eksplorasi</div>
+      <div class="pilih-jalur">
+        <button type="button" class="jalur-btn" onclick="pilihJalur('lkpd')">
+          <span class="ikon">📄</span>
+          <span><b>Dengan LKPD Cetak</b><span class="ket">Untuk di kelas. Scan marker pada LKPD, lalu misi muncul di atas kertasmu.</span></span>
+        </button>
+        <button type="button" class="jalur-btn" onclick="pilihJalur('tanpa')">
+          <span class="ikon">📱</span>
+          <span><b>Tanpa LKPD</b><span class="ket">Cukup HP. Bila HP mendukung ARCore, objek ditaruh di meja; bila tidak, tampil di Studio 3D.</span></span>
+        </button>
       </div>
-
-      <p style="font-size:13px; line-height:1.55; color:var(--text); margin-bottom:16px;">
-        <b>PRISMA LEGENDS</b> merupakan media pembelajaran matematika berbasis Augmented Reality (AR) yang mengajak peserta didik mengeksplorasi berbagai jenis prisma dan menemukan konsep volume secara mandiri melalui visualisasi 3D interaktif.
-      </p>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin-bottom:6px;">MENGAPA DIBUAT</div>
-      <p style="font-size:13px; line-height:1.55; color:var(--text); margin:0 0 14px 0;">
-        Volume prisma bukan soal menumpuk lapisan alas setipis mungkin sampai penuh. Mengacu pada Bartol (1893), volume prisma dibangun dari potongan prisma segitiga yang dijumlahkan. PRISMA LEGENDS menghadirkan pengalaman menemukan dan membuktikan konsep tersebut melalui AR 3D, bukan sekadar menghafal.
-      </p>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin-bottom:6px;">KEUNGGULAN</div>
-      <ul style="font-size:13px; line-height:1.55; color:var(--text); margin:0 0 12px 0; padding-left:18px;">
-        <li><b>Belajar lewat penemuan.</b> Animasi 3D dan pertanyaan pemantik mengarahkan siswa membangun pemahamannya sendiri.</li>
-        <li><b>Media 3 dimensi.</b> Bangun ruang tampil nyata di atas LKPD dan di meja, dapat diputar serta diperbesar dari berbagai sisi.</li>
-        <li><b>Belajar yang seru dan kompetitif.</b> Kuis Push Rank mendorong siswa bersaing dengan kelas lain dan terus naik peringkat.</li>
-      </ul>
-      <p style="font-size:13px; line-height:1.5; color:var(--score-text); font-weight:700; font-style:italic; text-align:center; margin:0 0 16px 0;">
-        Temukan konsepnya, bukan menghafalnya.
-      </p>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin-bottom:8px;">PENGEMBANG</div>
-      <div class="dev-profile-card">
-        <div style="font-weight:900; font-size:14px; color:var(--text);">Puguh Sri Pambudi, M.Pd., Gr.</div>
-        <div style="font-size:12px; color:var(--muted);">Guru Matematika • SMP Negeri 6 Yogyakarta</div>
-      </div>
-      <div class="dev-profile-card">
-        <div style="font-weight:900; font-size:14px; color:var(--text);">Diana Prastiwi, M.Pd., Gr.</div>
-        <div style="font-size:12px; color:var(--muted);">Guru Matematika • SMP Negeri 5 Yogyakarta</div>
-      </div>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin:12px 0 6px 0;">LATAR BELAKANG AKADEMIK</div>
-      <p style="font-size:12.5px; line-height:1.5; color:var(--muted); margin:0 0 12px 0;">
-        Kedua pengembang merupakan alumni Magister Pendidikan Matematika Universitas Negeri Yogyakarta (UNY) dan alumni Program Pendidikan Profesi Guru (PPG) Universitas Sanata Dharma (USD).
-      </p>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin-bottom:6px;">PANDUAN CETAK &amp; SCAN MARKER</div>
-      <ul style="font-size:12.5px; line-height:1.55; color:var(--muted); margin:0 0 12px 0; padding-left:18px;">
-        <li>Cetak marker minimal <b>10 cm</b> di kertas <b>doff</b> (tidak mengkilap).</li>
-        <li>Letakkan LKPD <b>rata di meja</b>, jangan dilipat atau melengkung.</li>
-        <li>Gunakan <b>ruangan yang terang</b> dan hindari bayangan HP menutupi marker.</li>
-        <li>Saat scan, <b>posisikan marker di tengah layar</b> agar objek pas menempel di atas marker.</li>
-        <li><b>Jangan scan dari layar</b> laptop/HP lain: pantulan dan kedipan layar membuat objek goyang.</li>
-        <li>Di HP yang mendukung ARCore, buka <b>Taruh di Meja</b> lalu tekan <b>📱 Taruh di Meja</b> agar objek terkunci stabil di meja.</li>
-      </ul>
-
-      <div style="font-size:11.5px; font-weight:900; color:var(--gold-text); letter-spacing:0.6px; margin-bottom:6px;">KONTAK</div>
-      <div style="font-size:12.5px; color:var(--text); line-height:1.6; margin-bottom:14px;">
-        <div>📧 Email: <b>puguh.sri2@guru.smp.belajar.id</b></div>
-        <div>📱 Instagram &amp; TikTok: <b>@puguh.pambudi_</b></div>
-      </div>
-
-      <div style="text-align:center; font-size:11px; color:var(--muted); margin-bottom:12px;">
-        © 2026 PRISMA LEGENDS
-      </div>
-
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="tutupModalInfo()">Tutup Informasi</button>
+      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="tutupPilihanEksplorasi()">Batal</button>
     </div>
   </div>
 
   <!-- APP BAR ATAS -->
   <div class="app-bar">
-    <div class="app-title-container" onclick="kembaliKeBeranda()">
-      <span class="app-logo-gem" aria-hidden="true">◆</span>
-      <div class="app-title">PRISMA LEGENDS</div>
-      <span class="btn-lock-secret" onclick="event.stopPropagation(); bukaModalGuru();" title="Mode Proyektor & Guru">🔒</span>
+    <div class="app-title-container" onclick="pindahTab('beranda')">
+      <div class="pl-brand">PRISMA<span>LEGENDS</span></div>
+      <span class="btn-lock-secret" onclick="event.stopPropagation(); bukaModalGuru();" title="Mode Guru" aria-label="Mode Guru">🔒</span>
     </div>
     <div class="app-bar-actions">
-      <button type="button" class="btn-icon-bar" onclick="bukaModalInfo()" title="Informasi Aplikasi & Pengembang">ℹ️</button>
-      <button type="button" id="btn-theme-toggle" class="btn-icon-bar" onclick="toggleThemeMode()" title="Ganti Tema Dark/Light">☀️</button>
+      <button type="button" id="pl-id-pill" class="pl-pill hidden" onclick="bukaFormPushRank()"></button>
+      <button type="button" id="btn-theme-toggle" class="pl-ibtn" onclick="toggleThemeMode()" title="Ganti tema gelap/terang" aria-label="Ganti tema">☀️</button>
+      <button type="button" class="pl-ibtn" onclick="bukaModalInfo()" title="Petunjuk penggunaan" aria-label="Petunjuk penggunaan"><b>i</b></button>
       <button type="button" id="btn-top-exit" class="btn-exit-top hidden" onclick="konfirmasiKeluarKuis()">Keluar</button>
     </div>
   </div>
@@ -1216,174 +1315,132 @@
   <div class="main-container" id="main-app-container">
 
     <!-- 1. LAYAR BERANDA GAYA GAME LOBBY (OPSI A: 3 MENU UTAMA) -->
-    <div id="screen-home">
-      <div class="lobby-hero-card">
-        <div class="hero-emblem-wrap">
-          <div class="brand-word bw-hero"><span class="bw-top">PRISMA</span><span class="bw-bot">LEGENDS</span><span class="bw-sub">AR Volume Prisma • Kelas 8</span></div>
-          <div class="hero-tagline">⚡ Interactive 3D AR Learning Arena</div>
-          <div class="hero-subtitle">
-            Jelajahi bangun ruang prisma 3D di atas LKPD-mu, temukan konsep volumenya secara mandiri, dan kejar rank tertinggi!
-          </div>
-        </div>
+    <!-- ===== TAB 1: BERANDA ===== -->
+    <div id="screen-home" class="pl-tab">
+      <p class="pl-kicker">Matematika kelas 8 · Volume prisma</p>
+      <h1 class="pl-h1">Temukan rumusnya, lalu buktikan di arena.</h1>
+      <p class="pl-lead">Tujuan: menemukan sendiri cara menghitung volume prisma dan memakainya untuk memecahkan masalah.</p>
 
-        <!-- MENU UTAMA 1: KARTU HERO EKSPLORASI AR (LEBAR PENUH) -->
-        <button type="button" class="ar-hero-btn" onclick="bukaModeAR()">
-          <div class="ar-hero-left">
-            <div class="ar-mode-badge">🧊 MODE LKPD • 4 MARKER</div>
-            <div class="ar-hero-title">Eksplorasi AR 3D</div>
-            <div class="ar-hero-desc">
-              Arahkan kameramu ke gambar marker pada LKPD untuk mengamati animasi prisma 3D secara nyata.
-            </div>
-            <div class="ar-hero-cta">📷 MULAI SCAN AR ➔</div>
-          </div>
-          <div class="ar-hero-visual">🧊</div>
-        </button>
-
-        <!-- MENU UTAMA 2 & 3: PUSH RANK MTK + INFORMASI APLIKASI -->
-        <div class="lobby-sub-grid">
-          <button type="button" class="sub-menu-card sub-card-push" onclick="bukaFormPushRank()">
-            <div>
-              <div class="sub-icon-badge" style="background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.45);">⚔️</div>
-              <div class="sub-title">Push Rank MTK</div>
-              <div class="sub-desc">Uji pemahamanmu di arena kuis &amp; raih gelar Immortal Geometri!</div>
-            </div>
-            <div class="sub-link-pill" style="color: var(--gold-text);">MASUK ARENA ➔</div>
-          </button>
-
-          <button type="button" class="sub-menu-card sub-card-info" onclick="bukaModalInfo()">
-            <div>
-              <div class="sub-icon-badge" style="background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);">📘</div>
-              <div class="sub-title">Info Aplikasi</div>
-              <div class="sub-desc">Tentang media PRISMA LEGENDS, profil pengembang &amp; kontak.</div>
-            </div>
-            <div class="sub-link-pill" style="color: var(--score-text);">LIHAT PROFIL ➔</div>
-          </button>
-        </div>
-
-        <div style="text-align:center; font-size:11px; color:var(--muted); margin-top:15px;">
-          © 2026 PRISMA LEGENDS • SMPN 6 &amp; SMPN 5 Yogyakarta
-        </div>
-      </div>
-
-
-      <!-- V2: IDENTITAS & PETUNJUK MASUK (SESUAI JUKNIS BETC 2026) -->
-      <div class="card" id="card-identitas">
-        <div class="home-section-title">🪪 Identitas &amp; Petunjuk Masuk</div>
-        <div class="id-hint">
-          <b>Tanpa akun dan tanpa kata sandi.</b> Cukup isi nama, nomor absen, dan kelas, lalu tekan <b>Simpan Identitas</b>.
-          Identitas tersimpan di perangkat ini dan otomatis dipakai di Push Rank.
-          Juri atau tamu dapat memilih kelas <b>Tamu / Juri</b>.
-          <br />Guru: ketuk ikon <b>🔒</b> di pojok kiri atas, lalu masukkan PIN Guru untuk membuka dasbor proyektor.
-        </div>
-        <label><b>Nama Lengkap</b></label>
-        <input type="text" id="home-nama" class="input-field" placeholder="Ketik nama lengkapmu..." autocomplete="name" />
-        <div class="id-row">
+      <section class="pl-card">
+        <div class="pl-card-grid">
           <div>
-            <label><b>No. Absen</b></label>
-            <input type="number" id="home-absen" class="input-field" placeholder="12" min="1" max="45" inputmode="numeric" />
+            <span class="pl-chip">4 MISI</span>
+            <h2 class="pl-card-title">Eksplorasi AR</h2>
+            <p class="pl-card-desc">Amati prisma 3D di LKPD, di meja, atau di Studio 3D, lalu jawab pertanyaan tiap misi.</p>
           </div>
+          <svg class="pl-art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><polygon points="20,40 60,40 60,85 20,85" class="f1"/><polygon points="20,40 40,22 80,22 60,40" class="f2"/><polygon points="60,40 80,22 80,67 60,85" class="f3"/><g stroke-opacity=".35"><line x1="33" y1="40" x2="33" y2="85"/><line x1="47" y1="40" x2="47" y2="85"/><line x1="20" y1="55" x2="60" y2="55"/><line x1="20" y1="70" x2="60" y2="70"/></g><polygon points="20,40 60,40 60,85 20,85" class="hl"/></svg>
+        </div>
+        <div class="pl-row"><span>Kemajuan misi</span><span id="pl-misi-teks" class="pl-muted">0 / 4</span></div>
+        <div class="pl-bar"><i id="pl-misi-bar" style="width:0%"></i></div>
+        <button type="button" class="pl-btn" id="pl-btn-eksplorasi" onclick="bukaPilihanEksplorasi()">Mulai Eksplorasi →</button>
+      </section>
+
+      <section class="pl-card">
+        <div class="pl-card-grid">
           <div>
-            <label><b>Kelas</b></label>
-            <select id="home-kelas" class="select-field">
-              <option value="">-- Pilih --</option><option value="8A">8A</option><option value="8B">8B</option><option value="8C">8C</option><option value="8D">8D</option><option value="8E">8E</option><option value="8F">8F</option><option value="8G">8G</option><option value="8H">8H</option><option value="TAMU">Tamu / Juri</option>
-            </select>
+            <span class="pl-chip">KUIS</span>
+            <h2 class="pl-card-title">Push Rank</h2>
+            <p class="pl-card-desc">Jawab soal volume prisma, kunci jawabanmu, dan naikkan rank sampai Immortal Geometri.</p>
           </div>
+          <div class="pl-rank-box"><img id="pl-rank-img" src="./ranks/warior.png" alt="" /><b id="pl-rank-nama">Belum ada rank</b></div>
         </div>
-        <button type="button" class="btn btn-gold" style="width:100%;" onclick="simpanIdentitas()">💾 Simpan Identitas</button>
-        <div id="id-status" class="id-status"></div>
-      </div>
+        <div class="pl-row"><span id="pl-rank-target">Nilai terakhir</span><span id="pl-rank-teks" class="pl-muted">–</span></div>
+        <div class="pl-bar"><i id="pl-rank-bar" style="width:0%"></i></div>
+        <button type="button" class="pl-btn pl-btn-alt" onclick="bukaFormPushRank()">Masuk Arena →</button>
+      </section>
+      <p class="pl-foot">© 2026 PRISMA LEGENDS · SMPN 6 &amp; SMPN 5 Yogyakarta</p>
+    </div>
 
-      <!-- V2: CAPAIAN & TUJUAN PEMBELAJARAN, PROFIL, AI, REFERENSI -->
-      <div class="card" id="card-tentang">
-        <div class="home-section-title">📚 Tentang Media Ini</div>
+    <!-- ===== TAB 2: CP & TP ===== -->
+    <div id="screen-cptp" class="pl-tab hidden">
+      <p class="pl-kicker">Kurikulum</p>
+      <h1 class="pl-h1">Capaian &amp; Tujuan Pembelajaran</h1>
+      <section class="pl-card">
+        <div class="pl-h3">Identitas</div>
+        <p class="pl-p">Matematika SMP kelas 8 · Fase D · Elemen Pengukuran dan Geometri · Tema: Volume Prisma</p>
+        <div class="pl-h3">Capaian Pembelajaran (CP)</div>
+        <blockquote class="pl-quote">Menjelaskan cara untuk menentukan luas permukaan dan volume bangun ruang (prisma, tabung, bola, limas dan kerucut) dan menyelesaikan masalah yang terkait.</blockquote>
+        <blockquote class="pl-quote">Membuat jaring-jaring bangun ruang (prisma, tabung, limas dan kerucut) dan membuat bangun ruang dari jaring-jaringnya.</blockquote>
+        <p class="pl-small">Sumber: Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025.</p>
+      </section>
+      <section class="pl-card">
+        <div class="pl-h3">Tujuan Pembelajaran</div>
+        <ol class="pl-list">
+          <li>Menjelaskan volume sebagai banyaknya kubus satuan yang mengisi bangun ruang.</li>
+          <li>Menemukan sendiri cara menentukan volume balok, prisma segitiga, dan prisma segilima melalui pengamatan model 3D.</li>
+          <li>Menggunakan cara tersebut untuk menyelesaikan masalah kontekstual tentang volume prisma.</li>
+        </ol>
+      </section>
+      <section class="pl-card">
+        <div class="pl-h3">Indikator per misi</div>
+        <ul class="pl-ind">
+          <li><b>Misi 1</b><span>Menentukan volume susunan kubus satuan dengan membilang kubus satuan.</span></li>
+          <li><b>Misi 2</b><span>Menyatakan banyak kubus satuan pada balok sebagai 3 × 4 × 3, lalu menyimpulkan V = p × l × t = luas alas × tinggi.</span></li>
+          <li><b>Misi 3</b><span>Menurunkan volume prisma segitiga sebagai setengah volume balok, lalu menyimpulkan V = luas alas × tinggi.</span></li>
+          <li><b>Misi 4</b><span>Menunjukkan volume prisma segilima sebagai jumlah volume tiga prisma segitiga, lalu menyimpulkan V = luas alas × tinggi.</span></li>
+          <li><b>Push Rank</b><span>Menerapkan rumus volume prisma untuk menyelesaikan soal kontekstual.</span></li>
+        </ul>
+      </section>
+    </div>
 
-        <details class="info-acc" open>
-          <summary>🎯 Capaian Pembelajaran (CP) Fase D</summary>
-          <div class="acc-body">
-            <b>Mata pelajaran:</b> Matematika SMP kelas 8 &bull; <b>Tema:</b> Volume Prisma &bull; <b>Elemen:</b> Pengukuran dan Geometri
-            <div class="cp-quote">"Menjelaskan cara untuk menentukan luas permukaan dan volume bangun ruang (prisma, tabung, bola, limas dan kerucut) dan menyelesaikan masalah yang terkait."</div>
-            <div class="cp-quote">"Membuat jaring-jaring bangun ruang (prisma, tabung, limas dan kerucut) dan membuat bangun ruang dari jaring-jaringnya."</div>
-            Sumber: Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025, CP Matematika Fase D.
-          </div>
-        </details>
+    <!-- ===== TAB 3: PENGEMBANG ===== -->
+    <div id="screen-dev" class="pl-tab hidden">
+      <p class="pl-kicker">Profil</p>
+      <h1 class="pl-h1">Pengembang</h1>
+      <section class="pl-card pl-person">
+        <div class="pl-ava">PS</div>
+        <div><b>Puguh Sri Pambudi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 6 Yogyakarta</span></div>
+      </section>
+      <section class="pl-card pl-person">
+        <div class="pl-ava">DP</div>
+        <div><b>Diana Prastiwi, M.Pd., Gr.</b><span class="pl-muted">Guru Matematika · SMP Negeri 5 Yogyakarta</span></div>
+      </section>
+      <section class="pl-card">
+        <div class="pl-h3">Latar belakang</div>
+        <p class="pl-p">Kedua pengembang adalah alumni Magister Pendidikan Matematika Universitas Negeri Yogyakarta (UNY) dan Program Pendidikan Profesi Guru (PPG) Universitas Sanata Dharma (USD).</p>
+        <div class="pl-h3">Tentang media</div>
+        <p class="pl-p">PRISMA LEGENDS adalah pengembangan dari <b>VOLAR – MTK Legend</b>, Juara 1 Lomba Media Pembelajaran Inovatif Universitas Sanata Dharma. Versi ini menambahkan LKPD digital berupa 4 misi penemuan terbimbing yang bisa dipakai dengan atau tanpa LKPD cetak.</p>
+        <div class="pl-h3">Kontak</div>
+        <p class="pl-p">Email: puguh.sri2@guru.smp.belajar.id<br />Instagram &amp; TikTok: @puguh.pambudi_</p>
+      </section>
+    </div>
 
-        <details class="info-acc">
-          <summary>🧭 Tujuan Pembelajaran</summary>
-          <div class="acc-body">
-            Setelah memakai PRISMA LEGENDS, peserta didik dapat:
-            <ol>
-              <li>Menjelaskan volume sebagai banyaknya kubus satuan yang mengisi bangun ruang, melalui pengamatan model AR kubus satuan dan balok.</li>
-              <li>Menemukan sendiri cara menentukan volume prisma dengan mengamati model AR prisma segitiga dan prisma segilima dari berbagai sisi.</li>
-              <li>Menggunakan cara tersebut untuk menyelesaikan masalah kontekstual tentang volume prisma pada arena kuis Push Rank.</li>
-            </ol>
-          </div>
-        </details>
+    <!-- ===== TAB 4: AI & REFERENSI ===== -->
+    <div id="screen-airef" class="pl-tab hidden">
+      <p class="pl-kicker">Transparansi</p>
+      <h1 class="pl-h1">AI &amp; Referensi</h1>
+      <section class="pl-card">
+        <div class="pl-h3">AI yang digunakan</div>
+        <ul class="pl-list">
+          <li><b>Claude (Anthropic)</b>: membantu penulisan dan perbaikan kode aplikasi.</li>
+          <!-- TODO(Puguh): tambahkan AI lain yang dipakai, misalnya untuk ikon rank atau model 3D. -->
+        </ul>
+        <div class="pl-h3">Platform &amp; pustaka</div>
+        <ul class="pl-list">
+          <li><b>MindAR</b> dan <b>A-Frame</b>: pelacakan marker AR di LKPD.</li>
+          <li><b>Three.js (WebXR)</b>: mode Meja AR tanpa marker.</li>
+          <li><b>Google model-viewer</b>: Studio 3D.</li>
+          <li><b>Blender</b>: model dan animasi 3D.</li>
+          <li><b>Google Apps Script dan Google Sheets</b>: bank soal dan papan peringkat Push Rank.</li>
+          <li><b>GitHub Pages</b>: hosting aplikasi web.</li>
+        </ul>
+      </section>
+      <section class="pl-card">
+        <div class="pl-h3">Referensi materi</div>
+        <ul class="pl-list">
+          <li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2025). <i>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran</i>. Kemendikdasmen.</li>
+          <!-- TODO(Puguh): lengkapi judul dan penerbit Bartol (1893), serta buku teks yang dipakai. -->
+          <li>Bartol (1893), tentang penyusunan volume prisma dari potongan prisma segitiga.</li>
+        </ul>
+      </section>
+    </div>
 
-        <details class="info-acc">
-          <summary>👩‍🏫 Profil Pengembang</summary>
-          <div class="acc-body">
-            <b>Puguh Sri Pambudi, M.Pd., Gr.</b><br />Guru Matematika, SMP Negeri 6 Yogyakarta
-            <br /><br /><b>Diana Prastiwi, M.Pd., Gr.</b><br />Guru Matematika, SMP Negeri 5 Yogyakarta
-            <br /><br />PRISMA LEGENDS adalah pengembangan dari <b>VOLAR – MTK Legend</b>, Juara 1 Lomba Media Pembelajaran Inovatif Universitas Sanata Dharma.
-            Detail lengkap ada di menu <b>Info Aplikasi</b>.
-          </div>
-        </details>
-
-        <details class="info-acc">
-          <summary>🤖 AI &amp; Platform yang Digunakan</summary>
-          <div class="acc-body">
-            <ul>
-              <li><b>Claude (Anthropic)</b>: membantu penulisan dan perbaikan kode aplikasi.</li>
-              <!-- TODO(Puguh): tambahkan AI lain yang dipakai, misalnya untuk logo, ikon rank, atau model 3D. -->
-              <li><b>MindAR</b> dan <b>A-Frame</b>: pelacakan marker AR di LKPD.</li>
-              <li><b>Google model-viewer</b>: tampilan 3D dan mode Taruh di Meja.</li>
-              <li><b>Google Apps Script dan Google Sheets</b>: bank soal, skor, dan papan peringkat.</li>
-              <li><b>GitHub Pages</b>: hosting aplikasi web (PWA).</li>
-            </ul>
-          </div>
-        </details>
-
-        <details class="info-acc">
-          <summary>📖 Referensi Materi</summary>
-          <div class="acc-body">
-            <ul>
-              <li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2025). <i>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran</i>. Kemendikdasmen.</li>
-              <!-- TODO(Puguh): lengkapi judul dan penerbit Bartol (1893), serta buku teks yang dipakai. -->
-              <li>Bartol (1893), tentang penyusunan volume prisma dari potongan prisma segitiga.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
-
-      <!-- ALUR PETUALANGAN BELAJAR (TANPA BOCORAN RUMUS) -->
-      <div class="card">
-        <div style="font-weight:900; font-size:13px; color:var(--gold-text); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.6px;">
-          🧭 Alur Petualangan Belajar
-        </div>
-        <div style="display:flex; flex-direction:column; gap:9px; font-size:12.5px;">
-          <div class="quest-step-row">
-            <div class="quest-step-num">1</div>
-            <div>
-              <div style="font-weight:800; color:var(--text); margin-bottom:2px;">Siapkan LKPD Matematika</div>
-              <div style="color:var(--muted); line-height:1.4;">Buka halaman aktivitas pada LKPD cetak yang sudah dibagikan gurumu di atas meja.</div>
-            </div>
-          </div>
-          <div class="quest-step-row">
-            <div class="quest-step-num">2</div>
-            <div>
-              <div style="font-weight:800; color:var(--text); margin-bottom:2px;">Scan Marker &amp; Amati dari Segala Sisi</div>
-              <div style="color:var(--muted); line-height:1.4;">Masuk ke menu <b>Eksplorasi AR 3D</b>, arahkan kamera ke Marker 1–4, lalu gunakan tombol <b>Lihat di Studio 3D / Meja</b> bila ingin memperbesar atau melihat bangun ruang dari samping.</div>
-            </div>
-          </div>
-          <div class="quest-step-row">
-            <div class="quest-step-num">3</div>
-            <div>
-              <div style="font-weight:800; color:var(--text); margin-bottom:2px;">Temukan Konsep &amp; Push Rank!</div>
-              <div style="color:var(--muted); line-height:1.4;">Ikuti pertanyaan pemantik di layar untuk melengkapi LKPD, lalu buktikan penguasaanmu di arena <b>Push Rank MTK</b>.</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- V2: DAFTAR 4 MISI (JALUR TANPA LKPD) -->
+    <div id="screen-misi" class="card hidden">
+      <div class="home-section-title">🧭 Pilih Misi</div>
+      <div class="mode-badge" id="misi-mode-badge">Memeriksa kemampuan HP...</div>
+      <div class="misi-list" id="misi-list"></div>
+      <button type="button" class="btn btn-secondary" style="width:100%; margin-top:12px;" onclick="kembaliKeBeranda()">⬅ Kembali ke Beranda</button>
     </div>
 
     <!-- 2. FORM IDENTITAS PUSH RANK (TANPA SSO) -->
@@ -1637,6 +1694,7 @@
           <h3 id="ar-info-title">Arahkan Kamera ke Marker 1 – 4 pada LKPD</h3>
           <p id="ar-info-desc">Letakkan LKPD mendatar di tempat terang dan posisikan marker di tengah layar. Arahkan HP miring 35°–60°, atau tekan tombol Lihat di Studio 3D / Meja di bawah untuk melihat bangun ruang dari samping.</p>
         </div>
+        <button type="button" id="btn-mulai-misi-ar" class="btn-mulai-misi-ar" onclick="mulaiMisiMarker()">▶ Mulai Misi</button>
         <button type="button" id="btn-open-table-ar" class="btn-table-mode-ar" onclick="bukaModeMejaDariAR()">
           📐 Lihat di Studio 3D / Meja
         </button>
@@ -1830,7 +1888,7 @@
     // 2. TEMA DARK / LIGHT MODE & MODAL INFORMASI
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem("VOLAR_THEME") || "dark";
+      const savedTheme = localStorage.getItem("PRISMA_LEGENDS_THEME") || "dark";
       applyThemeMode(savedTheme);
     });
 
@@ -1838,7 +1896,7 @@
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
       const next = (cur === "dark") ? "light" : "dark";
       applyThemeMode(next);
-      localStorage.setItem("VOLAR_THEME", next);
+      localStorage.setItem("PRISMA_LEGENDS_THEME", next);
     }
 
     function applyThemeMode(theme) {
@@ -2038,18 +2096,14 @@
     // 4. NAVIGASI LAYAR UTAMA, WEBAR MINDAR & MODE MEJA 360° (MODEL-VIEWER)
     // =========================================================================
     function sembunyikanSemuaLayar() {
-      ["screen-home", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
+      ["screen-home", "screen-cptp", "screen-dev", "screen-airef", "screen-misi", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById("bottom-bar").classList.add("hidden");
     }
 
     function kembaliKeBeranda() {
-      isQuizSubmitted = false;
-      sembunyikanSemuaLayar();
-      document.getElementById("btn-top-exit").classList.add("hidden");
-      document.getElementById("screen-home").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      pindahTab("beranda");
     }
 
     function bukaFormPushRank() {
@@ -2169,6 +2223,7 @@
             this.actions = [];
             this.el.addEventListener("model-loaded", (e) => {
               const model = e.detail.model;
+              this.clips = model.animations || [];
               if (model.animations && model.animations.length > 0) {
                 this.mixer = new THREE.AnimationMixer(model);
                 this.actions = model.animations.map((clip) => {
@@ -2258,6 +2313,9 @@
 
           btnTable.classList.add("highlight-gold");
           btnTable.textContent = "📐 Lihat di Studio 3D / Meja";
+          const bm = document.getElementById("btn-mulai-misi-ar");
+          bm.textContent = `▶ Mulai ${Misi.DATA[i].judul}`;
+          bm.classList.add("tampil");
         });
         el.addEventListener("targetLost", () => {
           document.getElementById("ar-status-badge").textContent = "Mencari Marker LKPD...";
@@ -2379,11 +2437,13 @@
     })();
 
     function tutupModeAR() {
+      Misi.tutup();
       hentikanKameraMindAR();
       document.getElementById("screen-ar").classList.add("hidden");
     }
 
     function bukaModeMejaDariAR() {
+      Misi.tutup();
       hentikanKameraMindAR();
       document.getElementById("screen-ar").classList.add("hidden");
       document.getElementById("screen-table-ar").classList.remove("hidden");
@@ -2470,14 +2530,189 @@
       pilihModelMeja(idx);
     });
     function kembaliKeScanLKPD() {
+      Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
       bukaModeAR();
     }
 
     function tutupModeMejaKeBeranda() {
+      Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
       kembaliKeBeranda();
     }
+
+
+
+    // =========================================================================
+    // PRISMA LEGENDS: TAB BAWAH, PIL IDENTITAS, DAN KARTU BERANDA
+    // =========================================================================
+    const TAB_LAYAR = { beranda: "screen-home", cptp: "screen-cptp", dev: "screen-dev", airef: "screen-airef" };
+    function pindahTab(tab) {
+      Misi.tutup();
+      ["screen-ar", "screen-table-ar"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      if (typeof hentikanKameraMindAR === "function" && document.querySelector("#ar-container a-scene")) hentikanKameraMindAR();
+      sembunyikanSemuaLayar();
+      document.getElementById("btn-top-exit").classList.add("hidden");
+      document.getElementById(TAB_LAYAR[tab]).classList.remove("hidden");
+      document.querySelectorAll("#pl-nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+      document.getElementById("pl-nav").classList.remove("hidden");
+      if (tab === "beranda") perbaruiBeranda();
+      window.scrollTo({ top: 0 });
+    }
+    // Bottom nav hanya tampil di empat tab utama
+    const _sembunyikanAsli = sembunyikanSemuaLayar;
+    sembunyikanSemuaLayar = function () {
+      _sembunyikanAsli();
+      const nav = document.getElementById("pl-nav");
+      if (nav) nav.classList.add("hidden");
+    };
+
+    const RANK_KEY = "PRISMA_LEGENDS_RANK_TERAKHIR";
+    const AMBANG_RANK = [1, 20, 35, 50, 60, 68, 75, 80, 85, 90];
+    function perbaruiBeranda() {
+      const tuntas = Misi.bacaTuntas().length;
+      document.getElementById("pl-misi-teks").textContent = `${tuntas} / 4`;
+      document.getElementById("pl-misi-bar").style.width = `${tuntas * 25}%`;
+      document.getElementById("pl-btn-eksplorasi").textContent = tuntas === 0 ? "Mulai Eksplorasi →" : tuntas >= 4 ? "Ulangi Eksplorasi →" : `Lanjut Misi ${Math.min(4, tuntas + 1)} →`;
+
+      let r = null;
+      try { r = JSON.parse(localStorage.getItem(RANK_KEY)); } catch (e) {}
+      const img = document.getElementById("pl-rank-img");
+      if (r && typeof r.skor === "number") {
+        const tier = getTierInfoClient(r.skor);
+        img.src = tier.logo || "./ranks/warior.png"; img.classList.remove("kosong");
+        document.getElementById("pl-rank-nama").textContent = tier.name;
+        const lv = tier.level;
+        if (lv >= 10) {
+          document.getElementById("pl-rank-target").textContent = "Rank tertinggi";
+          document.getElementById("pl-rank-bar").style.width = "100%";
+        } else {
+          const bawah = AMBANG_RANK[lv - 1] || 0, atas = AMBANG_RANK[lv] || 100;
+          document.getElementById("pl-rank-target").textContent = `Menuju ${tier.nextTier}`;
+          document.getElementById("pl-rank-bar").style.width = `${Math.max(4, Math.round(((r.skor - bawah) / (atas - bawah)) * 100))}%`;
+        }
+        document.getElementById("pl-rank-teks").textContent = `nilai ${r.skor}`;
+      } else {
+        img.src = "./ranks/warior.png"; img.classList.add("kosong");
+        document.getElementById("pl-rank-nama").textContent = "Belum ada rank";
+        document.getElementById("pl-rank-target").textContent = "Nilai terakhir";
+        document.getElementById("pl-rank-teks").textContent = "–";
+        document.getElementById("pl-rank-bar").style.width = "0%";
+      }
+      perbaruiPilIdentitas();
+    }
+    function perbaruiPilIdentitas() {
+      const id = bacaIdentitas();
+      const pill = document.getElementById("pl-id-pill");
+      if (!id || !id.nama) { pill.classList.add("hidden"); return; }
+      const inisial = id.nama.split(/\s+/).map(k => k[0]).join("").slice(0, 2).toUpperCase();
+      pill.innerHTML = `<span class="pl-ava-s">${inisial}</span><span>${id.nama.split(/\s+/)[0]} · ${id.kelas === "TAMU" ? "Tamu" : id.kelas}</span>`;
+      pill.classList.remove("hidden");
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const p = new URLSearchParams(location.search);
+      if (!p.has("meja") && !p.has("daftarMisi") && !p.has("pushRank")) pindahTab("beranda");
+    });
+
+    // =========================================================================
+    // V2: JALUR EKSPLORASI & MISI LKPD DIGITAL (TANPA PENILAIAN)
+    // =========================================================================
+    function bukaPilihanEksplorasi() { document.getElementById("modal-jalur").classList.remove("hidden"); }
+    function tutupPilihanEksplorasi() { document.getElementById("modal-jalur").classList.add("hidden"); }
+
+    function pilihJalur(jalur) {
+      tutupPilihanEksplorasi();
+      if (jalur === "lkpd") {
+        document.getElementById("btn-mulai-misi-ar").classList.remove("tampil");
+        bukaModeAR();
+      } else {
+        bukaDaftarMisi();
+      }
+    }
+
+    function bukaDaftarMisi() {
+      sembunyikanSemuaLayar();
+      document.getElementById("screen-table-ar").classList.add("hidden");
+      document.getElementById("screen-misi").classList.remove("hidden");
+      const tuntas = Misi.bacaTuntas();
+      const sub = ["Volume 1 kubus, 2 kubus, 4 kubus", "Lapisan demi lapisan menuju p × l × t", "Setengah balok, luas alas segitiga", "Tiga prisma segitiga jadi satu"];
+      document.getElementById("misi-list").innerHTML = Misi.DATA.map((m, i) => `
+        <button type="button" class="misi-item${tuntas.includes(i) ? " tuntas" : ""}" onclick="mulaiMisiTanpaLKPD(${i})">
+          <span class="no">${tuntas.includes(i) ? "✓" : i + 1}</span>
+          <span><span class="ttl">${m.judul}</span><br /><span class="sub">${sub[i]}</span></span>
+        </button>`).join("");
+      perbaruiBadgeModeMisi();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function perbaruiBadgeModeMisi() {
+      const badge = document.getElementById("misi-mode-badge");
+      const ok = await cekDukunganMeja();
+      badge.textContent = ok
+        ? "📱 HP-mu mendukung ARCore: misi akan berjalan di Meja AR. Siapkan meja yang terang."
+        : "🧊 HP-mu belum mendukung ARCore: misi akan berjalan di Studio 3D. Geser untuk memutar, cubit untuk memperbesar.";
+    }
+
+    async function cekDukunganMeja() {
+      if (dukungARMejaStabil) return true;
+      if (!navigator.xr || !navigator.xr.isSessionSupported) return false;
+      try { dukungARMejaStabil = !!(await navigator.xr.isSessionSupported("immersive-ar")); } catch (e) {}
+      return dukungARMejaStabil;
+    }
+
+    async function mulaiMisiTanpaLKPD(idx) {
+      if (await cekDukunganMeja()) {
+        location.href = `./meja-stabil.html?m=${idx}&misi=1`;
+        return;
+      }
+      mulaiMisiStudio(idx);
+    }
+
+    const MISI_CALLBACK = {
+      onSelesai: () => bukaDaftarMisi(),
+      onKeluar: () => {},
+      onPushRank: () => { tutupModeMejaKeBeranda(); bukaFormPushRank(); }
+    };
+
+    function mulaiMisiStudio(idx) {
+      sembunyikanSemuaLayar();
+      document.getElementById("screen-ar").classList.add("hidden");
+      document.getElementById("screen-table-ar").classList.remove("hidden");
+      const viewer = document.getElementById("table-model-viewer");
+      const srcSama = viewer.getAttribute("src") === AR_MODELS[idx].src;
+      pilihModelMeja(idx);
+      const mulai = () => Misi.mulai(Object.assign({ idx, player: Misi.pemutarModelViewer(viewer) }, MISI_CALLBACK, {
+        onKeluar: () => { viewer.animationName = null; viewer.play(); }
+      }));
+      if (srcSama && viewer.loaded) mulai();
+      else viewer.addEventListener("load", mulai, { once: true });
+    }
+
+    function mulaiMisiMarker() {
+      const idx = activeArModelIndex;
+      const ent = document.querySelector(`#ar-container [smooth-anim][data-idx="${idx}"]`);
+      const komp = () => ent && ent.components && ent.components["smooth-anim"];
+      setAnimasiMarkerJeda(false);
+      Misi.mulai(Object.assign({
+        idx,
+        player: Misi.pemutarMixer(() => komp() && komp().mixer, () => komp() && komp().clips)
+      }, MISI_CALLBACK, {
+        onSelesai: () => {},
+        onPushRank: () => { tutupModeAR(); bukaFormPushRank(); }
+      }));
+    }
+
+    // Kembali dari Meja AR setelah misi (index.html?daftarMisi=1)
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      if (params.has("daftarMisi")) {
+        history.replaceState(null, "", location.pathname);
+        bukaDaftarMisi();
+      } else if (params.has("pushRank")) {
+        history.replaceState(null, "", location.pathname);
+        bukaFormPushRank();
+      }
+    });
 
     // =========================================================================
     // 5. LOGIKA KUIS PUSH RANK SISWA (KUNCI PER SOAL + ANTI-CURANG)
@@ -2504,6 +2739,7 @@
 
       studentInfo = { nama, absen, kelas };
       try { localStorage.setItem(IDENTITAS_KEY, JSON.stringify(studentInfo)); } catch (e) {}
+      perbaruiPilIdentitas();
       const btn = document.getElementById("btn-mulai-kuis");
       btn.disabled = true;
       btn.innerText = "Memuat Arena Soal...";
@@ -3085,6 +3321,7 @@
     }
 
     function tampilkanKartuHasilAkhir(stat, tier) {
+      try { localStorage.setItem(RANK_KEY, JSON.stringify({ skor: stat.skor, waktu: Date.now() })); } catch (e) {}
       sembunyikanSemuaLayar();
       document.getElementById("screen-result").classList.remove("hidden");
 
