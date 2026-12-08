@@ -24,99 +24,94 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=2"></script>
+  <script src="./misi.js?v=3"></script>
 
   <style>
     /* ===================================================================== */
     /* SISTEM TEMA DARK & LIGHT MODE MODERN (ESPORTS EDITION)                */
     /* ===================================================================== */
 @font-face {
-  font-family: 'Bricolage Grotesque';
+  font-family: 'Urbanist';
   font-style: normal;
-  font-weight: 800;
-  font-stretch: 100%;
+  font-weight: 400 900;
   font-display: swap;
-  src: url(./fonts/BricolageGrotesque-800.woff2) format('woff2');
+  src: url(./fonts/Urbanist-var.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(./fonts/Inter-var.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-    /* PRISMA LEGENDS: palet gelap hijau kebiruan + satu aksen hijau limau */
+    /* PRISMA LEGENDS: tema arena game — navy pekat, aksen cyan, tekstur kilat */
     :root, [data-theme="dark"] {
-      --primary: #1f5a5e;
-      --primary-dark: #163f42;
-      --score-text: #7dd3c8;
-      --accent: #a3e635;
-      --accent-ink: #0a1a1c;
-      --bg: #0a1a1c;
-      --bg-accent: radial-gradient(120% 50% at 50% 0%, #12343a 0%, rgba(10, 26, 28, 0) 70%);
-      --card: #10282b;
-      --surface: #0c2124;
-      --surface-elevated: #183a3e;
-      --border: #1d4144;
-      --text: #eaf4f1;
-      --muted: #8fb0ab;
-      --success: #5fd38d;
-      --warning: #f5b84b;
-      --danger: #f87171;
-      --gold: #a3e635;
-      --gold-text: #a3e635;
-      --star-empty: #284a4d;
-      --shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
-      --shadow-sm: 0 3px 10px -4px rgba(0, 0, 0, 0.45);
-      --header-bg: #0a1a1c;
-      --bottom-bar-bg: #0f2427;
-      --victory-card-bg: #10282b;
-      --wing-bg: #10282b;
-      --hero-card-bg: #10282b;
-      --ar-banner-bg: #10282b;
-      --push-card-bg: #10282b;
-      --info-card-bg: #10282b;
+      --primary: #1d3170;
+      --primary-dark: #15255a;
+      --score-text: #67e8f9;
+      --accent: #22d3ee;
+      --accent-ink: #061026;
+      --bg: #0a1431;
+      --bg-accent: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22520%22 viewBox=%220 0 420 520%22%3E%3Cg fill=%22none%22 stroke=%22%234f7cff%22 stroke-opacity=%220.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M106 14 L97 0 L85 -11 L76 -16 L62 -20 L43 -21%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M33 -50 L27 -68%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M17 -27 L26 -39 L33 -50%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-2 -34 L2 -54 L3 -74%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M67 -17 L47 -16 L30 -17 L17 -27 L-2 -34 L-14 -35%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M115 -79 L118 -100 L114 -114%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M55 -26 L58 -37 L69 -52 L89 -59 L102 -67 L115 -79%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M63 -49 L81 -46 L92 -34%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M75 -56 L84 -47 L96 -33%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M51 -41 L63 -49 L75 -56 L87 -58 L99 -54 L113 -43%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M136 78 L133 62 L127 49 L122 35 L116 25 L106 14 L94 0 L75 -5 L67 -17 L55 -26 L51 -41 L50 -61%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M139 601 L132 619%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M166 580 L150 593 L139 601%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M185 549 L170 559 L166 580 L157 589 L150 601 L150 615%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M173 587 L174 604 L182 615%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M189 580 L173 587 L157 591 L142 587 L125 583 L104 579%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M147 507 L159 509 L175 519 L181 534 L185 549 L187 564 L189 580 L184 596 L175 603 L171 614 L158 623 L150 637%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M-108 531 L-123 539 L-135 550 L-150 560 L-160 568%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-61 526 L-72 520 L-84 521 L-97 527 L-108 531 L-127 530 L-142 523 L-148 513 L-156 494%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M-107 676 L-96 693 L-85 701%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-83 614 L-93 624 L-97 643 L-99 658 L-107 676%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M24 557 L13 548 L-3 544%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M13 619 L13 600 L14 589 L20 572 L24 557%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-96 583 L-95 597 L-83 614 L-68 619 L-58 626 L-42 624 L-22 627 L-5 626 L13 619%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M92 495 L83 506 L70 513 L61 524 L50 535 L39 538 L28 534 L9 535 L-12 533 L-28 531 L-38 521 L-49 522 L-61 526 L-72 528 L-82 538 L-88 555 L-91 565 L-96 583%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M382 86 L389 77 L397 61 L407 45%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M313 75 L298 62 L289 50 L278 45%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M392 100 L382 86 L363 83 L351 79 L334 77 L313 75 L301 71%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M383 93 L378 75 L361 66 L348 61 L335 54 L320 47 L305 38%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M417 201 L423 185 L429 168 L428 153 L425 132 L419 118 L409 108 L392 100 L383 93 L370 84 L365 63 L350 48 L339 35 L318 32%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M321 428 L336 435 L341 447 L354 459 L373 463 L383 470%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M294 440 L303 429 L321 428 L331 416 L336 402 L344 385 L347 372 L343 360 L335 349 L320 341 L301 335 L296 327%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M82 491 L82 504 L80 522 L81 541 L80 552%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M148 419 L129 425 L113 432 L103 443 L97 459 L89 473 L82 491 L72 510 L70 526%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M112 464 L101 467 L89 479 L82 492 L78 511 L71 522 L67 537 L67 558 L74 569%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M91 490 L81 506 L78 518 L69 526 L59 534%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M74 528 L67 539 L58 547 L49 557 L41 569%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M103 473 L91 490 L91 501 L80 518 L74 528 L58 538 L47 542 L30 550 L20 556%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M15 526 L15 542 L25 552 L43 564 L52 580%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-13 594 L4 602 L12 609%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-17 611 L-28 611 L-46 610%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-16 559 L-15 578 L-13 594 L-17 611 L-15 625%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M31 491 L28 512 L15 526 L7 539 L-6 548 L-16 559 L-33 567 L-50 568 L-71 567%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M-27 403 L-6 406 L9 417%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-32 420 L-27 403 L-25 385 L-25 370 L-31 355%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-49 392 L-59 399 L-78 402 L-90 413 L-103 425%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-96 390 L-107 402 L-114 415 L-127 425 L-143 432%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M-23 471 L-22 452 L-26 433 L-32 420 L-38 406 L-49 392 L-68 388 L-80 384 L-96 390%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M174 369 L173 388 L165 398 L157 410 L148 419 L142 436 L131 447 L121 457 L112 464 L103 473 L83 477 L70 484 L52 489 L31 491 L16 485 L1 484 L-11 481 L-23 471%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M65 725 L82 724 L101 728 L116 736 L126 743 L143 752%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M148 794 L165 790 L178 775 L193 764 L202 745 L202 726%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M68 687 L63 707 L65 725 L71 740 L83 747 L100 753 L108 770 L121 777 L139 781 L148 794 L152 805%22 stroke-width=%221.0%22/%3E%3Cpath d=%22M74 518 L80 535 L81 548 L84 564 L84 577 L91 588 L91 602 L94 622 L94 644 L86 662 L76 673 L68 687 L61 707 L56 721 L54 733 L47 744 L38 752 L27 765 L21 783 L21 800 L20 819%22 stroke-width=%221.6%22/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(120% 60% at 50% 0%, #1a2f6b 0%, rgba(10, 20, 49, 0) 70%);
+      --card: #13224d;
+      --surface: #0e1a3f;
+      --surface-elevated: #1d3170;
+      --border: #263c7c;
+      --text: #f1f5ff;
+      --muted: #9fb3e0;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --gold: #22d3ee;
+      --gold-text: #22d3ee;
+      --star-empty: #263c7c;
+      --shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.7);
+      --shadow-sm: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+      --header-bg: rgba(10, 20, 49, 0.92);
+      --bottom-bar-bg: rgba(23, 38, 88, 0.96);
+      --victory-card-bg: #13224d;
+      --wing-bg: #13224d;
+      --hero-card-bg: #13224d;
+      --ar-banner-bg: #13224d;
+      --push-card-bg: #13224d;
+      --info-card-bg: #13224d;
+      --kilat-kartu: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%220.32%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M135 148 L117 146 L103 140%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M199 121 L183 126 L167 136 L148 142 L135 148 L119 147%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M216 200 L214 187 L209 168 L209 158 L207 136 L199 121 L197 112 L200 99 L211 89 L224 82 L232 68%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M222 82 L225 68 L227 58 L225 45 L221 27 L227 17%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M151 20 L141 11 L133 -2%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M210 51 L197 41 L186 27 L167 21 L151 20 L130 17%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M262 179 L270 166 L273 145 L269 131 L257 115 L246 105 L233 92 L222 82 L214 72 L211 62 L210 51%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M276 167 L293 171 L315 172 L325 176 L335 191 L350 198 L359 214 L369 229 L380 241 L397 249 L412 255%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M358 229 L370 222 L381 214%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M348 221 L358 229 L376 235 L388 235 L401 240 L419 252%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M306 159 L320 159 L334 169 L343 184 L347 202 L348 221 L350 239 L356 247 L374 252 L384 254 L396 258%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M350 197 L364 212 L383 217 L402 218 L416 219 L433 215%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M419 158 L425 146 L439 133%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M369 204 L381 190 L396 180 L403 171 L419 158 L433 157%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M326 159 L329 180 L337 193 L350 197 L369 204 L379 216 L394 223 L408 224 L419 224 L435 218 L450 213%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M374 53 L379 65 L386 81%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M413 45 L429 34 L438 26%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M353 57 L374 53 L386 50 L402 44 L413 45 L424 35%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M352 149 L357 136 L354 125 L353 113 L352 101 L349 86 L347 66 L353 57 L359 42 L362 28 L374 10%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M185 217 L200 213 L216 200 L230 191 L250 183 L262 179 L276 167 L289 163 L306 159 L326 159 L338 154 L352 149 L371 152 L388 149 L410 150 L419 140 L427 129 L437 121 L447 113 L453 100 L454 85 L449 68%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M433 126 L454 128 L474 131%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M363 130 L373 137 L387 138 L407 139 L420 137 L433 126%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M400 160 L409 171 L423 177 L440 184 L447 200 L455 212%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M278 168 L281 154 L296 147 L307 142 L316 148 L326 146 L340 136 L351 131 L363 130 L373 136 L387 150 L400 160%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M0 80 L-13 73 L-28 72 L-47 66 L-61 64%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-56 155 L-66 172 L-71 188%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-77 183 L-82 200 L-81 218%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-39 149 L-56 155 L-69 169 L-77 183 L-82 201%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M26 67 L14 71 L0 80 L-12 90 L-20 97 L-28 110 L-37 128 L-39 149 L-39 164%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M-4 94 L-20 101 L-35 103%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M20 101 L6 100 L-4 94 L-23 84 L-38 78%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-19 127 L-31 115 L-39 103%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M12 117 L-6 118 L-19 127 L-32 137 L-44 147%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-105 150 L-110 164 L-117 183%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-58 163 L-72 160 L-87 151 L-105 150 L-118 141%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M28 87 L20 101 L12 117 L-6 125 L-14 134 L-21 150 L-40 158 L-58 163 L-72 162%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M133 184 L141 177 L157 175%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M104 189 L116 181 L133 184 L152 185 L164 187%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M130 171 L126 156 L122 137 L109 121 L98 108%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M147 110 L168 108 L183 106 L196 104 L206 98%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M76 179 L93 186 L104 189 L121 183 L130 171 L136 154 L141 139 L141 125 L147 110%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M179 221 L179 208 L169 191 L154 184 L147 172%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M150 238 L168 230 L179 221 L188 206 L199 199 L219 196 L240 192 L249 182 L257 169%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M28 54 L26 67 L28 87 L34 106 L39 124 L41 145 L48 159 L57 170 L76 179 L87 191 L100 197 L113 206 L132 212 L142 224 L150 238 L162 247 L172 265 L184 274%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M220 173 L227 162 L237 149 L253 143 L270 134 L285 122%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M316 201 L326 211%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M284 194 L301 197 L316 201%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M267 193 L284 194 L300 197 L315 194 L333 183 L344 175%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M286 198 L297 209 L307 212 L316 223 L325 233 L340 236%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M313 214 L319 229 L319 248 L316 260 L315 277 L309 286%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M335 247 L329 258 L332 278%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M340 235 L335 247 L331 263 L328 278 L315 288 L306 300%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M201 173 L220 173 L238 173 L256 179 L267 193 L286 198 L301 210 L313 214 L331 222 L340 235 L352 242 L364 260%22 stroke-width=%221.4%22/%3E%3C/g%3E%3C/svg%3E");
+      --c-merah: #e8245c; --c-hijau: #22b47a; --c-biru: #1fb6e0; --c-ungu: #9a3ad6;
     }
 
     [data-theme="light"] {
-      --primary: #1f5a5e;
-      --primary-dark: #163f42;
-      --score-text: #1b6b63;
-      --accent: #a3e635;
-      --accent-ink: #0a1a1c;
-      --bg: #eef4f2;
-      --bg-accent: radial-gradient(120% 50% at 50% 0%, #dcebe7 0%, rgba(238, 244, 242, 0) 70%);
+      --primary: #2747a8;
+      --primary-dark: #1d3a8a;
+      --score-text: #0e7490;
+      --accent: #06b6d4;
+      --accent-ink: #ffffff;
+      --bg: #eaf0ff;
+      --bg-accent: radial-gradient(120% 60% at 50% 0%, #d6e2ff 0%, rgba(234, 240, 255, 0) 70%);
       --card: #ffffff;
-      --surface: #f3f8f6;
-      --surface-elevated: #e3efec;
-      --border: #cfe0dc;
-      --text: #0e2426;
-      --muted: #5a7470;
-      --success: #15803d;
+      --surface: #f2f6ff;
+      --surface-elevated: #e1e9ff;
+      --border: #cdd9f5;
+      --text: #0d1838;
+      --muted: #55688f;
+      --success: #059669;
       --warning: #b45309;
-      --danger: #dc2626;
-      --gold: #65a30d;
-      --gold-text: #3f6212;
-      --star-empty: #cfe0dc;
-      --shadow: 0 10px 24px -14px rgba(14, 36, 38, 0.25);
-      --shadow-sm: 0 3px 8px -4px rgba(14, 36, 38, 0.15);
-      --header-bg: #eef4f2;
-      --bottom-bar-bg: #ffffff;
+      --danger: #e11d48;
+      --gold: #0891b2;
+      --gold-text: #0e7490;
+      --star-empty: #cdd9f5;
+      --shadow: 0 14px 28px -16px rgba(13, 24, 56, 0.35);
+      --shadow-sm: 0 3px 8px -4px rgba(13, 24, 56, 0.2);
+      --header-bg: rgba(234, 240, 255, 0.92);
+      --bottom-bar-bg: rgba(255, 255, 255, 0.96);
       --victory-card-bg: #ffffff;
       --wing-bg: #ffffff;
       --hero-card-bg: #ffffff;
       --ar-banner-bg: #ffffff;
       --push-card-bg: #ffffff;
       --info-card-bg: #ffffff;
+      --kilat-kartu: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%220.32%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M135 148 L117 146 L103 140%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M199 121 L183 126 L167 136 L148 142 L135 148 L119 147%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M216 200 L214 187 L209 168 L209 158 L207 136 L199 121 L197 112 L200 99 L211 89 L224 82 L232 68%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M222 82 L225 68 L227 58 L225 45 L221 27 L227 17%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M151 20 L141 11 L133 -2%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M210 51 L197 41 L186 27 L167 21 L151 20 L130 17%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M262 179 L270 166 L273 145 L269 131 L257 115 L246 105 L233 92 L222 82 L214 72 L211 62 L210 51%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M276 167 L293 171 L315 172 L325 176 L335 191 L350 198 L359 214 L369 229 L380 241 L397 249 L412 255%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M358 229 L370 222 L381 214%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M348 221 L358 229 L376 235 L388 235 L401 240 L419 252%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M306 159 L320 159 L334 169 L343 184 L347 202 L348 221 L350 239 L356 247 L374 252 L384 254 L396 258%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M350 197 L364 212 L383 217 L402 218 L416 219 L433 215%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M419 158 L425 146 L439 133%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M369 204 L381 190 L396 180 L403 171 L419 158 L433 157%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M326 159 L329 180 L337 193 L350 197 L369 204 L379 216 L394 223 L408 224 L419 224 L435 218 L450 213%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M374 53 L379 65 L386 81%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M413 45 L429 34 L438 26%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M353 57 L374 53 L386 50 L402 44 L413 45 L424 35%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M352 149 L357 136 L354 125 L353 113 L352 101 L349 86 L347 66 L353 57 L359 42 L362 28 L374 10%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M185 217 L200 213 L216 200 L230 191 L250 183 L262 179 L276 167 L289 163 L306 159 L326 159 L338 154 L352 149 L371 152 L388 149 L410 150 L419 140 L427 129 L437 121 L447 113 L453 100 L454 85 L449 68%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M433 126 L454 128 L474 131%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M363 130 L373 137 L387 138 L407 139 L420 137 L433 126%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M400 160 L409 171 L423 177 L440 184 L447 200 L455 212%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M278 168 L281 154 L296 147 L307 142 L316 148 L326 146 L340 136 L351 131 L363 130 L373 136 L387 150 L400 160%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M0 80 L-13 73 L-28 72 L-47 66 L-61 64%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-56 155 L-66 172 L-71 188%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-77 183 L-82 200 L-81 218%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-39 149 L-56 155 L-69 169 L-77 183 L-82 201%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M26 67 L14 71 L0 80 L-12 90 L-20 97 L-28 110 L-37 128 L-39 149 L-39 164%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M-4 94 L-20 101 L-35 103%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M20 101 L6 100 L-4 94 L-23 84 L-38 78%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-19 127 L-31 115 L-39 103%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M12 117 L-6 118 L-19 127 L-32 137 L-44 147%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M-105 150 L-110 164 L-117 183%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M-58 163 L-72 160 L-87 151 L-105 150 L-118 141%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M28 87 L20 101 L12 117 L-6 125 L-14 134 L-21 150 L-40 158 L-58 163 L-72 162%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M133 184 L141 177 L157 175%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M104 189 L116 181 L133 184 L152 185 L164 187%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M130 171 L126 156 L122 137 L109 121 L98 108%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M147 110 L168 108 L183 106 L196 104 L206 98%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M76 179 L93 186 L104 189 L121 183 L130 171 L136 154 L141 139 L141 125 L147 110%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M179 221 L179 208 L169 191 L154 184 L147 172%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M150 238 L168 230 L179 221 L188 206 L199 199 L219 196 L240 192 L249 182 L257 169%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M28 54 L26 67 L28 87 L34 106 L39 124 L41 145 L48 159 L57 170 L76 179 L87 191 L100 197 L113 206 L132 212 L142 224 L150 238 L162 247 L172 265 L184 274%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M220 173 L227 162 L237 149 L253 143 L270 134 L285 122%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M316 201 L326 211%22 stroke-width=%220.3%22/%3E%3Cpath d=%22M284 194 L301 197 L316 201%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M267 193 L284 194 L300 197 L315 194 L333 183 L344 175%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M286 198 L297 209 L307 212 L316 223 L325 233 L340 236%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M313 214 L319 229 L319 248 L316 260 L315 277 L309 286%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M335 247 L329 258 L332 278%22 stroke-width=%220.5%22/%3E%3Cpath d=%22M340 235 L335 247 L331 263 L328 278 L315 288 L306 300%22 stroke-width=%220.8%22/%3E%3Cpath d=%22M201 173 L220 173 L238 173 L256 179 L267 193 L286 198 L301 210 L313 214 L331 222 L340 235 L352 242 L364 260%22 stroke-width=%221.4%22/%3E%3C/g%3E%3C/svg%3E");
+      --c-merah: #e8245c; --c-hijau: #1fa56f; --c-biru: #129fd0; --c-ungu: #8b2fc9;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0; padding: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: Urbanist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg);
       background-image: var(--bg-accent);
       background-attachment: fixed;
@@ -227,19 +222,19 @@
 
 
     /* ===== PRISMA LEGENDS: KOMPONEN TAMPILAN BARU ===== */
-    .pl-brand { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; }
+    .pl-brand { font-family: Urbanist, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; color: var(--text); white-space: nowrap; }
     .pl-brand span { color: var(--gold-text); margin-left: 6px; }
     .pl-ibtn { width: 38px; height: 38px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 16px; display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .pl-pill { display: flex; align-items: center; gap: 7px; max-width: 132px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px 4px 4px; color: var(--text); font: 700 12px Inter, sans-serif; cursor: pointer; }
+    .pl-pill { display: flex; align-items: center; gap: 7px; max-width: 132px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px 4px 4px; color: var(--text); font: 700 12px Urbanist, sans-serif; cursor: pointer; }
     .pl-pill .pl-ava-s { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 11px; flex-shrink: 0; }
     .pl-pill span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .pl-kicker { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
-    .pl-h1 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.06; letter-spacing: -0.6px; margin: 0 0 6px; color: var(--text); }
+    .pl-h1 { font-family: Urbanist, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.06; letter-spacing: -0.6px; margin: 0 0 6px; color: var(--text); }
     .pl-lead { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 14px; }
     .pl-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
     .pl-card-grid { display: grid; grid-template-columns: 1fr 108px; gap: 8px; align-items: center; }
     .pl-chip { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent-ink); background: var(--accent); border-radius: 6px; padding: 3px 7px; }
-    .pl-card-title { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; margin: 8px 0 4px; color: var(--text); }
+    .pl-card-title { font-family: Urbanist, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; margin: 8px 0 4px; color: var(--text); }
     .pl-card-desc { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0 0 12px; }
     .pl-art { width: 108px; height: 108px; color: var(--text); }
     .pl-art .f1 { fill: var(--surface-elevated); } .pl-art .f2 { fill: var(--border); } .pl-art .f3 { fill: var(--surface); }
@@ -252,10 +247,10 @@
     .pl-muted { color: var(--muted); }
     .pl-bar { height: 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
     .pl-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .4s; }
-    .pl-btn { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 13px; font: 800 14.5px Inter, sans-serif; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+    .pl-btn { display: block; width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 13px; font: 800 14.5px Urbanist, sans-serif; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
     .pl-btn-alt { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
     .pl-foot { text-align: center; font-size: 11px; color: var(--muted); margin: 6px 0 0; }
-    .pl-h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 10px; color: var(--text); }
+    .pl-h2 { font-family: Urbanist, sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 10px; color: var(--text); }
     .pl-h3 { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--gold-text); margin: 4px 0 8px; }
     .pl-p, .pl-list, .pl-steps { font-size: 13.5px; line-height: 1.55; color: var(--text); margin: 0 0 12px; }
     .pl-list, .pl-steps { padding-left: 18px; } .pl-list li, .pl-steps li { margin-bottom: 6px; }
@@ -270,7 +265,7 @@
     .pl-guide { max-height: 86vh; overflow-y: auto; }
     .pl-nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 516px; margin: 0 auto; z-index: 90;
       background: var(--bottom-bar-bg); border: 1px solid var(--border); border-radius: 22px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px; box-shadow: var(--shadow); }
-    .pl-nav button { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; font: 700 10.5px Inter, sans-serif; color: var(--muted); padding: 8px 0; border-radius: 14px; cursor: pointer; }
+    .pl-nav button { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; font: 700 10.5px Urbanist, sans-serif; color: var(--muted); padding: 8px 0; border-radius: 14px; cursor: pointer; }
     .pl-nav button.on { background: var(--surface-elevated); color: var(--gold-text); }
     .pl-nav svg { width: 22px; height: 22px; }
     .pl-nav.hidden { display: none; }
@@ -1208,24 +1203,82 @@
 
     .hidden { display: none !important; }
   
+
+    /* ===== PRISMA LEGENDS: GAYA ARENA GAME (MENIMPA GAYA SEBELUMNYA) ===== */
+    body { font-weight: 500; background-repeat: repeat, no-repeat; background-size: 420px 520px, 100% 100%; }
+    .app-bar { backdrop-filter: blur(10px); border-bottom: 0; }
+    .pl-brand { font-family: Urbanist, sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.2px; }
+    .pl-ibtn { border-radius: 50%; background: var(--surface-elevated); border: 0; color: var(--text); }
+    .pl-pill { background: var(--surface-elevated); border: 0; }
+    .pl-h1 { font-family: Urbanist, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: -0.3px; }
+    .pl-kicker { font-weight: 600; color: var(--accent); }
+    .pl-lead { font-size: 14px; }
+    .pl-card { border: 0; border-radius: 28px; box-shadow: var(--shadow); }
+    .pl-hero { position: relative; overflow: hidden; color: #fff; padding: 20px 18px 18px; border-radius: 30px;
+      background-image: var(--kilat-kartu), linear-gradient(160deg, rgba(255,255,255,.16), rgba(0,0,0,.18)); background-size: 300px 300px, 100% 100%; }
+    .pl-hero.ar { background-color: var(--c-hijau); }
+    .pl-hero.rank { background-color: var(--c-merah); }
+    .pl-hero .pl-card-title { color: #fff; font-family: Urbanist, sans-serif; font-weight: 900; font-size: 30px; margin: 2px 0 4px; }
+    .pl-hero .pl-card-desc { color: rgba(255,255,255,.88); font-size: 13.5px; }
+    .pl-hero .pl-chip { background: rgba(255,255,255,.22); color: #fff; border-radius: 999px; padding: 4px 10px; }
+    .pl-hero .pl-row { color: #fff; }
+    .pl-hero .pl-muted { color: rgba(255,255,255,.85); }
+    .pl-hero .pl-bar { background: rgba(0,0,0,.25); border: 0; height: 8px; }
+    .pl-hero .pl-bar i { background: #ffffff; }
+    .pl-hero .pl-art { color: #fff; width: 124px; height: 124px; filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
+    .pl-hero .pl-art .f1 { fill: rgba(255,255,255,.28); } .pl-hero .pl-art .f2 { fill: rgba(255,255,255,.5); } .pl-hero .pl-art .f3 { fill: rgba(0,0,0,.18); }
+    .pl-hero .pl-art .hl { stroke: #fff; }
+    .pl-hero .pl-rank-box img { width: 104px; height: 104px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
+    .pl-hero .pl-rank-box b { color: #fff; }
+    .pl-card-grid { grid-template-columns: 1fr 124px; }
+    .pl-aksi { cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+    .pl-aksi span { font-weight: 800; font-size: 16px; color: #fff; }
+    .pl-ring { position: relative; width: 64px; height: 64px; border: 0; padding: 0; background: none; cursor: pointer; }
+    .pl-ring svg { position: absolute; inset: 0; width: 64px; height: 64px; transform: rotate(-90deg); }
+    .pl-ring .lintas { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 5; }
+    .pl-ring .isi { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset .5s; }
+    .pl-ring b { position: absolute; inset: 8px; border-radius: 50%; background: rgba(6,16,38,.35); color: #fff; display: grid; place-items: center; font-size: 20px; }
+    .pl-btn { border-radius: 999px; }
+    .pl-h3 { color: var(--accent); }
+    .pl-quote { border-left-color: var(--accent); }
+    .pl-ind b { color: var(--accent); }
+    .pl-ava { border-radius: 50%; background: linear-gradient(135deg, var(--c-biru), var(--c-ungu)); color: #fff; }
+    .pl-nav { border: 0; border-radius: 999px; padding: 8px; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
+    .pl-nav button { border-radius: 999px; font-size: 10.5px; color: var(--muted); }
+    .pl-nav button.on { background: transparent; color: var(--accent); }
+    .pl-nav button.on svg { filter: drop-shadow(0 0 6px rgba(34, 211, 238, .7)); }
+    .jalur-btn, .misi-item { border: 0; border-radius: 24px; box-shadow: var(--shadow-sm); }
+    .jalur-btn:first-child { background: var(--c-hijau); color: #fff; } .jalur-btn:first-child .ket { color: rgba(255,255,255,.85); }
+    .jalur-btn:last-child { background: var(--c-biru); color: #fff; } .jalur-btn:last-child .ket { color: rgba(255,255,255,.88); }
+    .jalur-btn { background-image: var(--kilat-kartu); background-size: 300px 300px; }
+    .misi-item { color: #fff; background-image: var(--kilat-kartu); background-size: 300px 300px; padding: 16px; }
+    .misi-item:nth-child(1) { background-color: var(--c-merah); } .misi-item:nth-child(2) { background-color: var(--c-hijau); }
+    .misi-item:nth-child(3) { background-color: var(--c-biru); } .misi-item:nth-child(4) { background-color: var(--c-ungu); }
+    .misi-item .no { background: rgba(255,255,255,.22); color: #fff; border-radius: 50%; }
+    .misi-item.tuntas .no { background: #fff; color: #0a1431; }
+    .misi-item .ttl { font-size: 16px; font-weight: 800; } .misi-item .sub { color: rgba(255,255,255,.85); }
+    .mode-badge { border: 0; background: var(--surface-elevated); color: var(--text); }
+    .modal-box { border: 0 !important; border-radius: 28px !important; }
+    .card { border-radius: 28px; }
+
     /* ===== PRISMA LEGENDS: PENYELARASAN LAYAR AR, STUDIO, & KUIS (DITARUH TERAKHIR) ===== */
-    .ar-pill, .ar-media-btn, .table-gesture-hint { background: rgba(10, 26, 28, 0.88); border: 1px solid #1d4144; color: #eaf4f1; box-shadow: none; }
-    .ar-media-btn.utama { border: 2px solid #a3e635; color: #a3e635; }
-    .ar-reset-btn { color: #a3e635; }
-    .ar-hud-bottom, .table-ar-bottom { background: rgba(16, 40, 43, 0.96); border: 1px solid #1d4144; border-radius: 20px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
-    .ar-scaf-tag { background: #a3e635; color: #0a1a1c; border: 0; }
-    .ar-hud-bottom h3, .table-ar-bottom h3 { color: #eaf4f1; font-weight: 800; }
-    .ar-hud-bottom p, .table-ar-bottom p { color: #b9d0cb; }
-    .ar-panel-chev { color: #8fb0ab; }
-    .btn-table-mode-ar, .btn-table-mode-ar.highlight-gold { background: #183a3e; color: #eaf4f1; border: 1px solid #2a5a5e; box-shadow: none; }
-    .btn-mulai-misi-ar { background: #a3e635; color: #0a1a1c; }
-    #screen-table-ar { background: radial-gradient(120% 60% at 50% 20%, #12343a 0%, #0a1a1c 70%); }
-    .table-switch-pill { background: rgba(16, 40, 43, 0.9); border: 1px solid #1d4144; color: #8fb0ab; }
-    .table-switch-pill.active { background: #183a3e; border-color: #a3e635; color: #a3e635; box-shadow: none; }
-    .btn-table-ctrl { background: #183a3e; border: 1px solid #2a5a5e; color: #eaf4f1; }
-    .btn-arcore-place { background: #a3e635; color: #0a1a1c; border: 0; box-shadow: none; }
-    .brand-word .bw-top, [data-theme="light"] .brand-word .bw-top { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--text); text-shadow: none; }
-    .brand-word .bw-bot, [data-theme="light"] .brand-word .bw-bot { font-family: "Bricolage Grotesque", Inter, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--gold-text); text-shadow: none; margin-top: 0; }
+    .ar-pill, .ar-media-btn, .table-gesture-hint { background: rgba(8, 18, 48, 0.88); border: 1px solid #263c7c; color: #f1f5ff; box-shadow: none; }
+    .ar-media-btn.utama { border: 2px solid #22d3ee; color: #22d3ee; }
+    .ar-reset-btn { color: #22d3ee; }
+    .ar-hud-bottom, .table-ar-bottom { background: rgba(19, 34, 77, 0.96); border: 1px solid #263c7c; border-radius: 20px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+    .ar-scaf-tag { background: #22d3ee; color: #061026; border: 0; }
+    .ar-hud-bottom h3, .table-ar-bottom h3 { color: #f1f5ff; font-weight: 800; }
+    .ar-hud-bottom p, .table-ar-bottom p { color: #c3d0f0; }
+    .ar-panel-chev { color: #9fb3e0; }
+    .btn-table-mode-ar, .btn-table-mode-ar.highlight-gold { background: #1d3170; color: #f1f5ff; border: 1px solid #3552a0; box-shadow: none; }
+    .btn-mulai-misi-ar { background: #22d3ee; color: #061026; }
+    #screen-table-ar { background: radial-gradient(120% 60% at 50% 20%, #1a2f6b 0%, #061026 70%); }
+    .table-switch-pill { background: rgba(19, 34, 77, 0.9); border: 1px solid #263c7c; color: #9fb3e0; }
+    .table-switch-pill.active { background: #1d3170; border-color: #22d3ee; color: #22d3ee; box-shadow: none; }
+    .btn-table-ctrl { background: #1d3170; border: 1px solid #3552a0; color: #f1f5ff; }
+    .btn-arcore-place { background: #22d3ee; color: #061026; border: 0; box-shadow: none; }
+    .brand-word .bw-top, [data-theme="light"] .brand-word .bw-top { font-family: Urbanist, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--text); text-shadow: none; }
+    .brand-word .bw-bot, [data-theme="light"] .brand-word .bw-bot { font-family: Urbanist, sans-serif; font-size: 30px; letter-spacing: -0.4px; color: var(--gold-text); text-shadow: none; margin-top: 0; }
     .brand-word { flex-direction: row; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .brand-word .bw-sub { flex-basis: 100%; text-align: center; color: var(--muted); }
 </style>
@@ -1321,7 +1374,7 @@
       <h1 class="pl-h1">Temukan rumusnya, lalu buktikan di arena.</h1>
       <p class="pl-lead">Tujuan: menemukan sendiri cara menghitung volume prisma dan memakainya untuk memecahkan masalah.</p>
 
-      <section class="pl-card">
+      <section class="pl-card pl-hero ar">
         <div class="pl-card-grid">
           <div>
             <span class="pl-chip">4 MISI</span>
@@ -1332,10 +1385,10 @@
         </div>
         <div class="pl-row"><span>Kemajuan misi</span><span id="pl-misi-teks" class="pl-muted">0 / 4</span></div>
         <div class="pl-bar"><i id="pl-misi-bar" style="width:0%"></i></div>
-        <button type="button" class="pl-btn" id="pl-btn-eksplorasi" onclick="bukaPilihanEksplorasi()">Mulai Eksplorasi →</button>
+        <div class="pl-aksi" onclick="bukaPilihanEksplorasi()"><span id="pl-btn-eksplorasi">Mulai Eksplorasi</span><button type="button" class="pl-ring" aria-label="Buka"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-misi" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
       </section>
 
-      <section class="pl-card">
+      <section class="pl-card pl-hero rank">
         <div class="pl-card-grid">
           <div>
             <span class="pl-chip">KUIS</span>
@@ -1346,7 +1399,7 @@
         </div>
         <div class="pl-row"><span id="pl-rank-target">Nilai terakhir</span><span id="pl-rank-teks" class="pl-muted">–</span></div>
         <div class="pl-bar"><i id="pl-rank-bar" style="width:0%"></i></div>
-        <button type="button" class="pl-btn pl-btn-alt" onclick="bukaFormPushRank()">Masuk Arena →</button>
+        <div class="pl-aksi" onclick="bukaFormPushRank()"><span>Masuk Arena</span><button type="button" class="pl-ring" aria-label="Buka"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-rank" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
       </section>
       <p class="pl-foot">© 2026 PRISMA LEGENDS · SMPN 6 &amp; SMPN 5 Yogyakarta</p>
     </div>
@@ -2573,7 +2626,9 @@
       const tuntas = Misi.bacaTuntas().length;
       document.getElementById("pl-misi-teks").textContent = `${tuntas} / 4`;
       document.getElementById("pl-misi-bar").style.width = `${tuntas * 25}%`;
-      document.getElementById("pl-btn-eksplorasi").textContent = tuntas === 0 ? "Mulai Eksplorasi →" : tuntas >= 4 ? "Ulangi Eksplorasi →" : `Lanjut Misi ${Math.min(4, tuntas + 1)} →`;
+      document.getElementById("pl-btn-eksplorasi").textContent = tuntas === 0 ? "Mulai Eksplorasi" : tuntas >= 4 ? "Ulangi Eksplorasi" : `Lanjut Misi ${Math.min(4, tuntas + 1)}`;
+      const isiCincin = (id, pct) => { const c = document.getElementById(id); if (c) c.style.strokeDashoffset = String(175.9 * (1 - Math.max(0, Math.min(1, pct)))); };
+      isiCincin("pl-ring-misi", tuntas / 4);
 
       let r = null;
       try { r = JSON.parse(localStorage.getItem(RANK_KEY)); } catch (e) {}
@@ -2599,6 +2654,8 @@
         document.getElementById("pl-rank-teks").textContent = "–";
         document.getElementById("pl-rank-bar").style.width = "0%";
       }
+      const lebarRank = parseFloat(document.getElementById("pl-rank-bar").style.width) || 0;
+      isiCincin("pl-ring-rank", lebarRank / 100);
       perbaruiPilIdentitas();
     }
     function perbaruiPilIdentitas() {
