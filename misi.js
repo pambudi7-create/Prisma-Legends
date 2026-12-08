@@ -150,37 +150,37 @@
   // ---------- Tampilan ----------
   const CSS = `
   .misi-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;margin:0 auto;max-width:560px;
-    background:rgba(11,17,32,.96);color:#f8fafc;border-top:2px solid #fbbf24;border-radius:20px 20px 0 0;
-    padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-family:inherit;box-shadow:0 -10px 30px rgba(0,0,0,.5);
+    background:var(--card,#10282b);color:var(--text,#eaf4f1);border:1px solid var(--border,#1d4144);border-bottom:0;border-radius:20px 20px 0 0;
+    padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-family:inherit;box-shadow:0 -10px 30px rgba(0,0,0,.35);
     max-height:62vh;overflow-y:auto;-webkit-tap-highlight-color:transparent}
   .misi-sheet *{box-sizing:border-box}
   .misi-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-  .misi-tag{font-size:11px;font-weight:900;letter-spacing:.6px;color:#fbbf24;text-transform:uppercase}
-  .misi-mini{background:rgba(255,255,255,.1);color:#cbd5e1;border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800}
-  .misi-bar{height:4px;border-radius:4px;background:#1e293b;margin-bottom:10px;overflow:hidden}
-  .misi-bar>i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#38bdf8);transition:width .3s}
+  .misi-tag{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold-text,#a3e635);text-transform:uppercase}
+  .misi-mini{background:var(--surface-elevated,#183a3e);color:var(--muted,#8fb0ab);border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800}
+  .misi-bar{height:6px;border-radius:6px;background:var(--surface,#0c2124);margin-bottom:10px;overflow:hidden}
+  .misi-bar>i{display:block;height:100%;background:var(--accent,#a3e635);transition:width .3s}
   .misi-teks{font-size:14.5px;line-height:1.5;margin:0 0 10px}
-  .misi-teks b{color:#fde68a}
-  .misi-layar{min-height:46px;border:2px solid #334155;border-radius:12px;background:#020617;padding:8px 12px;
-    font-size:22px;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-  .misi-layar.kosong{color:#475569;font-size:14px;font-weight:700}
+  .misi-teks b{color:var(--gold-text,#a3e635)}
+  .misi-layar{min-height:46px;border:1px solid var(--border,#1d4144);border-radius:14px;background:var(--surface,#0c2124);padding:8px 12px;
+    font-size:22px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+  .misi-layar.kosong{color:var(--muted,#8fb0ab);font-size:14px;font-weight:700}
   .misi-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-  .misi-pad button{border:0;border-radius:10px;padding:11px 0;font-size:18px;font-weight:900;background:#1e293b;color:#f8fafc}
-  .misi-pad button.op{background:#312e81;color:#c7d2fe}
-  .misi-pad button.hapus{background:#3f1d2e;color:#fda4af}
+  .misi-pad button{border:0;border-radius:10px;padding:11px 0;font-size:18px;font-weight:900;background:var(--surface-elevated,#183a3e);color:var(--text,#eaf4f1)}
+  .misi-pad button.op{background:var(--surface,#0c2124);color:var(--gold-text,#a3e635);border:1px solid var(--border,#1d4144)}
+  .misi-pad button.hapus{background:var(--surface,#0c2124);color:var(--danger,#f87171);border:1px solid var(--border,#1d4144)}
   .misi-pad button:active{transform:scale(.96)}
   .misi-aksi{display:flex;gap:8px}
   .misi-aksi button{flex:1;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:900}
-  .misi-btn-utama{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1f1300}
-  .misi-btn-dua{background:#1e293b;color:#e2e8f0}
+  .misi-btn-utama{background:var(--accent,#a3e635);color:var(--accent-ink,#0a1a1c)}
+  .misi-btn-dua{background:var(--surface-elevated,#183a3e);color:var(--text,#eaf4f1)}
   .misi-umpan{font-size:13px;line-height:1.45;margin-top:8px;padding:8px 10px;border-radius:10px;display:none}
   .misi-umpan.tampil{display:block}
-  .misi-umpan.ok{background:rgba(16,185,129,.15);color:#6ee7b7}
-  .misi-umpan.no{background:rgba(244,63,94,.14);color:#fda4af}
-  .misi-umpan.info{background:rgba(56,189,248,.13);color:#bae6fd}
+  .misi-umpan.ok{background:rgba(95,211,141,.14);color:var(--success,#5fd38d)}
+  .misi-umpan.no{background:rgba(248,113,113,.13);color:var(--danger,#f87171)}
+  .misi-umpan.info{background:var(--surface,#0c2124);color:var(--score-text,#7dd3c8)}
   .misi-sheet.mini .misi-isi{display:none}
-  .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:#bae6fd}
-  .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:#38bdf8;animation:misiDenyut 1s infinite}
+  .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--score-text,#7dd3c8)}
+  .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#a3e635);animation:misiDenyut 1s infinite}
   @keyframes misiDenyut{50%{opacity:.25}}
   `;
 
