@@ -387,6 +387,8 @@
   // ---------- Kemajuan (hanya di perangkat ini, tanpa nilai) ----------
   const KEY = "PRISMA_LEGENDS_MISI_TUNTAS";
   function bacaTuntas() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  // Misi berurutan: misi ke-idx terbuka bila misi sebelumnya sudah tuntas
+  function terbuka(idx) { return idx <= 0 || bacaTuntas().includes(idx - 1); }
   function simpanTuntas(idx) {
     const t = bacaTuntas();
     if (!t.includes(idx)) { t.push(idx); try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {} }
@@ -433,7 +435,7 @@
   }
 
   window.Misi = {
-    DATA: MISI, mulai, tutup, bacaTuntas,
+    DATA: MISI, mulai, tutup, bacaTuntas, terbuka,
     aktif: () => !!aktif,
     pemutarMixer, pemutarModelViewer,
     _uji: { kanonik, periksa, tokenDariTeks, nilaiAngka }

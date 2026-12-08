@@ -24,7 +24,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=3"></script>
+  <script src="./misi.js?v=4"></script>
 
   <style>
     /* ===================================================================== */
@@ -2681,117 +2681,938 @@
     @media (max-width: 440px) { .pl-brand { font-size: 16.5px !important; letter-spacing: 0 !important; } }
     @media (max-width: 380px) { #pl-id-pill span:last-child { display: none; } #pl-id-pill { padding-right: 4px; } .pl-brand { font-size: 15px !important; letter-spacing: 0 !important; } .btn-lock-secret { margin-left: -2px; } }
   </style>
-  <style id="warna-modern">
-    /* WARNA MODERN: biru & merah cerah + efek 3D berlapis (menimpa blok di atas) */
+  <style id="toy-arena">
+    /* ===================================================================== */
+    /* TOY ARENA: lapisan tampilan terakhir (menimpa blok-blok di atas).     */
+    /* Biru = eksplorasi, merah = kompetisi, kuning = sorotan kecil.         */
+    /* Efek 3D hanya dari box-shadow (tanpa blur) agar ringan di HP siswa.   */
+    /* Ubah warna cukup di token :root / [data-theme] di bawah ini.          */
+    /* ===================================================================== */
+    /* Judul memakai Fredoka bila tersedia; saat ini jatuh ke Sora (lokal). */
+
     :root, [data-theme="dark"], [data-theme="light"] {
-      --biru-1: #5aa9ff; --biru-2: #2f6bff; --biru-3: #1d46d6; --biru-tepi: #13308f;
-      --merah-1: #ff6b7d; --merah-2: #f2294e; --merah-3: #c8133d; --merah-tepi: #7f0b28;
-      --ungu-1: #a78bfa; --ungu-2: #7c3aed; --ungu-tepi: #3f1d8a;
-      --sian-1: #38d4ff; --sian-2: #0ea5e9; --sian-tepi: #0b4f86;
+      --font-display: 'Fredoka', 'Sora', 'Urbanist', -apple-system, sans-serif;
+      --font-hud: 'Urbanist', -apple-system, sans-serif;
+      --font-body: 'Urbanist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      /* Warna merek (sama untuk dua tema) */
+      --biru-1: #4C86FF; --biru-2: #2E63F0; --biru-3: #1F4FD8; --biru-tepi: #13308F;
+      --merah-1: #F0405F; --merah-2: #D91C47; --merah-3: #B3123A; --merah-tepi: #6E0A24;
+      --kuning-1: #FFE27A; --kuning-2: #FFD23F; --kuning-3: #F2B807; --kuning-tepi: #9A6A00; --kuning-ink: #1B1300;
+      --ungu-1: #9D7BFA; --ungu-2: #7C3AED; --ungu-3: #5B21B6; --ungu-tepi: #3F1D8A;
+      --sian-1: #3FB8F5; --sian-2: #1A8FE0; --sian-3: #1466C4; --sian-tepi: #0B3F7A;
+
+      --grad-biru: linear-gradient(165deg, var(--biru-1) 0%, var(--biru-2) 45%, var(--biru-3) 100%);
+      --grad-merah: linear-gradient(165deg, var(--merah-1) 0%, var(--merah-2) 45%, var(--merah-3) 100%);
+      --grad-kuning: linear-gradient(180deg, var(--kuning-1) 0%, var(--kuning-2) 55%, var(--kuning-3) 100%);
+
+      /* Kartu besar: kilau atas + bayangan tepi bawah, tanpa blur di elemen tetap */
       --hero-ar-bg:
-        radial-gradient(90% 70% at 88% 8%, rgba(125, 226, 255, 0.55) 0%, transparent 60%),
-        radial-gradient(70% 70% at 8% 100%, rgba(15, 32, 140, 0.55) 0%, transparent 65%),
-        linear-gradient(160deg, #3f8cff 0%, #2a60f5 48%, #1d46d6 100%);
+        radial-gradient(70% 60% at 92% 4%, rgba(140, 200, 255, 0.45) 0%, transparent 60%),
+        linear-gradient(165deg, #2E63F0 0%, #2557E6 50%, #1A3FB8 100%);
       --hero-rank-bg:
-        radial-gradient(90% 70% at 88% 8%, rgba(255, 196, 120, 0.5) 0%, transparent 60%),
-        radial-gradient(70% 70% at 8% 100%, rgba(110, 8, 40, 0.5) 0%, transparent 65%),
-        linear-gradient(160deg, #ff5a70 0%, #ec2350 48%, #c8133d 100%);
-      --lapis-terang: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -5px 0 rgba(0, 0, 0, 0.18);
+        radial-gradient(70% 60% at 92% 4%, rgba(255, 170, 150, 0.38) 0%, transparent 60%),
+        linear-gradient(165deg, #E0264E 0%, #D11B45 50%, #A8123A 100%);
+      --kilau: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+
+      --rad-l: 24px; --rad-m: 18px; --rad-s: 14px;
+      --tekan: 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --fokus: 0 0 0 3px var(--bg), 0 0 0 6px var(--kuning-2);
     }
 
-    /* Kartu utama: tepi 3D + bayangan berwarna berlapis */
-    .pl-hero { border-radius: 22px 8px 22px 8px; transform: translateZ(0); }
+    /* ---------- TEMA GELAP ---------- */
+    :root, [data-theme="dark"] {
+      --primary: #2E63F0; --primary-dark: #1F4FD8;
+      --accent: #4C86FF; --accent-ink: #ffffff;
+      --score-text: #7FD8FF;
+      --gold: #FFD23F; --gold-bright: #FFE27A; --gold-deep: #9A6A00; --gold-text: #FFD23F;
+      --gold-grad: var(--grad-kuning); --gold-btn-grad: var(--grad-kuning);
+      --gold-border-soft: rgba(120, 150, 255, 0.28); --gold-border-strong: rgba(255, 210, 63, 0.7);
+      --gold-glow: 0 6px 18px rgba(255, 210, 63, 0.25);
+
+      --bg: #0B1230;
+      --bg-accent:
+        radial-gradient(80% 40% at 50% -6%, rgba(46, 99, 240, 0.45) 0%, transparent 70%),
+        radial-gradient(55% 35% at 100% 60%, rgba(217, 28, 71, 0.18) 0%, transparent 70%),
+        radial-gradient(55% 35% at 0% 90%, rgba(46, 99, 240, 0.18) 0%, transparent 70%);
+      --card: linear-gradient(180deg, #17224D 0%, #121B40 100%);
+      --card-solid: #141E45;
+      --surface: #1A2656; --surface-elevated: #223170;
+      --border: rgba(140, 165, 255, 0.24); --border-blue: rgba(110, 150, 255, 0.4);
+      --tepi-kartu: #070C22;
+
+      --text: #F4F6FF; --muted: #B4C0E6;
+      --success: #34D399; --warning: #FBBF24; --danger: #FF6B85; --star-empty: #2A3770;
+
+      --shadow: 0 6px 0 var(--tepi-kartu), 0 18px 28px -14px rgba(0, 0, 0, 0.75);
+      --shadow-sm: 0 3px 0 var(--tepi-kartu), 0 8px 14px -8px rgba(0, 0, 0, 0.6);
+      --header-bg: rgba(11, 18, 48, 0.94);
+      --bottom-bar-bg: #141E45;
+      --victory-card-bg: radial-gradient(circle at 50% 0%, #22337A 0%, #121B40 60%, #0B1230 100%);
+      --wing-bg: #17224D;
+      --ikon-btn-bg: #1E2A5E; --ikon-btn-tepi: #070C22;
+    }
+
+    /* ---------- TEMA TERANG ---------- */
+    [data-theme="light"] {
+      --primary: #2E63F0; --primary-dark: #1F4FD8;
+      --accent: #2E63F0; --accent-ink: #ffffff;
+      --score-text: #1F4FD8;
+      --gold: #F2B807; --gold-bright: #FFE27A; --gold-deep: #9A6A00; --gold-text: #1F4FD8;
+      --gold-grad: var(--grad-kuning); --gold-btn-grad: var(--grad-kuning);
+      --gold-border-soft: rgba(46, 99, 240, 0.22); --gold-border-strong: rgba(46, 99, 240, 0.55);
+      --gold-glow: 0 6px 18px rgba(46, 99, 240, 0.18);
+
+      --bg: #EEF3FF;
+      --bg-accent:
+        radial-gradient(80% 40% at 50% -6%, rgba(76, 134, 255, 0.22) 0%, transparent 70%),
+        radial-gradient(55% 35% at 100% 60%, rgba(240, 64, 95, 0.10) 0%, transparent 70%);
+      --card: #FFFFFF;
+      --card-solid: #FFFFFF;
+      --surface: #F2F5FF; --surface-elevated: #E3EAFF;
+      --border: #CCD8FB; --border-blue: #B6C8FA;
+      --tepi-kartu: #C3CFF2;
+
+      --text: #121A3D; --muted: #4A5880;
+      --success: #047857; --warning: #B45309; --danger: #C8133D; --star-empty: #D3DCF5;
+
+      --shadow: 0 6px 0 var(--tepi-kartu), 0 18px 26px -16px rgba(19, 40, 120, 0.35);
+      --shadow-sm: 0 3px 0 var(--tepi-kartu), 0 8px 14px -8px rgba(19, 40, 120, 0.25);
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --bottom-bar-bg: #FFFFFF;
+      --victory-card-bg: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #EEF3FF 70%, #E3EAFF 100%);
+      --wing-bg: #FFFFFF;
+      --ikon-btn-bg: #FFFFFF; --ikon-btn-tepi: #C3CFF2;
+    }
+
+    body { font-size: 16px; font-weight: 500; line-height: 1.5; }
+
+    /* ---------- APP BAR ---------- */
+    .app-bar { background: var(--header-bg); border-bottom: 1px solid var(--border); box-shadow: none; padding: 7px 14px; }
+    .app-bar::after { display: none; }
+    .pl-brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: 0.2px; color: var(--text); text-shadow: none; }
+    .pl-brand span { background: none; -webkit-text-fill-color: currentColor; filter: none; color: var(--merah-1); margin-left: 5px; text-shadow: none; }
+    [data-theme="light"] .pl-brand span { color: var(--merah-2); }
+
+    .pl-ibtn, .btn-lock-secret {
+      width: 44px; height: 44px; border-radius: var(--rad-s);
+      display: grid; place-items: center; padding: 0;
+      background: var(--ikon-btn-bg); color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 3px 0 var(--ikon-btn-tepi);
+      font: 800 18px var(--font-hud);
+      opacity: 1; cursor: pointer;
+      transition: transform var(--tekan), box-shadow var(--tekan);
+    }
+    .pl-ibtn:active, .btn-lock-secret:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ikon-btn-tepi); }
+    .btn-lock-secret { width: 40px; height: 40px; background: transparent; border-color: transparent; box-shadow: none; color: var(--muted); margin-left: 2px; }
+    .btn-lock-secret svg, .pl-ibtn svg { width: 20px; height: 20px; }
+
+    /* Tombol tema: emoji dari JS disembunyikan, diganti ikon garis matahari/bulan */
+    #btn-theme-toggle { font-size: 0; color: var(--kuning-2); }
+    [data-theme="light"] #btn-theme-toggle { color: var(--biru-3); }
+    #btn-theme-toggle::before {
+      content: ""; width: 22px; height: 22px; background: currentColor;
+      -webkit-mask: var(--ikon-tema) center / contain no-repeat; mask: var(--ikon-tema) center / contain no-repeat;
+    }
+    :root, [data-theme="dark"] {
+      --ikon-tema: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'/%3E%3C/svg%3E");
+    }
+    [data-theme="light"] {
+      --ikon-tema: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
+    }
+
+    .pl-pill { min-height: 44px; border-radius: 999px; background: var(--ikon-btn-bg); border: 1.5px solid var(--border); box-shadow: 0 3px 0 var(--ikon-btn-tepi); font: 700 13px var(--font-hud); color: var(--text); }
+    .pl-pill .pl-ava-s { background: var(--grad-biru); color: #fff; font-size: 12px; width: 30px; height: 30px; }
+    .btn-exit-top { min-height: 40px; border-radius: var(--rad-s); font: 800 13px var(--font-hud); background: var(--grad-merah); color: #fff; border: 1.5px solid rgba(255, 210, 218, 0.7); box-shadow: 0 3px 0 var(--merah-tepi); }
+    [data-theme="light"] .btn-exit-top { background: var(--grad-merah); color: #fff; }
+
+    /* ---------- JUDUL HALAMAN ---------- */
+    .main-container { padding: 10px 16px 112px; }
+    .pl-kicker { font: 800 13px var(--font-hud); letter-spacing: 0.8px; color: var(--score-text); margin: 2px 0 6px; }
+    .pl-kicker::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--merah-1); transform: rotate(45deg); }
+    .pl-h1 { font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.12; letter-spacing: -0.2px; margin: 0 0 6px; color: var(--text); text-shadow: none; }
+    .pl-tab > .pl-h1 { margin-bottom: 14px; }
+    .pl-lead { font-size: 14.5px; line-height: 1.45; color: var(--muted); margin: 0 0 14px; }
+
+    /* ---------- DUA KARTU UTAMA ---------- */
+    .pl-hero {
+      border-radius: var(--rad-l); padding: 14px 14px 12px; margin-bottom: 14px;
+      border: 3px solid rgba(255, 255, 255, 0.85); color: #fff; transform: none;
+    }
+    [data-theme="light"] .pl-hero { border-color: #FFFFFF; }
+    .pl-hero::after { display: none; }
     .pl-hero.ar {
-      border-color: rgba(190, 225, 255, 0.85);
-      box-shadow: var(--lapis-terang), 0 7px 0 var(--biru-tepi),
-        0 16px 26px -6px rgba(47, 107, 255, 0.6), 0 30px 46px -18px rgba(5, 12, 40, 0.7);
+      background-image: var(--hero-ar-bg); background-size: 100% 100%;
+      box-shadow: var(--kilau), 0 7px 0 var(--biru-tepi), 0 18px 26px -10px rgba(46, 99, 240, 0.55);
     }
     .pl-hero.rank {
-      border-color: rgba(255, 205, 210, 0.85);
-      box-shadow: var(--lapis-terang), 0 7px 0 var(--merah-tepi),
-        0 16px 26px -6px rgba(242, 41, 78, 0.55), 0 30px 46px -18px rgba(40, 5, 15, 0.7);
+      background-image: var(--hero-rank-bg); background-size: 100% 100%;
+      box-shadow: var(--kilau), 0 7px 0 var(--merah-tepi), 0 18px 26px -10px rgba(217, 28, 71, 0.5);
     }
-    .pl-hero { margin-bottom: 8px; }
-    .pl-hero .pl-card-title, .pl-hero .pl-card-desc, .pl-hero .pl-muted, .pl-hero .pl-row {
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22), 0 3px 10px rgba(0, 0, 0, 0.25);
+    .pl-card-grid { display: block; position: relative; }
+    .pl-card-grid > div:first-child::before { content: ""; float: right; width: 92px; height: 88px; }
+    .pl-hero.rank .pl-card-grid > div:first-child::before { height: 104px; }
+    .pl-card-grid > .pl-art, .pl-card-grid > .pl-rank-box { position: absolute; top: -2px; right: -2px; }
+    .pl-rank-box { width: 96px; gap: 2px; }
+    .pl-chip {
+      font: 800 12px var(--font-hud); letter-spacing: 1px; color: var(--kuning-ink);
+      background: var(--grad-kuning); border: 0; border-radius: 999px; padding: 4px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 var(--kuning-tepi);
     }
-    .pl-hero .pl-card-desc, .pl-hero .pl-muted { color: #ffffff !important; }
-    .pl-hero .pl-bar { background: rgba(0, 20, 70, 0.4); border-color: rgba(255, 255, 255, 0.45); }
-    .pl-hero.rank .pl-bar { background: rgba(70, 0, 20, 0.4); }
-    .pl-hero .pl-bar i { background: linear-gradient(90deg, #ffffff 0%, #ffe38a 100%); box-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
-    .pl-hero .pl-art, .pl-hero .pl-rank-box img { filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.18)) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35)); }
+    .pl-hero .pl-card-title {
+      font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.1; letter-spacing: 0;
+      margin: 8px 0 4px; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+    .pl-hero .pl-card-desc { font-size: 15px; line-height: 1.4; font-weight: 600; color: #fff !important; text-shadow: none; margin: 0 0 10px; }
+    /* Kemajuan sudah tampil di cincin tombol, jadi batang di kartu utama disembunyikan agar dua kartu muat */
+    .pl-hero .pl-bar { display: none; }
+    .pl-hero .pl-row { margin: 0; clear: both; }
+    .pl-hero .pl-row, .pl-hero .pl-muted { text-shadow: none; }
 
-    /* Tombol aksi di kartu: pil timbul */
+    .pl-art { width: 84px; height: 84px; color: #fff; animation: none; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.2)); }
+    .pl-art .f1 { fill: rgba(255, 255, 255, 0.22); }
+    .pl-art .f2 { fill: rgba(255, 226, 122, 0.85); }
+    .pl-art .f3 { fill: rgba(10, 25, 90, 0.35); }
+    .pl-art .hl { stroke: var(--kuning-1); }
+    .pl-rank-box img { width: 74px; height: 74px; animation: none; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.2)); }
+    .pl-rank-box img.kosong { filter: grayscale(1) brightness(1.4) opacity(0.55); }
+    .pl-rank-box b { font: 800 12px var(--font-hud); letter-spacing: 0.4px; color: #fff; text-shadow: none; }
+
+    .pl-row { font: 700 14px var(--font-hud); letter-spacing: 0.2px; margin-bottom: 6px; }
+    .pl-hero .pl-row, .pl-hero .pl-muted { color: #fff !important; }
+    .pl-bar { height: 12px; padding: 2px; border-radius: 999px; background: rgba(0, 10, 50, 0.35); border: 0; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.2); }
+    .pl-hero.rank .pl-bar { background: rgba(60, 0, 20, 0.35); }
+    .pl-bar i { background: var(--grad-kuning); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+    .pl-hero .pl-bar i { background: var(--grad-kuning); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+
+    /* Baris aksi: pil tebal timbul + tombol bulat kuning */
     .pl-aksi {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.22) 100%), rgba(8, 18, 60, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 0 rgba(0, 0, 0, 0.25), 0 10px 18px -8px rgba(0, 0, 0, 0.5);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      margin-top: 10px; padding: 4px 4px 4px 18px; min-height: 56px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 4px 0 rgba(0, 0, 0, 0.22);
+      transition: transform var(--tekan), box-shadow var(--tekan), background 0.2s ease;
     }
-    .pl-hero.rank .pl-aksi { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.22) 100%), rgba(70, 6, 26, 0.5); }
-    .pl-aksi:hover { border-color: #ffffff; }
-    .pl-aksi:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 rgba(0, 0, 0, 0.25); }
-    .pl-aksi span { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
-    .pl-ring .lintas { stroke: rgba(255, 255, 255, 0.28); }
-    .pl-ring .isi { stroke: #ffffff; }
-    .pl-ring b { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 4px 0 #8a5a0a, 0 8px 14px rgba(0, 0, 0, 0.35); }
-
-    /* Pilihan jalur: biru & merah timbul */
-    .jalur-btn { border-width: 1.5px; transition: transform 0.12s ease, box-shadow 0.12s ease; }
-    .jalur-btn:first-child {
-      background-image: var(--kilat-kartu), linear-gradient(160deg, var(--biru-1) 0%, var(--biru-2) 50%, var(--biru-3) 100%);
-      border-color: rgba(190, 225, 255, 0.85);
-      box-shadow: var(--lapis-terang), 0 6px 0 var(--biru-tepi), 0 14px 22px -8px rgba(47, 107, 255, 0.6);
+    .pl-hero.rank .pl-aksi { background: rgba(255, 255, 255, 0.16); }
+    .pl-aksi:hover { background: rgba(255, 255, 255, 0.24); border-color: #fff; }
+    .pl-aksi:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 0 0 rgba(0, 0, 0, 0.22); }
+    .pl-aksi span { font: 800 17px var(--font-hud); letter-spacing: 0.8px; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2); }
+    .pl-ring, .pl-ring svg { width: 48px; height: 48px; }
+    .pl-ring .lintas { stroke: rgba(255, 255, 255, 0.3); }
+    .pl-ring .isi { stroke: var(--kuning-1); }
+    .pl-ring b {
+      inset: 6px; background: var(--grad-kuning); color: var(--kuning-ink); font-size: 20px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 3px 0 var(--kuning-tepi);
     }
-    .jalur-btn:last-child {
-      background-image: var(--kilat-kartu), linear-gradient(160deg, var(--merah-1) 0%, var(--merah-2) 50%, var(--merah-3) 100%);
-      border-color: rgba(255, 205, 210, 0.85);
-      box-shadow: var(--lapis-terang), 0 6px 0 var(--merah-tepi), 0 14px 22px -8px rgba(242, 41, 78, 0.55);
+    .pl-foot { font-size: 13px; color: var(--muted); letter-spacing: 0.2px; margin-top: 4px; }
+
+    /* ---------- KARTU UMUM & KONTEN TAB ---------- */
+    .card, .pl-card { border-radius: var(--rad-l); border: 1.5px solid var(--border); background: var(--card); box-shadow: var(--shadow); }
+    .card::before, .pl-card::before { display: none; }
+    .pl-hero.pl-card { border: 3px solid rgba(255, 255, 255, 0.85); }
+    [data-theme="light"] .pl-hero.pl-card { border-color: #fff; }
+    .pl-h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--text); }
+    .pl-h3 { font: 800 13px var(--font-hud); letter-spacing: 0.8px; color: var(--gold-text); }
+    .pl-p, .pl-list, .pl-steps { font-size: 15px; line-height: 1.55; }
+    .pl-small { font-size: 13px; }
+    .pl-quote { font-size: 15px; border-left: 4px solid var(--biru-2); background: var(--surface); }
+    .pl-ind li { font-size: 15px; grid-template-columns: 84px 1fr; }
+    .pl-ind b { color: var(--gold-text); }
+    .pl-person b { font-size: 16px; }
+    .pl-person span { font-size: 14px; }
+    .pl-ava { border-radius: var(--rad-s); background: var(--grad-biru); color: #fff; box-shadow: var(--kilau), 0 3px 0 var(--biru-tepi); }
+    .pl-person:nth-of-type(2) .pl-ava { background: var(--grad-merah); box-shadow: var(--kilau), 0 3px 0 var(--merah-tepi); }
+    .home-section-title { font: 800 14px var(--font-hud); color: var(--gold-text); }
+    .modal-box { border-radius: var(--rad-l) !important; border: 1.5px solid var(--border-blue) !important; box-shadow: var(--shadow) !important; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .pl-nav {
+      left: 12px; right: 12px; padding: 6px; gap: 4px;
+      border-radius: 22px; background: var(--bottom-bar-bg);
+      border: 1.5px solid var(--border); backdrop-filter: none;
+      box-shadow: 0 5px 0 var(--tepi-kartu), 0 16px 28px -12px rgba(0, 0, 0, 0.55);
     }
-    .jalur-btn:active { transform: translateY(5px); box-shadow: var(--lapis-terang), 0 1px 0 rgba(0, 0, 0, 0.4); }
-    .jalur-btn b { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
-    .jalur-btn span.ket { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+    .pl-nav button {
+      min-height: 54px; gap: 3px; padding: 6px 0; border-radius: 16px; border: 0;
+      font: 800 12px var(--font-hud); letter-spacing: 0.2px; text-transform: none; color: var(--muted);
+      transition: transform var(--tekan), background 0.2s ease, color 0.2s ease;
+    }
+    .pl-nav button.on {
+      background: var(--grad-biru); color: #fff; border: 0;
+      box-shadow: var(--kilau), 0 3px 0 var(--biru-tepi);
+    }
+    .pl-nav button.on::after { display: none; }
+    .pl-nav button.on svg { filter: none; }
+    .pl-nav button:active { transform: translateY(2px); }
+    .pl-nav svg { width: 22px; height: 22px; }
 
-    /* Daftar misi: merah, biru, sian, ungu (tanpa hijau) */
-    .misi-list { gap: 14px; }
-    .misi-item { border-color: rgba(255, 255, 255, 0.6); transition: transform 0.12s ease, box-shadow 0.12s ease; }
-    .misi-item:nth-child(1) { background-image: var(--kilat-kartu), linear-gradient(160deg, var(--merah-1), var(--merah-2) 55%, var(--merah-3)); box-shadow: var(--lapis-terang), 0 5px 0 var(--merah-tepi), 0 12px 20px -8px rgba(242, 41, 78, 0.55); }
-    .misi-item:nth-child(2) { background-image: var(--kilat-kartu), linear-gradient(160deg, var(--biru-1), var(--biru-2) 55%, var(--biru-3)); box-shadow: var(--lapis-terang), 0 5px 0 var(--biru-tepi), 0 12px 20px -8px rgba(47, 107, 255, 0.55); }
-    .misi-item:nth-child(3) { background-image: var(--kilat-kartu), linear-gradient(160deg, #4fc3ff, #1a8fe0 55%, #1466c4); box-shadow: var(--lapis-terang), 0 5px 0 var(--sian-tepi), 0 12px 20px -8px rgba(14, 165, 233, 0.55); }
-    .misi-item:nth-child(4) { background-image: var(--kilat-kartu), linear-gradient(160deg, #a78bfa, #7c3aed 55%, #5b21b6); box-shadow: var(--lapis-terang), 0 5px 0 var(--ungu-tepi), 0 12px 20px -8px rgba(124, 58, 237, 0.55); }
-    .misi-item:active { transform: translateY(4px); box-shadow: var(--lapis-terang), 0 1px 0 rgba(0, 0, 0, 0.4); }
-    .misi-item, .misi-item * { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
-    .misi-item .no { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.8); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 rgba(0, 0, 0, 0.2); }
-
-    /* Tombol umum: tepi 3D */
-    .btn { transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease; }
+    /* ---------- TOMBOL UMUM (3D) ---------- */
+    .btn { border-radius: var(--rad-s); font: 800 15px var(--font-hud); letter-spacing: 0.5px; min-height: 48px; transition: transform var(--tekan), box-shadow var(--tekan), filter 0.2s ease; }
     .btn-primary {
-      background: linear-gradient(180deg, var(--biru-1) 0%, var(--biru-2) 55%, var(--biru-3) 100%);
-      border-color: rgba(190, 225, 255, 0.8);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--biru-tepi), 0 10px 18px -6px rgba(47, 107, 255, 0.6);
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+      background: var(--grad-biru); color: #fff; border: 1.5px solid rgba(200, 220, 255, 0.8);
+      box-shadow: var(--kilau), 0 5px 0 var(--biru-tepi), 0 12px 18px -8px rgba(46, 99, 240, 0.55);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
     }
-    .btn-success {
-      background: linear-gradient(180deg, var(--merah-1) 0%, var(--merah-2) 55%, var(--merah-3) 100%);
-      border-color: rgba(255, 205, 210, 0.8);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--merah-tepi), 0 10px 18px -6px rgba(242, 41, 78, 0.55);
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    .btn-success, .btn-gold {
+      background: var(--grad-merah); color: #fff; border: 1.5px solid rgba(255, 210, 218, 0.8);
+      box-shadow: var(--kilau), 0 5px 0 var(--merah-tepi), 0 12px 18px -8px rgba(217, 28, 71, 0.5);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
     }
-    .btn-gold { box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.75), 0 4px 0 #8a5a0a, 0 10px 18px -6px rgba(232, 185, 84, 0.6); }
-    .btn-secondary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 0 rgba(0, 0, 0, 0.28), 0 8px 14px -6px rgba(0, 0, 0, 0.4); }
-    [data-theme="light"] .btn-secondary { box-shadow: inset 0 1px 0 #ffffff, 0 4px 0 #c9bfa8, 0 8px 14px -6px rgba(80, 60, 20, 0.25); }
+    .btn-secondary {
+      background: var(--card-solid); color: var(--text); border: 1.5px solid var(--border);
+      box-shadow: 0 5px 0 var(--tepi-kartu);
+    }
+    [data-theme="light"] .btn-secondary { box-shadow: 0 5px 0 var(--tepi-kartu); }
     .btn-primary:active:not(:disabled), .btn-success:active:not(:disabled), .btn-gold:active:not(:disabled), .btn-secondary:active:not(:disabled) {
-      transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 0 rgba(0, 0, 0, 0.35);
+      transform: translateY(4px); box-shadow: var(--kilau), 0 1px 0 rgba(0, 0, 0, 0.3);
+    }
+    .select-field, .input-field { border-radius: var(--rad-s); font-size: 16px; min-height: 48px; }
+
+    /* ---------- PILIH JALUR & DAFTAR MISI ---------- */
+    .jalur-btn { border-radius: var(--rad-m); border: 3px solid rgba(255, 255, 255, 0.85); padding: 16px; transition: transform var(--tekan), box-shadow var(--tekan); }
+    .jalur-btn:first-child { background-image: var(--grad-biru); border-color: rgba(255, 255, 255, 0.85); box-shadow: var(--kilau), 0 6px 0 var(--biru-tepi), 0 14px 22px -10px rgba(46, 99, 240, 0.55); }
+    .jalur-btn:last-child { background-image: var(--grad-merah); border-color: rgba(255, 255, 255, 0.85); box-shadow: var(--kilau), 0 6px 0 var(--merah-tepi), 0 14px 22px -10px rgba(217, 28, 71, 0.5); }
+    .jalur-btn:active { transform: translateY(5px); box-shadow: var(--kilau), 0 1px 0 rgba(0, 0, 0, 0.35); }
+    .jalur-btn .ikon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--rad-s); background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .jalur-btn .ikon svg { width: 26px; height: 26px; }
+    .jalur-btn b { color: #fff; font-size: 17px; text-shadow: none; }
+    .jalur-btn span.ket { color: #fff; font-size: 14px; text-shadow: none; }
+
+    .misi-list { gap: 16px; }
+    .misi-item { border: 3px solid rgba(255, 255, 255, 0.85); border-radius: var(--rad-m); padding: 14px; transition: transform var(--tekan), box-shadow var(--tekan); }
+    .misi-item:nth-child(1) { background-image: var(--grad-merah); box-shadow: var(--kilau), 0 5px 0 var(--merah-tepi); }
+    .misi-item:nth-child(2) { background-image: var(--grad-biru); box-shadow: var(--kilau), 0 5px 0 var(--biru-tepi); }
+    .misi-item:nth-child(3) { background-image: linear-gradient(165deg, var(--sian-1), var(--sian-2) 45%, var(--sian-3)); box-shadow: var(--kilau), 0 5px 0 var(--sian-tepi); }
+    .misi-item:nth-child(4) { background-image: linear-gradient(165deg, var(--ungu-1), var(--ungu-2) 45%, var(--ungu-3)); box-shadow: var(--kilau), 0 5px 0 var(--ungu-tepi); }
+    .misi-item:active { transform: translateY(4px); box-shadow: var(--kilau), 0 1px 0 rgba(0, 0, 0, 0.35); }
+    .misi-item, .misi-item * { color: #fff; text-shadow: none; }
+    .misi-item .ttl { font-size: 16px; }
+    .misi-item .sub { font-size: 14px; color: #fff; opacity: 0.95; }
+    .misi-item .no { width: 44px; height: 44px; border-radius: var(--rad-s); background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.8); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); color: #fff !important; }
+    .misi-item.tuntas .no { background: var(--grad-kuning); color: var(--kuning-ink) !important; }
+    .mode-badge { font-size: 14px; border-radius: var(--rad-s); }
+
+    /* Keypad, nomor soal, tombol misi */
+    .kp-lock { border: 1.5px solid rgba(200, 220, 255, 0.8) !important; background: var(--grad-biru) !important; color: #fff !important; box-shadow: var(--kilau), 0 4px 0 var(--biru-tepi); }
+    .num-btn.done { background: var(--grad-biru) !important; border-color: #BFD3FF !important; color: #fff !important; }
+    .misi-btn-utama { background: var(--grad-biru) !important; color: #fff !important; border: 1.5px solid rgba(200, 220, 255, 0.8) !important; box-shadow: var(--kilau), 0 4px 0 var(--biru-tepi), 0 10px 18px -8px rgba(46, 99, 240, 0.5) !important; }
+    .misi-btn-utama:active { transform: translateY(3px); box-shadow: var(--kilau), 0 1px 0 var(--biru-tepi) !important; }
+
+    /* ---------- AKSESIBILITAS ---------- */
+    :focus-visible { outline: 3px solid var(--kuning-2); outline-offset: 3px; }
+    .pl-ring:focus-visible { outline-offset: 1px; border-radius: 50%; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
 
-    /* Keypad & nomor soal: hijau diganti biru */
-    .kp-lock { border: 1.5px solid rgba(190, 225, 255, 0.8) !important; background: linear-gradient(180deg, var(--biru-1), var(--biru-2) 55%, var(--biru-3)) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--biru-tepi); }
-    .num-btn.done { background: linear-gradient(180deg, var(--biru-1), var(--biru-3)) !important; border-color: #bfdbfe !important; color: #fff !important; }
-    .misi-btn-utama { background: linear-gradient(180deg, var(--biru-1), var(--biru-2) 55%, var(--biru-3)) !important; color: #fff !important; border: 1.5px solid rgba(190, 225, 255, 0.8) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--biru-tepi), 0 10px 18px -6px rgba(47, 107, 255, 0.55) !important; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
-    .misi-btn-utama:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 0 var(--biru-tepi) !important; }
+    /* ---------- LAYAR PENDEK: dua kartu tetap muat ---------- */
+    @media (max-height: 760px) {
+      .pl-lead { font-size: 14px; margin-bottom: 12px; }
+      .pl-h1 { font-size: 25px; }
+      .pl-hero { padding: 14px 14px 12px; margin-bottom: 14px; }
+      .pl-hero .pl-card-desc { font-size: 14px; }
+      .pl-art { width: 76px; height: 76px; }
+      .pl-rank-box img { width: 66px; height: 66px; }
+    }
+    @media (max-width: 380px) {
+      .pl-brand { font-size: 17px !important; }
+      .pl-ibtn { width: 42px; height: 42px; }
+    }
   </style>
 
 
+  <style id="fantasy-rpg">
+    @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(./fonts/BarlowCondensed-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url(./fonts/BarlowCondensed-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: swap; src: url(./fonts/Cinzel-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    /* ===================================================================== */
+    /* FANTASY RPG: panel ungu malam, bingkai tipis lavender, ornamen emas,  */
+    /* tombol pil berpendar. Lapisan terakhir, menimpa toy-arena di atasnya. */
+    /* Biru-ungu = eksplorasi, merah "bulan darah" = Push Rank, emas = koin. */
+    /* ===================================================================== */
+    :root, [data-theme="dark"], [data-theme="light"] {
+      --font-display: 'Barlow Condensed', 'Sora', 'Urbanist', sans-serif;
+      --font-brand: 'Cinzel', Georgia, 'Times New Roman', serif;
+
+      --ungu-terang: #B79BFF; --ungu-1: #9B6BFF; --ungu-2: #6D3BEA; --ungu-3: #4A22B8; --ungu-tepi: #241066;
+      --darah-1: #FF5C7A; --darah-2: #D81E4C; --darah-3: #8E0F37; --darah-tepi: #3E0518;
+      --emas-1: #FFE7A3; --emas-2: #F5C451; --emas-3: #C8901E; --emas-tepi: #6E4A08; --emas-ink: #2A1A00;
+      --sian-rpg: #4FE3D6;
+      --grad-emas: linear-gradient(180deg, var(--emas-1) 0%, var(--emas-2) 45%, var(--emas-3) 100%);
+      --grad-ungu: linear-gradient(180deg, var(--ungu-1) 0%, var(--ungu-2) 55%, var(--ungu-3) 100%);
+      --grad-darah: linear-gradient(180deg, var(--darah-1) 0%, var(--darah-2) 55%, var(--darah-3) 100%);
+      --garis-panel: rgba(196, 170, 255, 0.38);
+      --pendar-ungu: 0 0 26px -6px rgba(140, 90, 255, 0.65);
+      --pendar-darah: 0 0 26px -6px rgba(255, 50, 90, 0.6);
+      --kilau-rpg: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      /* Ornamen: permata emas dengan sayap garis, dipasang di tengah tepi panel */
+      --ornamen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cg fill='none' stroke='%23E9C46A' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M4 10 H44 M76 10 H116'/%3E%3Cpath d='M30 10 Q40 3 48 8 M90 10 Q80 3 72 8' stroke-width='1'/%3E%3Cpath d='M30 10 Q40 17 48 12 M90 10 Q80 17 72 12' stroke-width='1'/%3E%3C/g%3E%3Cpath d='M60 1 L68 10 L60 19 L52 10 Z' fill='%23F5C451' stroke='%23FFF1C2' stroke-width='1'/%3E%3Cpath d='M60 5 L64 10 L60 15 L56 10 Z' fill='%239B6BFF'/%3E%3C/svg%3E");
+      /* Rasi bintang samar untuk latar */
+      --bintang: radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.5), transparent 60%),
+        radial-gradient(1px 1px at 70% 12%, rgba(255, 255, 255, 0.4), transparent 60%),
+        radial-gradient(1.5px 1.5px at 85% 70%, rgba(200, 180, 255, 0.5), transparent 60%),
+        radial-gradient(1px 1px at 40% 85%, rgba(255, 255, 255, 0.35), transparent 60%);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0717;
+      --bg-accent:
+        radial-gradient(70% 38% at 18% -4%, rgba(120, 70, 255, 0.42) 0%, transparent 70%),
+        radial-gradient(55% 35% at 100% 55%, rgba(200, 30, 80, 0.20) 0%, transparent 70%),
+        radial-gradient(60% 35% at 0% 95%, rgba(90, 50, 220, 0.22) 0%, transparent 70%);
+      --card: linear-gradient(170deg, rgba(42, 24, 92, 0.92) 0%, rgba(20, 12, 46, 0.96) 100%);
+      --card-solid: #1A1038;
+      --surface: rgba(48, 28, 104, 0.7); --surface-elevated: #2A1A5E;
+      --border: var(--garis-panel); --border-blue: rgba(196, 170, 255, 0.55);
+      --tepi-kartu: #05030C;
+      --text: #F3EEFF; --muted: #BBAEE0;
+      --gold: #F5C451; --gold-text: #F5C451; --score-text: #C9B6FF;
+      --accent: #9B6BFF; --primary: #6D3BEA;
+      --header-bg: rgba(18, 11, 40, 0.92);
+      --bottom-bar-bg: rgba(20, 12, 46, 0.97);
+      --ikon-btn-bg: rgba(48, 28, 104, 0.75); --ikon-btn-tepi: transparent;
+      --shadow: var(--kilau-rpg), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 18px 34px -16px rgba(0, 0, 0, 0.9), 0 0 30px -14px rgba(140, 90, 255, 0.5);
+      --shadow-sm: 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+    }
+    [data-theme="light"] {
+      --bg: #F1ECFB;
+      --bg-accent:
+        radial-gradient(70% 38% at 18% -4%, rgba(155, 107, 255, 0.25) 0%, transparent 70%),
+        radial-gradient(55% 35% at 100% 55%, rgba(216, 30, 76, 0.08) 0%, transparent 70%);
+      --card: linear-gradient(180deg, #FFFFFF 0%, #F8F4FF 100%);
+      --card-solid: #FFFFFF;
+      --surface: #F3EEFF; --surface-elevated: #E7DEFF;
+      --border: rgba(109, 59, 234, 0.25); --border-blue: rgba(109, 59, 234, 0.45);
+      --tepi-kartu: #D8CCF5;
+      --text: #1C1238; --muted: #5A4D80;
+      --gold: #C8901E; --gold-text: #6D3BEA; --score-text: #6D3BEA;
+      --accent: #6D3BEA; --primary: #6D3BEA;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --bottom-bar-bg: #FFFFFF;
+      --ikon-btn-bg: #FFFFFF; --ikon-btn-tepi: transparent;
+      --shadow: 0 0 0 1px rgba(109, 59, 234, 0.08), 0 16px 28px -16px rgba(60, 30, 140, 0.35);
+    }
+    [data-theme="dark"] body { background-image: var(--bintang), var(--bg-accent); background-size: 260px 260px, 100% 100%; }
+
+    /* ---------- HEADER: kapsul bergaris tipis ---------- */
+    .app-bar {
+      margin: 8px 10px 0; top: 8px; border-radius: 999px; padding: 6px 8px 6px 18px;
+      border: 1.5px solid var(--border); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+    }
+    .pl-brand { font-family: var(--font-brand); font-weight: 700; font-size: 19px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .pl-brand span { color: var(--emas-2); }
+    [data-theme="light"] .pl-brand span { color: var(--emas-3); }
+    .pl-ibtn { border-radius: 50%; border: 1.5px solid var(--border); box-shadow: none; }
+    #btn-theme-toggle { color: var(--emas-2); }
+    [data-theme="light"] #btn-theme-toggle { color: var(--ungu-2); }
+    .btn-lock-secret { border-radius: 50%; }
+
+    /* ---------- JUDUL HALAMAN ---------- */
+    .main-container { padding-top: 16px; }
+    .pl-kicker { font: 700 12px var(--font-hud); letter-spacing: 2.4px; text-transform: uppercase; color: var(--score-text); }
+    .pl-kicker::before { width: 9px; height: 9px; border-radius: 1px; background: var(--emas-2); box-shadow: 0 0 8px rgba(245, 196, 81, 0.8); }
+    .pl-h1 { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.02; text-transform: uppercase; letter-spacing: 0.4px; }
+    [data-theme="dark"] .pl-h1 { text-shadow: 0 0 22px rgba(155, 107, 255, 0.45); }
+
+    /* ---------- DUA KARTU UTAMA: panel ajaib ---------- */
+    .pl-hero {
+      border-radius: 24px; border: 1.5px solid rgba(214, 196, 255, 0.55) !important; color: #fff;
+      padding-top: 18px; margin-bottom: 18px;
+      background-size: 100% 100% !important;
+    }
+    .pl-hero.ar {
+      background-image:
+        radial-gradient(60% 55% at 88% 12%, rgba(120, 160, 255, 0.45) 0%, transparent 65%),
+        radial-gradient(70% 60% at 0% 100%, rgba(155, 107, 255, 0.45) 0%, transparent 70%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 18px),
+        linear-gradient(165deg, #3A1F9A 0%, #26147A 45%, #160B48 100%) !important;
+      box-shadow: var(--kilau-rpg), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 34px -16px rgba(0, 0, 0, 0.9), var(--pendar-ungu) !important;
+    }
+    .pl-hero.rank {
+      background-image:
+        radial-gradient(28% 26% at 84% 22%, rgba(255, 70, 90, 0.85) 0%, rgba(200, 20, 60, 0.35) 55%, transparent 75%),
+        radial-gradient(70% 60% at 0% 100%, rgba(155, 60, 200, 0.40) 0%, transparent 70%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 18px),
+        linear-gradient(165deg, #5B1546 0%, #3A0C36 45%, #1C0826 100%) !important;
+      box-shadow: var(--kilau-rpg), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 34px -16px rgba(0, 0, 0, 0.9), var(--pendar-darah) !important;
+    }
+    /* Ornamen emas di tepi atas dan bawah kartu */
+    .pl-hero::before, .pl-hero::after {
+      content: "" !important; display: block !important; position: absolute; left: 50%; width: 120px; height: 20px;
+      transform: translateX(-50%); background: var(--ornamen) center / contain no-repeat; pointer-events: none; animation: none;
+      filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.6));
+    }
+    .pl-hero::before { top: -3px; }
+    .pl-hero.ar .pl-card-grid > div:first-child::before { height: 104px; }
+    .pl-hero.ar .pl-art { top: 6px; }
+    .pl-hero::after { bottom: -3px; top: auto; }
+
+    .pl-chip {
+      font: 700 12px var(--font-hud); letter-spacing: 1.8px; text-transform: uppercase; color: #fff;
+      background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(214, 196, 255, 0.7); border-radius: 999px;
+      padding: 4px 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .pl-hero .pl-card-title {
+      font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; letter-spacing: 0.6px;
+      margin: 10px 0 6px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+    .pl-hero .pl-card-desc { font-weight: 500; color: #EDE6FF !important; }
+    .pl-hero .pl-row { text-transform: uppercase; letter-spacing: 1.4px; font-size: 13px; color: #E2D8FF !important; }
+    .pl-hero .pl-muted { color: var(--emas-1) !important; }
+
+    .pl-art { color: #E9DDFF; filter: drop-shadow(0 0 12px rgba(155, 107, 255, 0.8)); }
+    .pl-art .f1 { fill: rgba(155, 107, 255, 0.35); } .pl-art .f2 { fill: rgba(245, 196, 81, 0.85); } .pl-art .f3 { fill: rgba(20, 8, 60, 0.55); }
+    .pl-art .hl { stroke: var(--emas-1); }
+    .pl-rank-box img { filter: drop-shadow(0 0 14px rgba(255, 80, 110, 0.7)); }
+    .pl-rank-box b { color: var(--emas-1); letter-spacing: 1px; }
+
+    /* Tombol aksi: pil ungu / merah berpendar, koin emas di kanan */
+    .pl-aksi {
+      border-radius: 999px; border: 1.5px solid rgba(230, 215, 255, 0.75) !important; min-height: 56px;
+      background: linear-gradient(180deg, rgba(185, 150, 255, 0.95) 0%, #7B46F0 50%, #5528C8 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 0 rgba(30, 0, 90, 0.35), 0 0 22px -4px rgba(150, 100, 255, 0.85), 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+    }
+    .pl-hero.rank .pl-aksi {
+      background: linear-gradient(180deg, #FF7E95 0%, #E0234F 50%, #A2113D 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(70, 0, 20, 0.35), 0 0 22px -4px rgba(255, 60, 100, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+    }
+    .pl-aksi:hover { filter: brightness(1.06); }
+    .pl-aksi:active { transform: translateY(2px); filter: brightness(0.95); }
+    .pl-aksi span { font: 700 21px var(--font-display); letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+    .pl-ring .lintas { stroke: rgba(255, 255, 255, 0.25); }
+    .pl-ring .isi { stroke: var(--emas-1); }
+    .pl-ring b {
+      background: radial-gradient(circle at 35% 30%, #FFF4C8 0%, var(--emas-2) 40%, var(--emas-3) 100%); color: var(--emas-ink);
+      box-shadow: inset 0 0 0 2px rgba(255, 240, 190, 0.8), inset 0 -3px 0 rgba(110, 74, 8, 0.5), 0 0 12px rgba(245, 196, 81, 0.7);
+    }
+    .pl-foot { letter-spacing: 1px; }
+
+    /* ---------- KARTU UMUM ---------- */
+    .card, .pl-card { border-radius: 22px; border: 1.5px solid var(--border); }
+    .pl-card:not(.pl-hero)::before {
+      content: "" !important; display: block !important; position: absolute; top: -3px; left: 50%; width: 96px; height: 16px; transform: translateX(-50%);
+      background: var(--ornamen) center / contain no-repeat;
+    }
+    .pl-h2 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.6px; font-size: 28px; }
+    .pl-h3 { letter-spacing: 2px; text-transform: uppercase; }
+    .pl-h3::before { background: var(--emas-2) !important; }
+    .pl-quote { border-left-color: var(--ungu-1); }
+    .pl-ava { border-radius: 50%; background: var(--grad-ungu); box-shadow: inset 0 0 0 2px rgba(255, 231, 163, 0.8), 0 0 14px -2px rgba(155, 107, 255, 0.7); }
+    .pl-person:nth-of-type(2) .pl-ava { background: var(--grad-darah); box-shadow: inset 0 0 0 2px rgba(255, 231, 163, 0.8), 0 0 14px -2px rgba(255, 60, 100, 0.6); }
+    .modal-box { border: 1.5px solid var(--border-blue) !important; }
+
+    /* ---------- BOTTOM NAV: kapsul seperti menu lobi ---------- */
+    .pl-nav { border-radius: 999px; padding: 6px; border: 1.5px solid var(--border); box-shadow: 0 0 24px -8px rgba(140, 90, 255, 0.55), 0 16px 28px -12px rgba(0, 0, 0, 0.8); }
+    [data-theme="light"] .pl-nav { box-shadow: 0 12px 24px -12px rgba(60, 30, 140, 0.35); }
+    .pl-nav button { border-radius: 999px; text-transform: uppercase; font: 700 14px var(--font-display); letter-spacing: 0.8px; white-space: nowrap; min-width: 0; }
+    .pl-nav button.on {
+      background: linear-gradient(180deg, rgba(155, 107, 255, 0.45), rgba(109, 59, 234, 0.25)); color: #fff;
+      box-shadow: inset 0 0 0 1.5px rgba(214, 196, 255, 0.7), 0 0 16px -4px rgba(155, 107, 255, 0.8);
+    }
+    [data-theme="light"] .pl-nav button.on { background: var(--grad-ungu); color: #fff; }
+
+    /* ---------- TOMBOL UMUM ---------- */
+    .btn { border-radius: 999px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .btn-primary, .btn-success {
+      background: var(--grad-ungu); border: 1.5px solid rgba(230, 215, 255, 0.75); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 20px -6px rgba(150, 100, 255, 0.85), 0 8px 14px -8px rgba(0, 0, 0, 0.7);
+    }
+    .btn-gold {
+      background: var(--grad-emas); border: 1.5px solid #FFF1C2; color: var(--emas-ink); text-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -3px 0 rgba(110, 74, 8, 0.4), 0 0 18px -6px rgba(245, 196, 81, 0.8);
+    }
+    .btn-secondary { box-shadow: none; border: 1.5px solid var(--border); }
+    .btn-primary:active:not(:disabled), .btn-success:active:not(:disabled), .btn-gold:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: translateY(2px); filter: brightness(0.95); }
+
+    /* ---------- JALUR & MISI ---------- */
+    .jalur-btn, .misi-item { border-radius: 20px; border: 1.5px solid rgba(214, 196, 255, 0.6) !important; }
+    .jalur-btn:first-child { background-image: linear-gradient(165deg, #4A28B8, #2A1580) !important; box-shadow: var(--pendar-ungu), 0 10px 18px -10px rgba(0, 0, 0, 0.8) !important; }
+    .jalur-btn:last-child { background-image: linear-gradient(165deg, #A3184A, #4A0C36) !important; box-shadow: var(--pendar-darah), 0 10px 18px -10px rgba(0, 0, 0, 0.8) !important; }
+    .jalur-btn .ikon { border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 231, 163, 0.7); color: var(--emas-1); }
+    .misi-item:nth-child(1) { background-image: linear-gradient(165deg, #4A28B8, #23126E) !important; box-shadow: var(--pendar-ungu) !important; }
+    .misi-item:nth-child(2) { background-image: linear-gradient(165deg, #2E4BC8, #15226E) !important; box-shadow: 0 0 26px -6px rgba(70, 120, 255, 0.6) !important; }
+    .misi-item:nth-child(3) { background-image: linear-gradient(165deg, #137A8C, #0B3550) !important; box-shadow: 0 0 26px -6px rgba(79, 227, 214, 0.5) !important; }
+    .misi-item:nth-child(4) { background-image: linear-gradient(165deg, #A3184A, #4A0C36) !important; box-shadow: var(--pendar-darah) !important; }
+    .misi-item .no { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF4C8 0%, var(--emas-2) 40%, var(--emas-3) 100%); border: 0; color: var(--emas-ink) !important; text-shadow: none; box-shadow: inset 0 -3px 0 rgba(110, 74, 8, 0.45), 0 0 10px rgba(245, 196, 81, 0.6); }
+    .kp-lock, .misi-btn-utama, .num-btn.done { background: var(--grad-ungu) !important; border-color: rgba(230, 215, 255, 0.75) !important; box-shadow: 0 0 18px -6px rgba(150, 100, 255, 0.85) !important; }
+
+    /* ===================================================================== */
+    /* MOBILE FIRST RINGKAS: logo berdenyut, kartu bercahaya bergaris tepi,  */
+    /* ukuran teks dan tombol dirapatkan agar beranda muat satu layar HP.    */
+    /* ===================================================================== */
+    .app-bar { margin: 6px 8px 0; top: 6px; padding: 4px 6px 4px 14px; }
+    .pl-brand { font-size: 15px; letter-spacing: 1.2px; }
+    .pl-ibtn { width: 40px; height: 40px; }
+    #btn-theme-toggle::before { width: 20px; height: 20px; }
+    .btn-lock-secret { width: 36px; height: 36px; }
+    .main-container { padding: 10px 14px 96px; }
+
+    /* Kepala beranda: logo berdenyut + judul */
+    .pl-home-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin: 0 0 12px; }
+    .pl-home-head .pl-logo { width: 150px; }
+    .pl-home-head .pl-kicker { font-size: 11.5px; letter-spacing: 1.4px; margin: 0 0 2px; line-height: 1.3; justify-content: center; }
+    .pl-home-head .pl-h1 { font-size: 18px; line-height: 1.15; letter-spacing: 0.6px; margin: 0; }
+    .pl-logo { position: relative; display: grid; place-items: center; isolation: isolate; }
+    .pl-logo::before {
+      content: ""; position: absolute; inset: -14px -6px; z-index: -1; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(90, 170, 255, 0.75) 0%, rgba(140, 90, 255, 0.45) 45%, transparent 100%);
+      filter: blur(6px); animation: ambienLogo 3.2s ease-in-out infinite;
+    }
+    .pl-logo img {
+      width: 100%; height: auto; display: block;
+      animation: denyutLogo 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(110, 180, 255, 0.55));
+    }
+    [data-theme="light"] .pl-logo::before { background: radial-gradient(closest-side, rgba(90, 150, 255, 0.55) 0%, rgba(155, 107, 255, 0.3) 50%, transparent 100%); }
+    @keyframes denyutLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @keyframes ambienLogo { 0%, 100% { opacity: 0.55; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.08); } }
+
+    /* Kartu utama: lebih ringkas */
+    .pl-hero { padding: 14px 14px 12px; margin-bottom: 14px; border-radius: 22px; }
+    .pl-chip { font-size: 11.5px; padding: 3px 10px; letter-spacing: 1.4px; }
+    .pl-hero .pl-card-title { font-size: 27px; margin: 7px 0 4px; }
+    .pl-hero .pl-card-desc { font-size: 14px; line-height: 1.38; margin-bottom: 8px; }
+    .pl-hero .pl-row { font-size: 12px; letter-spacing: 1.2px; margin-bottom: 0; }
+    .pl-card-grid > div:first-child::before { width: 84px; height: 80px; }
+    .pl-hero.ar .pl-card-grid > div:first-child::before { height: 86px; }
+    .pl-hero.rank .pl-card-grid > div:first-child::before { height: 96px; }
+    .pl-hero .pl-art { width: 72px; height: 72px; }
+    .pl-hero.ar .pl-art { top: 4px; }
+    .pl-rank-box { width: 84px; }
+    .pl-hero .pl-rank-box img { width: 72px; height: 72px; }
+    .pl-rank-box b { font-size: 11.5px; line-height: 1.2; }
+    .pl-aksi { min-height: 48px; margin-top: 8px; padding: 3px 3px 3px 16px; }
+    .pl-aksi span { font-size: 18px; letter-spacing: 1.6px; }
+    .pl-ring, .pl-ring svg { width: 42px; height: 42px; }
+    .pl-ring b { inset: 5px; font-size: 17px; }
+    .pl-foot { font-size: 12px; }
+
+    /* Garis tepi berlapis: bingkai luar terang di atas, gelap di bawah, plus garis dalam */
+    .pl-hero {
+      border-top-color: rgba(240, 230, 255, 0.85) !important;
+      border-left-color: rgba(214, 196, 255, 0.55) !important;
+      border-right-color: rgba(214, 196, 255, 0.55) !important;
+      border-bottom-color: rgba(120, 90, 200, 0.45) !important;
+      outline: 1px solid rgba(230, 215, 255, 0.22); outline-offset: -6px;
+    }
+    .pl-hero.rank { outline-color: rgba(255, 200, 215, 0.24); }
+    .pl-hero.ar {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+        inset 0 0 22px -6px rgba(170, 140, 255, 0.55),
+        0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 30px -6px rgba(120, 110, 255, 0.75), 0 18px 30px -16px rgba(0, 0, 0, 0.9) !important;
+    }
+    .pl-hero.rank {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+        inset 0 0 22px -6px rgba(255, 110, 140, 0.5),
+        0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 30px -6px rgba(255, 50, 95, 0.7), 0 18px 30px -16px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    /* Kilau cahaya yang melintas pelan di kartu */
+    .pl-hero.ar, .pl-hero.rank {
+      background-size: 260% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+      background-repeat: no-repeat !important;
+      animation: kilauKartu 7s ease-in-out infinite;
+    }
+    .pl-hero.rank { animation-delay: 1.2s; }
+    .pl-hero.ar {
+      background-image:
+        linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.16) 47%, rgba(200, 225, 255, 0.28) 50%, rgba(255, 255, 255, 0.16) 53%, transparent 62%),
+        radial-gradient(60% 55% at 88% 12%, rgba(120, 160, 255, 0.45) 0%, transparent 65%),
+        radial-gradient(70% 60% at 0% 100%, rgba(155, 107, 255, 0.45) 0%, transparent 70%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 18px),
+        linear-gradient(165deg, #3A1F9A 0%, #26147A 45%, #160B48 100%) !important;
+    }
+    .pl-hero.rank {
+      background-image:
+        linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.14) 47%, rgba(255, 215, 225, 0.26) 50%, rgba(255, 255, 255, 0.14) 53%, transparent 62%),
+        radial-gradient(28% 26% at 84% 22%, rgba(255, 70, 90, 0.85) 0%, rgba(200, 20, 60, 0.35) 55%, transparent 75%),
+        radial-gradient(70% 60% at 0% 100%, rgba(155, 60, 200, 0.40) 0%, transparent 70%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 18px),
+        linear-gradient(165deg, #5B1546 0%, #3A0C36 45%, #1C0826 100%) !important;
+    }
+    @keyframes kilauKartu {
+      0%, 55% { background-position: 130% 0, 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: -30% 0, 0 0, 0 0, 0 0, 0 0; }
+    }
+
+    /* Kartu umum ikut bergaris dalam */
+    .pl-card:not(.pl-hero), .card { outline: 1px solid rgba(196, 170, 255, 0.14); outline-offset: -6px; }
+    [data-theme="light"] .pl-card:not(.pl-hero), [data-theme="light"] .card { outline-color: rgba(109, 59, 234, 0.12); }
+    .pl-h1 { font-size: 26px; }
+    .pl-h2 { font-size: 24px; }
+    .pl-p, .pl-list, .pl-steps, .pl-quote, .pl-ind li { font-size: 14.5px; }
+
+    /* Menu bawah lebih ramping */
+    .pl-nav { padding: 5px; bottom: calc(8px + env(safe-area-inset-bottom)); left: 10px; right: 10px; }
+    .pl-nav button { min-height: 48px; padding: 5px 0; font-size: 13px; gap: 2px; }
+    .pl-nav svg { width: 20px; height: 20px; }
+
+    /* Tombol umum sedikit lebih kecil */
+    .btn { font-size: 17px; min-height: 46px; padding: 10px 14px; }
+
+    /* Layar sedang (kebanyakan HP Android di browser) */
+    @media (max-height: 780px) {
+      .pl-home-head { gap: 3px; margin-bottom: 10px; }
+      .pl-home-head .pl-logo { width: 124px; }
+      .pl-hero { padding: 12px 13px 10px; margin-bottom: 12px; }
+      .pl-hero .pl-card-title { font-size: 24px; margin: 6px 0 3px; }
+      .pl-hero .pl-card-desc { font-size: 13.5px; margin-bottom: 6px; }
+      .pl-aksi { min-height: 44px; margin-top: 6px; }
+      .pl-aksi span { font-size: 17px; }
+      .pl-ring, .pl-ring svg { width: 38px; height: 38px; }
+    }
+    /* Layar pendek (HP kecil / browser dengan bilah alamat) */
+    @media (max-height: 720px) {
+      .pl-home-head { gap: 2px; margin-bottom: 8px; }
+      .pl-home-head .pl-logo { width: 84px; }
+      .pl-home-head .pl-kicker { font-size: 11px; }
+      .pl-home-head .pl-h1 { font-size: 16px; }
+      .pl-chip { font-size: 11px; padding: 2px 9px; }
+      .pl-hero .pl-card-title { font-size: 22px; margin: 5px 0 2px; }
+      .pl-hero .pl-card-desc { font-size: 13px; line-height: 1.32; }
+      .pl-hero { padding: 10px 12px 9px; margin-bottom: 10px; }
+      .pl-aksi { min-height: 42px; }
+      .pl-hero { padding: 12px 12px 10px; margin-bottom: 12px; }
+      .pl-hero .pl-card-title { font-size: 24px; margin: 6px 0 3px; }
+      .pl-hero .pl-card-desc { font-size: 13.5px; }
+      .pl-aksi { min-height: 44px; }
+      .pl-aksi span { font-size: 17px; }
+      .pl-ring, .pl-ring svg { width: 38px; height: 38px; }
+    }
+    /* Layar lebar sedikit lebih lega */
+    @media (min-height: 820px) {
+      .pl-home-head { margin-bottom: 16px; }
+      .pl-home-head .pl-logo { width: 170px; }
+      .pl-home-head .pl-h1 { font-size: 19px; }
+      .pl-hero { margin-bottom: 18px; }
+    }
+
+    /* ===================================================================== */
+    /* SENADA SELURUH APLIKASI: semua kotak memakai bingkai fantasi yang sama */
+    /* (garis luar terang di atas, garis dalam tipis, pendar ungu).          */
+    /* ===================================================================== */
+    [data-theme="dark"] {
+      --victory-card-bg: radial-gradient(circle at 50% 0%, #3A1F8A 0%, #1E1048 58%, #120A2E 100%);
+      --wing-bg: linear-gradient(180deg, #24145A 0%, #170D3C 100%);
+      --hero-card-bg: var(--card); --ar-banner-bg: var(--card); --push-card-bg: var(--card); --info-card-bg: var(--card);
+      --gold-border-soft: rgba(214, 196, 255, 0.32); --gold-border-strong: rgba(245, 196, 81, 0.75);
+      --gold-glow: 0 0 22px -8px rgba(245, 196, 81, 0.55);
+      --garis-dalam: rgba(214, 196, 255, 0.16);
+      --garis-atas: rgba(236, 226, 255, 0.6);
+      --bingkai: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(0, 0, 0, 0.5), 0 14px 26px -14px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(140, 90, 255, 0.6);
+      --bingkai-kecil: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 12px -8px rgba(0, 0, 0, 0.8);
+      --kaca-hud: linear-gradient(180deg, rgba(42, 24, 96, 0.95) 0%, rgba(17, 10, 42, 0.97) 100%);
+    }
+    [data-theme="light"] {
+      --victory-card-bg: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F3EEFF 65%, #E7DEFF 100%);
+      --wing-bg: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
+      --hero-card-bg: var(--card); --ar-banner-bg: var(--card); --push-card-bg: var(--card); --info-card-bg: var(--card);
+      --gold-border-soft: rgba(109, 59, 234, 0.25); --gold-border-strong: rgba(200, 144, 30, 0.7);
+      --gold-glow: 0 0 18px -8px rgba(200, 144, 30, 0.45);
+      --garis-dalam: rgba(109, 59, 234, 0.14);
+      --garis-atas: rgba(109, 59, 234, 0.45);
+      --bingkai: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(109, 59, 234, 0.05), 0 12px 22px -14px rgba(60, 30, 140, 0.35);
+      --bingkai-kecil: inset 0 1px 0 #FFFFFF, 0 5px 10px -8px rgba(60, 30, 140, 0.3);
+      --kaca-hud: linear-gradient(180deg, rgba(42, 24, 96, 0.95) 0%, rgba(17, 10, 42, 0.97) 100%);
+    }
+
+    /* Kotak besar */
+    .card, .pl-card:not(.pl-hero), .modal-box, .live-leaderboard-card, .player-rank-card,
+    .kunci-popup-card, .victory-snapshot-card {
+      border-radius: 20px !important;
+      border-width: 1.5px; border-style: solid;
+      outline: 1px solid var(--garis-dalam); outline-offset: -6px;
+      box-shadow: var(--bingkai) !important;
+    }
+    .card, .pl-card:not(.pl-hero), .modal-box, .live-leaderboard-card, .kunci-popup-card {
+      border-color: var(--border) !important; border-top-color: var(--garis-atas) !important;
+    }
+    .player-rank-card, .victory-snapshot-card { border-top-color: var(--emas-1); }
+    .live-leaderboard-card { outline-offset: -5px; }
+    .modal-backdrop { background: rgba(8, 4, 22, 0.78) !important; }
+
+    /* Kotak kecil: garis tepi + kilau atas */
+    .option-card, .num-btn, .lb-row, .combat-accuracy-card, .in-card-podium-box, .mode-badge, .id-hint,
+    .info-acc, .next-tier-pill, .unranked-shield, .tier-badge, .input-field, .select-field, .select-field-sm, .btn-toggle-lb {
+      border-radius: 14px !important;
+    }
+    .option-card, .combat-accuracy-card, .in-card-podium-box, .info-acc, .lb-row {
+      border: 1.5px solid var(--border); border-top-color: var(--garis-atas);
+      box-shadow: var(--bingkai-kecil);
+    }
+    .option-card { outline: 1px solid var(--garis-dalam); outline-offset: -4px; }
+    .option-card.selected-temp, .option-card.selected-locked { box-shadow: var(--bingkai-kecil), 0 0 18px -6px rgba(155, 107, 255, 0.8); }
+    .num-btn { border-radius: 12px !important; box-shadow: var(--bingkai-kecil); }
+    .next-tier-pill, .tier-badge, .btn-toggle-lb { border-radius: 999px !important; }
+    .btn-toggle-lb { background: rgba(155, 107, 255, 0.18); border: 1px solid var(--border-blue); color: var(--text); }
+    .lb-row.top1 { border-color: var(--emas-2); background: linear-gradient(90deg, rgba(245, 196, 81, 0.22), rgba(245, 196, 81, 0.04)); }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--ungu-2) 0%, var(--ungu-1) 55%, var(--emas-2) 100%) !important; }
+    .unranked-shield { border-style: dashed; }
+    .input-field, .select-field { border: 1.5px solid var(--border) !important; border-top-color: var(--garis-atas) !important; background: var(--surface) !important; color: var(--text) !important; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18); }
+    .input-field:focus, .select-field:focus { border-color: var(--ungu-1) !important; box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.3) !important; }
+    .bottom-bar { border-top: 1.5px solid var(--border); box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(214, 196, 255, 0.2); }
+
+    /* Pilih jalur & daftar misi: garis dalam + kilau atas */
+    .jalur-btn, .misi-item {
+      border-top-color: rgba(240, 230, 255, 0.85) !important;
+      outline: 1px solid rgba(255, 255, 255, 0.16); outline-offset: -5px;
+    }
+    .jalur-btn:first-child, .misi-item:nth-child(1), .misi-item:nth-child(2), .misi-item:nth-child(3) {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.3), var(--pendar-ungu), 0 10px 18px -10px rgba(0, 0, 0, 0.8) !important;
+    }
+    .jalur-btn:last-child, .misi-item:nth-child(4) {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.3), var(--pendar-darah), 0 10px 18px -10px rgba(0, 0, 0, 0.8) !important;
+    }
+    .jalur-btn b { font-family: var(--font-display); font-size: 19px; letter-spacing: 1px; text-transform: uppercase; }
+    .misi-item .ttl { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.8px; text-transform: uppercase; }
+    .home-section-title { font-family: var(--font-display); font-size: 18px; letter-spacing: 1.5px; color: var(--gold-text); }
+    .mode-badge { border: 1.5px solid var(--border) !important; background: var(--surface) !important; color: var(--text) !important; }
+
+    /* Layar hasil */
+    .victory-snapshot-card { border-color: rgba(245, 196, 81, 0.7); }
+
+    /* HUD AR & meja: kaca ungu bergaris */
+    .ar-hud-bottom, .table-ar-bottom {
+      background: var(--kaca-hud) !important; border: 1.5px solid rgba(214, 196, 255, 0.5) !important;
+      border-top-color: rgba(240, 230, 255, 0.8) !important; border-radius: 20px !important;
+      outline: 1px solid rgba(214, 196, 255, 0.16); outline-offset: -6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 30px rgba(0, 0, 0, 0.7), 0 0 24px -10px rgba(140, 90, 255, 0.6) !important;
+      color: #F3EEFF;
+    }
+    .ar-pill, .ar-media-btn, .table-switch-pill, .ar-icon-btn {
+      background: rgba(20, 12, 46, 0.9) !important; border: 1.5px solid rgba(214, 196, 255, 0.55) !important; color: #F3EEFF !important;
+    }
+    .ar-pill, .table-switch-pill { border-radius: 999px !important; }
+    .ar-media-btn.utama, .table-switch-pill.active, .btn-table-mode-ar {
+      background: var(--grad-ungu) !important; border-color: rgba(230, 215, 255, 0.8) !important; color: #fff !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 18px -4px rgba(150, 100, 255, 0.85) !important;
+    }
+    .btn-table-mode-ar, .btn-table-ctrl, .btn-arcore-place { border-radius: 999px !important; }
+    .btn-table-ctrl { background: rgba(48, 28, 104, 0.85) !important; border: 1.5px solid rgba(214, 196, 255, 0.5) !important; color: #F3EEFF !important; }
+    .btn-arcore-place, .btn-rankup-close { background: var(--grad-emas) !important; border: 1.5px solid #FFF1C2 !important; color: var(--emas-ink) !important; border-radius: 999px !important; box-shadow: inset 0 -3px 0 rgba(110, 74, 8, 0.4), 0 0 18px -6px rgba(245, 196, 81, 0.8) !important; }
+    .ar-scaf-tag { border-radius: 999px; }
+
+    /* Splash rank up */
+    .rankup-overlay { background: radial-gradient(circle at center, rgba(70, 36, 160, 0.96) 0%, rgba(10, 5, 26, 0.99) 75%) !important; }
+
+    /* Isi kartu hasil */
+    .victory-wing { border-radius: 16px !important; border: 1.5px solid var(--border) !important; border-top-color: var(--garis-atas) !important; box-shadow: var(--bingkai-kecil); }
+    .victory-wing-left { border-left: 3px solid var(--emas-2) !important; }
+    .victory-wing-right { border-right: 3px solid var(--ungu-1) !important; }
+    .victory-pedestal-box {
+      border-radius: 50% !important; border: 2px solid var(--emas-2) !important;
+      background: radial-gradient(circle at 50% 35%, #4A2AA8 0%, #170C3E 100%) !important;
+      box-shadow: 0 0 24px -4px rgba(155, 107, 255, 0.8), inset 0 0 18px rgba(155, 107, 255, 0.35) !important;
+      outline: 1px solid rgba(255, 231, 163, 0.35); outline-offset: -7px;
+    }
+    .victory-tier-ribbon, .victory-title-pill, .victory-game-tag { border-radius: 999px !important; }
+    .victory-tier-ribbon { font-family: var(--font-display); letter-spacing: 1.5px; }
+    .brand-word .bw-top, .brand-word .bw-bot { font-family: var(--font-brand) !important; letter-spacing: 2px !important; }
+    [data-theme="light"] .brand-word .bw-top { color: var(--text) !important; -webkit-text-fill-color: currentColor; background: none; }
+    [data-theme="light"] .brand-word .bw-bot { color: var(--emas-3) !important; -webkit-text-fill-color: currentColor; background: none; }
+    #screen-table-ar { background: radial-gradient(circle at 50% 30%, #2E1A72 0%, #120A2E 55%, #08050F 100%) !important; }
+
+    /* ===================================================================== */
+    /* PETA MISI: misi berurutan dihubungkan jalur putus-putus berliku.      */
+    /* Misi berikutnya terbuka setelah misi sebelumnya tuntas (gembok).      */
+    /* ===================================================================== */
+    :root {
+      --jalur-kanan-emas: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3Epath%7Banimation%3Aj%201.2s%20linear%20infinite%7D%40keyframes%20j%7Bto%7Bstroke-dashoffset%3A-14%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7Bpath%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M2%2C0%20C2%2C62%2098%2C38%2098%2C100%22%20fill%3D%22none%22%20stroke%3D%22%23F5C451%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%206%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+      --jalur-kiri-emas: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3Epath%7Banimation%3Aj%201.2s%20linear%20infinite%7D%40keyframes%20j%7Bto%7Bstroke-dashoffset%3A-14%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7Bpath%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M98%2C0%20C98%2C62%202%2C38%202%2C100%22%20fill%3D%22none%22%20stroke%3D%22%23F5C451%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%206%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+      --jalur-kanan-redup: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M2%2C0%20C2%2C62%2098%2C38%2098%2C100%22%20fill%3D%22none%22%20stroke%3D%22rgba%28200%2C188%2C236%2C0.55%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%206%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+      --jalur-kiri-redup: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M98%2C0%20C98%2C62%202%2C38%202%2C100%22%20fill%3D%22none%22%20stroke%3D%22rgba%28200%2C188%2C236%2C0.55%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%206%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+    }
+    .misi-petunjuk { margin: 10px 2px 12px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+    .misi-petunjuk.peringatan { color: #FF9DB2; font-weight: 700; animation: goyangMisi 0.4s ease; }
+    [data-theme="light"] .misi-petunjuk.peringatan { color: #C2183F; }
+    #misi-list.misi-list {
+      position: relative; gap: 34px; padding: 18px 12px 20px; border-radius: 18px;
+      border: 1.5px dashed rgba(214, 196, 255, 0.28);
+      background:
+        radial-gradient(60% 40% at 15% 0%, rgba(155, 107, 255, 0.22) 0%, transparent 70%),
+        radial-gradient(60% 40% at 90% 100%, rgba(245, 196, 81, 0.12) 0%, transparent 70%),
+        radial-gradient(circle, rgba(214, 196, 255, 0.14) 1px, transparent 1.5px) 0 0 / 16px 16px,
+        rgba(10, 6, 28, 0.35);
+    }
+    [data-theme="light"] #misi-list.misi-list {
+      border-color: rgba(109, 59, 234, 0.3);
+      background:
+        radial-gradient(60% 40% at 15% 0%, rgba(155, 107, 255, 0.16) 0%, transparent 70%),
+        radial-gradient(circle, rgba(109, 59, 234, 0.16) 1px, transparent 1.5px) 0 0 / 16px 16px,
+        rgba(243, 238, 255, 0.7);
+    }
+    #misi-list .misi-item { position: relative; width: 86%; padding: 12px 14px 12px 12px; gap: 12px; overflow: visible; }
+    #misi-list .misi-item:nth-child(even) { margin-left: auto; }
+    #misi-list .misi-item .no { width: 44px; height: 44px; flex-shrink: 0; font-size: 19px; }
+    #misi-list .misi-item .no svg { width: 20px; height: 20px; display: block; }
+    #misi-list .misi-item .isi { min-width: 0; }
+    #misi-list .misi-item .sub { font-size: 13px; line-height: 1.35; }
+
+    /* Jalur putus-putus dari koin satu ke koin berikutnya */
+    #misi-list .misi-item:not(:last-child)::after {
+      content: ""; position: absolute; top: 100%; height: 34px; width: 16.3%; pointer-events: none;
+      background: var(--jalur-kanan-redup) center / 100% 100% no-repeat;
+    }
+    #misi-list .misi-item:nth-child(odd):not(:last-child)::after { left: 34px; }
+    #misi-list .misi-item:nth-child(even):not(:last-child)::after { left: calc(34px - 16.3%); background-image: var(--jalur-kiri-redup); }
+    #misi-list .misi-item.tuntas:nth-child(odd):not(:last-child)::after { background-image: var(--jalur-kanan-emas); filter: drop-shadow(0 0 3px rgba(245, 196, 81, 0.7)); }
+    #misi-list .misi-item.tuntas:nth-child(even):not(:last-child)::after { background-image: var(--jalur-kiri-emas); filter: drop-shadow(0 0 3px rgba(245, 196, 81, 0.7)); }
+
+    /* Label status */
+    #misi-list .misi-item .status {
+      display: table; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px;
+      font: 700 11.5px/1.35 var(--font-display); letter-spacing: 1.2px; text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
+    }
+    #misi-list .misi-item.tuntas .status { background: rgba(245, 196, 81, 0.22); border-color: rgba(255, 225, 140, 0.8); color: #FFE7A3; }
+    #misi-list .misi-item.aktif .status { background: var(--grad-emas); border-color: #FFF1C2; color: var(--emas-ink); }
+
+    /* Misi berikutnya: berpendar mengundang */
+    #misi-list .misi-item.aktif { animation: pendarMisi 2.4s ease-in-out infinite; }
+    #misi-list .misi-item.aktif .no { box-shadow: inset 0 -3px 0 rgba(110, 74, 8, 0.45), 0 0 0 3px rgba(255, 241, 194, 0.35), 0 0 16px rgba(245, 196, 81, 0.9); }
+    @keyframes pendarMisi {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(245, 196, 81, 0)); }
+      50% { filter: drop-shadow(0 0 10px rgba(245, 196, 81, 0.55)); }
+    }
+
+    /* Misi terkunci: redup, gembok, tidak bisa dimulai */
+    #misi-list .misi-item.terkunci {
+      cursor: not-allowed;
+      background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 6px, transparent 6px 12px), linear-gradient(165deg, #2C2648 0%, #1A1530 100%) !important;
+      border-color: rgba(180, 170, 210, 0.35) !important;
+      outline-color: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 16px -10px rgba(0, 0, 0, 0.8) !important;
+    }
+    #misi-list .misi-item.terkunci .ttl { color: #C9C2DE !important; }
+    #misi-list .misi-item.terkunci .sub { color: #A9A2C2 !important; }
+    #misi-list .misi-item.terkunci .status { background: rgba(0, 0, 0, 0.35); border-color: rgba(180, 170, 210, 0.45); color: #C9C2DE; }
+    #misi-list .misi-item.terkunci .no {
+      background: radial-gradient(circle at 35% 30%, #6E6790 0%, #3E3860 70%) !important;
+      color: #E4DEF5 !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35) !important;
+    }
+    [data-theme="light"] #misi-list .misi-item.terkunci {
+      background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0 6px, transparent 6px 12px), linear-gradient(165deg, #CFC8E4 0%, #B4ABCE 100%) !important;
+      border-color: rgba(109, 59, 234, 0.25) !important;
+    }
+    [data-theme="light"] #misi-list .misi-item.terkunci .ttl { color: #3A3258 !important; }
+    [data-theme="light"] #misi-list .misi-item.terkunci .sub { color: #4E466E !important; }
+    [data-theme="light"] #misi-list .misi-item.terkunci .status { background: rgba(255, 255, 255, 0.5); color: #4E466E; border-color: rgba(78, 70, 110, 0.35); }
+    [data-theme="light"] #misi-list .misi-item:not(.tuntas):not(:last-child)::after { filter: brightness(0.55); }
+    #misi-list .misi-item.terkunci:active { transform: none; }
+    #misi-list .misi-item.goyang { animation: goyangMisi 0.4s ease; }
+    @keyframes goyangMisi {
+      0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #misi-list .misi-item.aktif, #misi-list .misi-item.goyang, .misi-petunjuk.peringatan { animation: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -2846,11 +3667,11 @@
       <div class="home-section-title" style="text-align:center;">🚀 Pilih Cara Eksplorasi</div>
       <div class="pilih-jalur">
         <button type="button" class="jalur-btn" onclick="pilihJalur('lkpd')">
-          <span class="ikon">📄</span>
+          <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
           <span><b>Dengan LKPD Cetak</b><span class="ket">Untuk di kelas. Scan marker pada LKPD, lalu misi muncul di atas kertasmu.</span></span>
         </button>
         <button type="button" class="jalur-btn" onclick="pilihJalur('tanpa')">
-          <span class="ikon">📱</span>
+          <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
           <span><b>Tanpa LKPD</b><span class="ket">Cukup HP. Bila HP mendukung ARCore, objek ditaruh di meja; bila tidak, tampil di Studio 3D.</span></span>
         </button>
       </div>
@@ -2862,7 +3683,7 @@
   <div class="app-bar">
     <div class="app-title-container" onclick="pindahTab('beranda')">
       <div class="pl-brand">PRISMA<span>LEGENDS</span></div>
-      <span class="btn-lock-secret" onclick="event.stopPropagation(); bukaModalGuru();" title="Mode Guru" aria-label="Mode Guru">🔒</span>
+      <span class="btn-lock-secret" onclick="event.stopPropagation(); bukaModalGuru();" title="Mode Guru" aria-label="Mode Guru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
     </div>
     <div class="app-bar-actions">
       <button type="button" id="pl-id-pill" class="pl-pill hidden" onclick="bukaFormPushRank()"></button>
@@ -2880,9 +3701,13 @@
     <!-- 1. LAYAR BERANDA GAYA GAME LOBBY (OPSI A: 3 MENU UTAMA) -->
     <!-- ===== TAB 1: BERANDA ===== -->
     <div id="screen-home" class="pl-tab">
-      <p class="pl-kicker">Matematika kelas 8 · Volume prisma</p>
-      <h1 class="pl-h1">Temukan rumusnya, lalu buktikan di arena.</h1>
-      <p class="pl-lead">Tujuan: menemukan sendiri cara menghitung volume prisma dan memakainya untuk memecahkan masalah.</p>
+      <div class="pl-home-head">
+        <div class="pl-logo"><img src="./icons/logo-prisma.png" alt="Logo PRISMA LEGENDS" width="520" height="285" /></div>
+        <div>
+          <p class="pl-kicker">Matematika kelas 8 · Volume prisma</p>
+          <h1 class="pl-h1">Temukan rumusnya, lalu buktikan di arena.</h1>
+        </div>
+      </div>
 
       <section class="pl-card pl-hero ar">
         <div class="pl-card-grid">
@@ -2895,7 +3720,7 @@
         </div>
         <div class="pl-row"><span>Kemajuan misi</span><span id="pl-misi-teks" class="pl-muted">0 / 4</span></div>
         <div class="pl-bar"><i id="pl-misi-bar" style="width:0%"></i></div>
-        <div class="pl-aksi" onclick="bukaPilihanEksplorasi()"><span id="pl-btn-eksplorasi">Mulai Eksplorasi</span><button type="button" class="pl-ring" aria-label="Buka"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-misi" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
+        <div class="pl-aksi" onclick="bukaPilihanEksplorasi()"><span id="pl-btn-eksplorasi">Mulai Eksplorasi</span><button type="button" class="pl-ring" aria-label="Mulai eksplorasi"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-misi" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
       </section>
 
       <section class="pl-card pl-hero rank">
@@ -2909,7 +3734,7 @@
         </div>
         <div class="pl-row"><span id="pl-rank-target">Nilai terakhir</span><span id="pl-rank-teks" class="pl-muted">–</span></div>
         <div class="pl-bar"><i id="pl-rank-bar" style="width:0%"></i></div>
-        <div class="pl-aksi" onclick="bukaFormPushRank()"><span>Masuk Arena</span><button type="button" class="pl-ring" aria-label="Buka"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-rank" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
+        <div class="pl-aksi" onclick="bukaFormPushRank()"><span>Masuk Arena</span><button type="button" class="pl-ring" aria-label="Masuk arena Push Rank"><svg viewBox="0 0 64 64"><circle class="lintas" cx="32" cy="32" r="28"/><circle id="pl-ring-rank" class="isi" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><b>→</b></button></div>
       </section>
       <p class="pl-foot">© 2026 PRISMA LEGENDS · SMPN 6 &amp; SMPN 5 Yogyakarta</p>
     </div>
@@ -3001,8 +3826,9 @@
 
     <!-- V2: DAFTAR 4 MISI (JALUR TANPA LKPD) -->
     <div id="screen-misi" class="card hidden">
-      <div class="home-section-title">🧭 Pilih Misi</div>
+      <div class="home-section-title">🧭 Peta Misi</div>
       <div class="mode-badge" id="misi-mode-badge">Memeriksa kemampuan HP...</div>
+      <p class="misi-petunjuk" id="misi-petunjuk" aria-live="polite">Ikuti jalur peta: selesaikan misi berurutan untuk membuka misi berikutnya.</p>
       <div class="misi-list" id="misi-list"></div>
       <button type="button" class="btn btn-secondary" style="width:100%; margin-top:12px;" onclick="kembaliKeBeranda()">⬅ Kembali ke Beranda</button>
     </div>
@@ -3878,7 +4704,7 @@
           btnTable.classList.add("highlight-gold");
           btnTable.textContent = "📐 Lihat di Studio 3D / Meja";
           const bm = document.getElementById("btn-mulai-misi-ar");
-          bm.textContent = `▶ Mulai ${Misi.DATA[i].judul}`;
+          bm.textContent = Misi.terbuka(i) ? `▶ Mulai ${Misi.DATA[i].judul}` : `🔒 ${Misi.DATA[i].judul} terkunci`;
           bm.classList.add("tampil");
         });
         el.addEventListener("targetLost", () => {
@@ -4204,11 +5030,21 @@
       document.getElementById("screen-misi").classList.remove("hidden");
       const tuntas = Misi.bacaTuntas();
       const sub = ["Volume 1 kubus, 2 kubus, 4 kubus", "Lapisan demi lapisan menuju p × l × t", "Setengah balok, luas alas segitiga", "Tiga prisma segitiga jadi satu"];
-      document.getElementById("misi-list").innerHTML = Misi.DATA.map((m, i) => `
-        <button type="button" class="misi-item${tuntas.includes(i) ? " tuntas" : ""}" onclick="mulaiMisiTanpaLKPD(${i})">
-          <span class="no">${tuntas.includes(i) ? "✓" : i + 1}</span>
-          <span><span class="ttl">${m.judul}</span><br /><span class="sub">${sub[i]}</span></span>
-        </button>`).join("");
+      // Peta misi berurutan: misi berikutnya terbuka setelah misi sebelumnya tuntas
+      const GEMBOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Zm3 4a1.6 1.6 0 0 0-.8 3v2h1.6v-2a1.6 1.6 0 0 0-.8-3Z"/></svg>';
+      document.getElementById("misi-list").innerHTML = Misi.DATA.map((m, i) => {
+        const sudah = tuntas.includes(i), buka = Misi.terbuka(i);
+        const kelas = sudah ? " tuntas" : buka ? " aktif" : " terkunci";
+        const label = sudah ? "Tuntas" : buka ? "Misi berikutnya" : "Terkunci";
+        const sebelum = i > 0 ? Misi.DATA[i - 1].judul.split("•")[0].trim() : "";
+        return `
+        <button type="button" class="misi-item${kelas}" onclick="mulaiMisiTanpaLKPD(${i})"${buka ? "" : ` aria-disabled="true" aria-label="${m.judul}, terkunci. Selesaikan ${sebelum} dulu."`}>
+          <span class="no">${sudah ? "✓" : buka ? i + 1 : GEMBOK}</span>
+          <span class="isi"><span class="status">${label}</span><span class="ttl">${m.judul}</span><br /><span class="sub">${buka ? sub[i] : `Selesaikan ${sebelum} untuk membuka`}</span></span>
+        </button>`;
+      }).join("");
+      const petunjuk = document.getElementById("misi-petunjuk");
+      if (petunjuk) { petunjuk.classList.remove("peringatan"); petunjuk.textContent = tuntas.length >= Misi.DATA.length ? "Semua misi tuntas. Kamu siap masuk arena Push Rank!" : "Ikuti jalur peta: selesaikan misi berurutan untuk membuka misi berikutnya."; }
       perbaruiBadgeModeMisi();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -4229,6 +5065,16 @@
     }
 
     async function mulaiMisiTanpaLKPD(idx) {
+      if (!Misi.terbuka(idx)) {
+        const petunjuk = document.getElementById("misi-petunjuk");
+        if (petunjuk) {
+          petunjuk.textContent = `🔒 ${Misi.DATA[idx].judul.split("•")[0].trim()} masih terkunci. Selesaikan ${Misi.DATA[idx - 1].judul.split("•")[0].trim()} dulu.`;
+          petunjuk.classList.remove("peringatan"); void petunjuk.offsetWidth; petunjuk.classList.add("peringatan");
+        }
+        const item = document.querySelectorAll("#misi-list .misi-item")[idx];
+        if (item) { item.classList.remove("goyang"); void item.offsetWidth; item.classList.add("goyang"); }
+        return;
+      }
       if (await cekDukunganMeja()) {
         location.href = `./meja-stabil.html?m=${idx}&misi=1`;
         return;
@@ -4258,6 +5104,10 @@
 
     function mulaiMisiMarker() {
       const idx = activeArModelIndex;
+      if (!Misi.terbuka(idx)) {
+        document.getElementById("btn-mulai-misi-ar").textContent = `🔒 Selesaikan ${Misi.DATA[idx - 1].judul.split("•")[0].trim()} dulu`;
+        return;
+      }
       const ent = document.querySelector(`#ar-container [smooth-anim][data-idx="${idx}"]`);
       const komp = () => ent && ent.components && ent.components["smooth-anim"];
       setAnimasiMarkerJeda(false);
