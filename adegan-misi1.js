@@ -1,5 +1,5 @@
 /* =========================================================================
-   PRISMA LEGENDS • ADEGAN 3D MISI 1 (JALUR TANPA LKPD)
+   PRISMA LEGENDS • ADEGAN 3D MISI 1
    -------------------------------------------------------------------------
    Alas arena (models/alas.glb, buatan Blender) + kubus satuan yang dibuat
    lewat kode. Satuan dunia: 1 = rusuk kubus satuan. Permukaan atas alas di
@@ -106,7 +106,7 @@ function buatKubus() {
 
 /**
  * Buat adegan Misi 1.
- * @returns {{ group: THREE.Group, siap: Promise<void>, setTahap(nama: string, langsung?: boolean): Promise<void>, update(dt: number): void, tahap(): string }}
+ * @returns {{ group: THREE.Group, siap: Promise<void>, setTahap(nama: string, langsung?: boolean): Promise<void>, update(dt: number): void, ulang(): Promise<void>, tahap(): string }}
  */
 export function buatAdeganMisi1() {
   const group = new THREE.Group();
@@ -215,5 +215,17 @@ export function buatAdeganMisi1() {
     }
   }
 
-  return { group, siap, setTahap, update, tahap: () => tahapIni };
+  // Ulang animasi tahap saat ini: objek asli kembali ke detik 0, kubus dijatuhkan lagi dari atas
+  function ulang() {
+    if (tahapIni === "asli" && wadahAsli.visible) {
+      if (mixerAsli) mixerAsli.setTime(0);
+      return Promise.resolve();
+    }
+    if (!SUSUNAN[tahapIni]) return Promise.resolve();
+    animasi.splice(0).forEach((a) => a.res());
+    kubus.forEach((k) => { k.visible = false; });
+    return setTahap(tahapIni);
+  }
+
+  return { group, siap, setTahap, update, ulang, tahap: () => tahapIni };
 }

@@ -1,5 +1,5 @@
 /* =========================================================================
-   PRISMA LEGENDS • MESIN MISI LKPD DIGITAL (PENEMUAN TERBIMBING)
+   PRISMA LEGENDS • MESIN MISI DIGITAL (PENEMUAN TERBIMBING)
    -------------------------------------------------------------------------
    Dipakai bersama oleh Studio 3D & scan marker (index.html) dan Meja AR
    (meja-stabil.html). Tidak ada penilaian dan tidak ada pengiriman data:
@@ -92,16 +92,16 @@
     }
   ];
 
-  // ---------- Misi 1 jalur Tanpa LKPD (Studio 3D / Meja AR) ----------
-  // Isi baru, bukan salinan LKPD cetak. Eksplorasi bebas dulu, lalu 3 pertanyaan.
+  // ---------- Misi 1 (Studio 3D / Meja AR) ----------
+  // Eksplorasi bebas dulu, lalu 3 pertanyaan.
   // Objek 3D ikut berubah tiap pertanyaan lewat player.adegan(nama).
   // Jawaban salah cukup diberi tahu, siswa boleh mencoba lagi (tanpa petunjuk bertahap).
   const MISI1_TANPA_LKPD = {
     judul: "Misi 1 • Kubus Satuan",
     langkah: [
       { adegan: "asli", eksplorasi: true,
-        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Kalau sudah puas mengamati, mulai LKPD digital.",
-        labelLanjut: "Mulai LKPD ➜" },
+        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Pakai tombol ⏮ untuk mengulang animasi dan ⏸ untuk menjeda. Kalau sudah puas mengamati, mulai misinya.",
+        labelLanjut: "Mulai Misi ➜" },
       { adegan: "satu", ulang: true,
         tanya: "<b>Pertanyaan 1 dari 3.</b> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
         terima: ["1"], cukupNilai: true, tombol: ANGKA,
