@@ -28,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=11"></script>
+  <script src="./misi.js?v=12"></script>
 
   <style>
     /* ===================================================================== */
@@ -3686,6 +3686,40 @@
       .pl-nav svg { width: 19px; height: 19px; }
     }
     @media (max-width: 340px) { .pl-nav button { font-size: 9.5px; letter-spacing: 0; } }
+
+    /* ---------- KARTU HASIL: tombol ringkas ---------- */
+    .hasil-aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .hasil-aksi .btn { width: 100%; padding: 9px 10px; font-size: 13px; border-radius: 10px; }
+    .hasil-aksi .hasil-aksi-penuh { grid-column: 1 / -1; }
+
+    /* ---------- SEREMONI LENCANA RANK ---------- */
+    .seremoni-lencana {
+      position: fixed; inset: 0; z-index: 10050; overflow: hidden; cursor: pointer;
+      background: radial-gradient(circle at 50% 45%, rgba(60, 20, 0, 0.92) 0%, rgba(8, 4, 20, 0.97) 70%);
+      transition: background-color 0.5s, opacity 0.5s;
+    }
+    .seremoni-lencana.pudar { opacity: 0; }
+    .seremoni-lencana canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .seremoni-logo {
+      position: absolute; left: 50%; top: 45%; width: min(76vw, 62vh); height: min(76vw, 62vh);
+      transform: translate(-50%, -50%); object-fit: contain; will-change: transform;
+      filter: drop-shadow(0 0 28px rgba(255, 150, 40, 0.85)) drop-shadow(0 0 60px rgba(255, 80, 0, 0.5));
+    }
+    .seremoni-teks {
+      position: absolute; left: 0; right: 0; top: calc(45% + min(38vw, 31vh) + 10px); text-align: center;
+      font: 900 clamp(22px, 7vw, 36px) var(--font-display, sans-serif); letter-spacing: 3px; color: #fff4d6;
+      text-shadow: 0 0 14px rgba(255, 140, 30, 0.95), 0 2px 0 rgba(0, 0, 0, 0.6);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .seremoni-teks.tampil { opacity: 1; }
+    .seremoni-lewati { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.55); }
+    .victory-badge-img.berdenyut { animation: denyutLencana 1.8s ease-in-out infinite; }
+    #victory-pedestal-box.berdenyut { animation: pendarLencana 1.8s ease-in-out infinite; }
+    @keyframes denyutLencana { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+    @keyframes pendarLencana {
+      0%, 100% { box-shadow: 0 0 18px -4px var(--warna-tier, #ffb020); }
+      50% { box-shadow: 0 0 34px 4px var(--warna-tier, #ffb020); }
+    }
   </style>
 </head>
 <body>
@@ -3897,7 +3931,7 @@
       </div>
       <div id="lbp-podium" class="lbp-podium"></div>
       <div id="lbp-list" class="lbp-list"></div>
-      <p class="pl-muted lbp-ket">Peringkat disusun dari rank Push Rank. Siswa yang mengulang ditandai dengan nomor percobaannya.</p>
+      <p class="pl-muted lbp-ket">Peringkat disusun dari rank Push Rank percobaan pertama. Percobaan ulang tidak masuk peringkat.</p>
     </div>
 
     <!-- V2: DAFTAR 4 MISI -->
@@ -4111,16 +4145,10 @@
         </div>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-        <button type="button" class="btn btn-primary" style="width:100%; padding:14px;" onclick="bukaModeTinjauSoal()">
-          🔍 Tinjau Pembahasan Soal (Lihat Benar/Salah)
-        </button>
-        <button type="button" class="btn btn-secondary" id="btn-kerjakan-lagi" style="width:100%;" onclick="bukaFormPushRank()">
-          🔁 Kerjakan Lagi
-        </button>
-        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="kembaliKeBeranda()">
-          🏠 Kembali ke Beranda Utama
-        </button>
+      <div class="hasil-aksi">
+        <button type="button" class="btn btn-primary hasil-aksi-penuh" onclick="bukaModeTinjauSoal()">🔍 Tinjau Pembahasan</button>
+        <button type="button" class="btn btn-secondary" id="btn-kerjakan-lagi" onclick="bukaFormPushRank()">🔁 Kerjakan Lagi</button>
+        <button type="button" class="btn btn-secondary" onclick="kembaliKeBeranda()">🏠 Beranda</button>
       </div>
 
       <!-- TOP 10 KLASEMEN -->
@@ -5565,8 +5593,8 @@
 
     // ---------- Percobaan ulang & progres bertahap Push Rank ----------
     // Percobaan ke-2 dst. dikirim dengan nama "Nama [P2]" sehingga tersimpan sebagai baris baru di Sheets
-    // (percobaan lama tetap ada). Di semua leaderboard, baris milik siswa yang sama digabung: yang tampil
-    // percobaan dengan rank terbaik, diberi label "Percobaan ke-N".
+    // (percobaan lama tetap ada). Semua leaderboard HANYA memakai percobaan pertama; baris [P2], [P3], ...
+    // tetap tersimpan di Sheets sebagai catatan guru tetapi tidak ikut diperingkat.
     const PROGRES_KEY = "PRISMA_LEGENDS_PUSHRANK_PROGRES";
     const RE_PERCOBAAN = /\s*\[P(\d+)\]\s*$/i;
     let percobaanAktif = 1;
@@ -5578,7 +5606,8 @@
     }
     const kunciSiswa = (nama, absen, kelas) => `${String(kelas).toLowerCase()}|${String(absen).trim()}|${String(nama).trim().toLowerCase()}`;
     function rapikanLeaderboard(list) {
-      const urut = (list || []).map((it, i) => Object.assign({}, it, uraiNama(it.nama), { _i: i, namaServer: it.nama }));
+      const urut = (list || []).map((it, i) => Object.assign({}, it, uraiNama(it.nama), { _i: i, namaServer: it.nama }))
+        .filter((it) => it.percobaan === 1);
       urut.sort((a, b) => ((Number(b.skor) || 0) - (Number(a.skor) || 0)) || (a._i - b._i));
       const lihat = new Set(), hasil = [];
       urut.forEach((it) => {
@@ -5709,7 +5738,7 @@
           renderSoal(currentIndex);
           muatLiveLeaderboardSiswa();
           if (pesanLanjut) tampilInfoSingkat(pesanLanjut);
-          else if (percobaanAktif > 1) tampilInfoSingkat(`Percobaan ke-${percobaanAktif} dimulai. Hasil percobaan sebelumnya tetap tersimpan.`);
+          else if (percobaanAktif > 1) tampilInfoSingkat(`Percobaan ke-${percobaanAktif} dimulai. Percobaan ulang hanya latihan dan tidak masuk leaderboard.`);
         } else {
           alert("Belum ada soal tersedia di Spreadsheet.");
         }
@@ -6268,16 +6297,19 @@
 
       const kelasList = globalLeaderboardCache.filter(item => item.kelas === studentInfo.kelas);
       const myIdx = kelasList.findIndex(item => kunciSiswa(item.nama, item.absen, item.kelas) === kunciSiswa(studentInfo.nama, studentInfo.absen, studentInfo.kelas));
-      const myRank = myIdx >= 0 ? myIdx + 1 : 1;
+      const ulang = percobaanAktif > 1;
 
       document.getElementById("victory-student-name").innerText = studentInfo.nama;
       document.getElementById("victory-student-sub").innerText = `Kelas ${studentInfo.kelas} • Absen ${studentInfo.absen}` + (percobaanAktif > 1 ? ` • Percobaan ke-${percobaanAktif}` : "");
       const btnUlang = document.getElementById("btn-kerjakan-lagi");
-      if (btnUlang) btnUlang.innerText = `🔁 Kerjakan Lagi (Percobaan ke-${percobaanAktif + 1})`;
+      if (btnUlang) btnUlang.innerText = "🔁 Kerjakan Lagi";
       document.getElementById("victory-achievement-title").innerText = getAchievementTitleClient(stat.skor);
 
-      document.getElementById("final-my-rank").innerText = `#${myRank}`;
-      document.getElementById("final-rank-sub").innerText = `dari ${Math.max(1, kelasList.length)} Siswa`;
+      // Percobaan ulang tidak diperingkat: yang tampil peringkat dari percobaan pertama (bila ada).
+      document.getElementById("final-my-rank").innerText = myIdx >= 0 ? `#${myIdx + 1}` : (ulang ? "—" : "#1");
+      document.getElementById("final-rank-sub").innerText = ulang
+        ? (myIdx >= 0 ? `Percobaan 1 • dari ${kelasList.length}` : "Tidak diperingkat")
+        : `dari ${Math.max(1, kelasList.length)} Siswa`;
       document.getElementById("final-my-nilai").innerText = `${stat.skor} Pts`;
       document.getElementById("final-score-sub").innerText = `Akurasi ${stat.skor}%`;
 
@@ -6326,7 +6358,124 @@
       document.getElementById("in-card-top3-list").innerHTML = podiumHtml;
 
       renderTop10Hasil();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => seremoniLencanaRank(tier));
+    }
+
+    // Seremoni lencana rank: logo membesar memenuhi layar, kobaran api, lalu mengecil ke tempatnya dan berdenyut.
+    // Ketuk layar untuk melewati. Pengguna "kurangi gerakan" langsung mendapat lencana berdenyut.
+    function seremoniLencanaRank(tier) {
+      const holder = document.getElementById("victory-badge-holder");
+      const pedestal = document.getElementById("victory-pedestal-box");
+      const target = holder.querySelector("img");
+      pedestal.style.setProperty("--warna-tier", tier.color || "#ffb020");
+      const akhiri = () => {
+        if (target) { target.style.visibility = ""; target.classList.add("berdenyut"); }
+        pedestal.classList.add("berdenyut");
+      };
+      const kurangiGerak = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!target || kurangiGerak || !Element.prototype.animate) { akhiri(); return; }
+
+      const ov = document.createElement("div");
+      ov.className = "seremoni-lencana";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-label", `Rank ${tier.name}`);
+      const kanvas = document.createElement("canvas");
+      const logo = document.createElement("img");
+      logo.className = "seremoni-logo"; logo.src = target.src; logo.alt = tier.name;
+      const teks = document.createElement("div");
+      teks.className = "seremoni-teks"; teks.textContent = tier.name;
+      const lewati = document.createElement("div");
+      lewati.className = "seremoni-lewati"; lewati.textContent = "Ketuk untuk lanjut";
+      ov.append(kanvas, logo, teks, lewati);
+      document.body.appendChild(ov);
+      target.style.visibility = "hidden";
+
+      // Api: partikel di kanvas, menyembur dari lingkaran di sekitar logo
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ctx = kanvas.getContext("2d");
+      let W = 0, H = 0;
+      const ukur = () => { W = ov.clientWidth; H = ov.clientHeight; kanvas.width = W * dpr; kanvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      ukur();
+      const partikel = [];
+      let apiNyala = false, apiKuat = 0, berjalan = true, tLalu = performance.now();
+      function tambahPartikel(n) {
+        const r = logo.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = r.width * 0.36;
+        for (let k = 0; k < n; k++) {
+          const a = Math.random() * Math.PI * 2;
+          partikel.push({
+            x: cx + Math.cos(a) * rad * (0.85 + Math.random() * 0.3),
+            y: cy + Math.sin(a) * rad * (0.85 + Math.random() * 0.3) + rad * 0.15,
+            vx: (Math.random() - 0.5) * 40, vy: -(90 + Math.random() * 170),
+            hidup: 0, umur: 0.6 + Math.random() * 0.7, besar: rad * (0.14 + Math.random() * 0.16)
+          });
+        }
+      }
+      function gambar(t) {
+        if (!berjalan) return;
+        const dt = Math.min(0.05, (t - tLalu) / 1000); tLalu = t;
+        if (apiNyala) apiKuat = Math.min(1, apiKuat + dt * 3); else apiKuat = Math.max(0, apiKuat - dt * 2.5);
+        if (apiKuat > 0) tambahPartikel(Math.round(14 * apiKuat));
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "lighter";
+        for (let k = partikel.length - 1; k >= 0; k--) {
+          const p = partikel[k];
+          p.hidup += dt;
+          if (p.hidup >= p.umur) { partikel.splice(k, 1); continue; }
+          const u = p.hidup / p.umur;
+          p.x += (p.vx + Math.sin((t / 120) + k) * 25) * dt; p.y += p.vy * dt;
+          const sz = p.besar * (1 - u * 0.6);
+          const hue = 50 - u * 45, alfa = (1 - u) * 0.55;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz);
+          g.addColorStop(0, `hsla(${hue + 10}, 100%, ${70 - u * 25}%, ${alfa})`);
+          g.addColorStop(0.5, `hsla(${hue}, 100%, 50%, ${alfa * 0.6})`);
+          g.addColorStop(1, `hsla(${hue}, 100%, 40%, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+        requestAnimationFrame(gambar);
+      }
+      requestAnimationFrame(gambar);
+
+      let selesai = false;
+      const timer = [];
+      function terbangKeKartu() {
+        if (selesai) return;
+        selesai = true;
+        timer.forEach(clearTimeout);
+        apiNyala = false;
+        teks.classList.remove("tampil");
+        lewati.style.display = "none";
+        const a = logo.getBoundingClientRect(), b = target.getBoundingClientRect();
+        const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+        const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+        const sk = b.width / a.width;
+        ov.style.background = "transparent";
+        ov.style.cursor = "default";
+        logo.animate([
+          { transform: "translate(-50%, -50%) scale(1)" },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${sk})` }
+        ], { duration: 650, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" }).onfinish = () => {
+          akhiri();
+          berjalan = false;
+          ov.remove();
+        };
+      }
+      ov.addEventListener("click", terbangKeKartu);
+
+      // 1) Logo muncul dan membesar memenuhi layar
+      logo.animate([
+        { transform: "translate(-50%, -50%) scale(0.15) rotate(-12deg)", opacity: 0 },
+        { transform: "translate(-50%, -50%) scale(1.12) rotate(3deg)", opacity: 1, offset: 0.7 },
+        { transform: "translate(-50%, -50%) scale(1) rotate(0deg)", opacity: 1 }
+      ], { duration: 750, easing: "cubic-bezier(.2,.8,.3,1.2)", fill: "forwards" });
+      if (navigator.vibrate) { try { navigator.vibrate([60, 40, 90]); } catch (e) {} }
+      // 2) Kobaran api + nama rank
+      timer.push(setTimeout(() => { apiNyala = true; teks.classList.add("tampil"); }, 450));
+      // 3) Mengecil ke tempatnya di kartu
+      timer.push(setTimeout(terbangKeKartu, 2900));
     }
 
     function renderTop10Hasil() {
