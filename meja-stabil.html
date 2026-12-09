@@ -66,13 +66,11 @@
     @keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   </style>
   <style>
-    /* Saat misi berjalan: hanya tombol Ulang & Jeda/Putar animasi yang tetap tampil, di kanan atas */
-    body.misi-aktif .ar-bottom { top: 68px; bottom: auto; left: auto; right: 12px; }
-    body.misi-aktif .ar-bottom > :not(.media-bar) { display: none !important; }
-    body.misi-aktif .media-bar { flex-direction: column; gap: 10px; }
+    /* Saat misi berjalan, tombol ⏮ dan ⏸/▶ pindah ke atas lembar misi (dibuat oleh misi.js) */
+    body.misi-aktif .ar-bottom { display: none !important; }
     body.mode-misi #model-row { display: none; }
   </style>
-  <script src="./misi.js?v=7"></script>
+  <script src="./misi.js?v=8"></script>
   <script type="importmap">
     {
       "imports": {
@@ -137,7 +135,7 @@
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-    import { buatAdeganMisi1 } from "./adegan-misi1.js?v=4";
+    import { buatAdeganMisi1 } from "./adegan-misi1.js?v=5";
 
     // Model & skala sama persis dengan Mode Meja di index.html (ukuran fisik ±17 cm)
     const MODEL_VERSION = "3";
@@ -262,6 +260,8 @@
       if (currentModel) spinner.remove(currentModel);
       if (mixer) mixer.stopAllAction();
       currentModel = gltf.scene;
+      // Alur misi siswa: papan/banner berisi perhitungan disembunyikan agar tidak membocorkan jawaban
+      if (MODE_MISI) currentModel.traverse((o) => { if (/^Banner_/.test(o.name || "")) o.visible = false; });
       currentModel.scale.setScalar(MODELS[idx].scale);
       currentModel.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
       spinner.add(currentModel);
@@ -432,6 +432,7 @@
         player: m1
           ? { putar: () => Promise.resolve(false), adegan: (nama) => { setAnimJeda(false); return adeganM1.setTahap(nama); } }
           : Misi.pemutarMixer(() => mixer, () => currentClips),
+        media: { ulang: ulangAnimasi, setJeda: setAnimJeda, dijeda: () => animJeda },
         onSelesai: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onKeluar: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onPushRank: () => { tujuanKeluar = "./index.html?pushRank=1"; if (session) session.end(); else kembaliKeAplikasi(); }

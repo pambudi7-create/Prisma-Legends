@@ -15,9 +15,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const ALAS_SRC = "./models/alas.glb?v=1";
 // Objek asli Misi 1 buatan Puguh (Blender) untuk tahap eksplorasi bebas
 const ASLI_SRC = "./models/m1_kubus.glb?v=3";
-const SKALA_ASLI = 0.9;
+const SKALA_ASLI = 0.9;         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
 // Node papan di m1_kubus.glb yang tidak ditampilkan saat eksplorasi (anak-anaknya ikut tersembunyi)
-const PAPAN_DISEMBUNYIKAN = ["Banner_Judul_Group"];         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
+const PAPAN_DISEMBUNYIKAN = ["Banner_Judul_Group"];
 const SISI = 0.96;              // sedikit lebih kecil dari 1 agar tiap kubus tetap terlihat terpisah
 const DURASI_GESER = 0.45;      // detik
 const DURASI_JATUH = 0.55;

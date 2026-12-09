@@ -37,6 +37,8 @@
     {
       judul: "Misi 2 • Balok 3 × 4 × 3",
       langkah: [
+        { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
+          info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati balok ini beserta animasinya. Perhatikan bagaimana kubus-kubus satuan tersusun <b>lapis demi lapis</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
         { anim: "lapis1" },
         { tanya: "Ini <b>lapisan pertama</b> balok. Tanpa menghitung satu per satu, bagaimana cara menghitung banyak kubus satuan pada lapisan ini? Tulis perhitungannya.",
           terima: ["3×4"], nilai: 12, tombol: ANGKA,
@@ -57,6 +59,8 @@
     {
       judul: "Misi 3 • Prisma Segitiga",
       langkah: [
+        { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
+          info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati objek ini beserta animasinya. Perhatikan apa yang terjadi pada <b>balok</b> dan bentuk apa yang muncul. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
         { anim: "belah" },
         { info: "Balok 3 × 4 × 3 dibelah diagonal menjadi <b>2 prisma segitiga</b> yang sama besar." },
         { tanya: "Volume balok tadi 36 satuan volume. Berapa volume <b>satu</b> prisma segitiga?",
@@ -74,6 +78,8 @@
     {
       judul: "Misi 4 • Prisma Segilima",
       langkah: [
+        { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
+          info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati prisma segilima ini beserta animasinya. Perhatikan bagian-bagian yang <b>menyusunnya</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
         { anim: "pecah" },
         { info: "Prisma segilima ini terurai menjadi <b>3 prisma segitiga</b> yang tingginya sama, yaitu t." },
         { tanya: "Volume ketiga prisma segitiga itu V₁, V₂, dan V₃. Bagaimana menghitung volume prisma segilima?",
@@ -100,7 +106,7 @@
     judul: "Misi 1 • Kubus Satuan",
     langkah: [
       { adegan: "asli", eksplorasi: true,
-        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Pakai tombol ⏮ untuk mengulang animasi dan ⏸ untuk menjeda. Kalau sudah puas mengamati, mulai misinya.",
+        info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya.",
         labelLanjut: "Mulai Misi ➜" },
       { adegan: "satu", ulang: true,
         tanya: "<b>Pertanyaan 1 dari 3.</b> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
@@ -188,11 +194,11 @@
   .misi-bar>i{display:block;height:100%;background:var(--accent,#22d3ee);transition:width .3s}
   .misi-teks{font-size:14.5px;line-height:1.5;margin:0 0 10px}
   .misi-teks b{color:var(--gold-text,#22d3ee)}
-  .misi-layar{min-height:46px;border:1px solid var(--border,#263c7c);border-radius:14px;background:var(--surface,#0e1a3f);padding:8px 12px;
-    font-size:22px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-  .misi-layar.kosong{color:var(--muted,#9fb3e0);font-size:14px;font-weight:700}
-  .misi-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-  .misi-pad button{border:0;border-radius:14px;padding:11px 0;font-size:18px;font-weight:900;background:var(--surface-elevated,#1d3170);color:var(--text,#f1f5ff)}
+  .misi-layar{min-height:40px;border:1px solid var(--border,#263c7c);border-radius:12px;background:var(--surface,#0e1a3f);padding:6px 12px;
+    font-size:19px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+  .misi-layar.kosong{color:var(--muted,#9fb3e0);font-size:13px;font-weight:700}
+  .misi-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+  .misi-pad button{border:0;border-radius:10px;padding:6px 0;min-height:36px;font-size:16px;font-weight:900;background:var(--surface-elevated,#1d3170);color:var(--text,#f1f5ff)}
   .misi-pad button.op{background:var(--surface,#0e1a3f);color:var(--gold-text,#22d3ee);border:1px solid var(--border,#263c7c)}
   .misi-pad button.hapus{background:var(--surface,#0e1a3f);color:var(--danger,#fb7185);border:1px solid var(--border,#263c7c)}
   .misi-pad button:active{transform:scale(.96)}
@@ -209,6 +215,13 @@
   .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--score-text,#67e8f9)}
   .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#22d3ee);animation:misiDenyut 1s infinite}
   @keyframes misiDenyut{50%{opacity:.25}}
+  .misi-media{position:fixed;left:0;right:0;margin:0 auto;max-width:560px;z-index:2147483001;display:flex;justify-content:flex-end;gap:6px;
+    padding:0 12px;pointer-events:none;transition:bottom .2s ease}
+  .misi-media button{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border,#263c7c);padding:0;
+    display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;background:var(--card,#13224d);color:var(--text,#f1f5ff);
+    box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+  .misi-media button.utama{color:var(--gold-text,#22d3ee);border-color:var(--gold-text,#22d3ee)}
+  .misi-media button:active{transform:scale(.92)}
   `;
 
   function el(tag, cls, html) {
@@ -229,6 +242,8 @@
    *   onSelesai(idx): dipanggil saat misi tuntas
    *   onKeluar(): dipanggil saat siswa menutup misi
    *   onPushRank(): dipanggil dari tombol di akhir Misi 4
+   *   media: { ulang(), setJeda(jeda:boolean), dijeda() => boolean }  opsional; bila ada, tombol kecil
+   *          ⏮ dan ⏸/▶ tampil tepat di atas lembar misi dan ikut naik-turun bersamanya
    */
   function mulai(opsi) {
     tutup();
@@ -244,7 +259,8 @@
     (opsi.root || document.body).appendChild(sheet);
     document.body.classList.add("misi-aktif");
 
-    const st = { opsi, misi, sheet, i: -1, salah: 0, tokens: [], hidup: true };
+    const st = { opsi, misi, sheet, i: -1, salah: 0, tokens: [], hidup: true, media: null };
+    if (opsi.media) st.media = buatMedia(st, opsi.root || document.body);
     aktif = st;
     lanjut(st);
   }
@@ -253,8 +269,37 @@
     if (!aktif) return;
     aktif.hidup = false;
     aktif.sheet.remove();
+    if (aktif.media) aktif.media.hapus();
     aktif = null;
     document.body.classList.remove("misi-aktif");
+  }
+
+  // Tombol ⏮ ulang & ⏸/▶ jeda-putar animasi, menempel di atas lembar misi
+  function buatMedia(st, root) {
+    const m = st.opsi.media;
+    const bar = el("div", "misi-media");
+    const ulang = el("button", "", "⏮");
+    ulang.type = "button"; ulang.title = "Ulang animasi"; ulang.setAttribute("aria-label", "Ulang animasi dari awal");
+    const pp = el("button", "utama", "⏸");
+    pp.type = "button";
+    bar.append(ulang, pp);
+    [bar, ulang, pp].forEach((b) => b.addEventListener("beforexrselect", (e) => e.preventDefault()));
+    const segarkan = () => {
+      let j = false;
+      try { j = !!m.dijeda(); } catch (e) {}
+      pp.textContent = j ? "▶" : "⏸";
+      pp.title = j ? "Putar animasi" : "Jeda animasi";
+      pp.setAttribute("aria-label", pp.title);
+    };
+    ulang.onclick = () => { try { m.ulang(); } catch (e) {} segarkan(); };
+    pp.onclick = () => { try { m.setJeda(!m.dijeda()); } catch (e) {} segarkan(); };
+    root.appendChild(bar);
+    const posisi = () => { bar.style.bottom = `${st.sheet.offsetHeight + 8}px`; };
+    let ro = null;
+    if (window.ResizeObserver) { ro = new ResizeObserver(posisi); ro.observe(st.sheet); }
+    posisi();
+    segarkan();
+    return { segarkan, posisi, hapus() { if (ro) ro.disconnect(); bar.remove(); } };
   }
 
   function kerangka(st) {
@@ -300,6 +345,7 @@
     if (l.adegan && st.opsi.player && st.opsi.player.adegan) {
       try { st.opsi.player.adegan(l.adegan); } catch (e) {}
     }
+    if (st.media) setTimeout(() => { if (st.media) { st.media.segarkan(); st.media.posisi(); } }, 0);
     if (l.anim) return langkahAnim(st, l);
     if (l.tanya) return langkahTanya(st, l);
     return langkahInfo(st, l);

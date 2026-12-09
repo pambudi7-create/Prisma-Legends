@@ -28,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=7"></script>
+  <script src="./misi.js?v=8"></script>
 
   <style>
     /* ===================================================================== */
@@ -3640,11 +3640,6 @@
     #studio-m1-muat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 700 14px var(--font-hud); pointer-events: none; }
     body.misi-aktif #studio-m1-stage { padding-bottom: 0; }
 
-    /* Tombol Ulang & Jeda/Putar animasi saat eksplorasi dan misi (kanan atas panggung 3D) */
-    .misi-media-bar { position: absolute; top: 44px; right: 12px; z-index: 6; display: flex; flex-direction: column; gap: 10px; }
-    .misi-media-bar.hanya-misi { display: none; }
-    body.misi-aktif .misi-media-bar.hanya-misi { display: flex; }
-
     /* BOTTOM NAV 5 TAB (Beranda, CP & TP, Studio 3D, Tentang, AI & Ref.) */
     .pl-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
     .pl-nav button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4134,15 +4129,11 @@
   <div id="screen-studio-m1" class="hidden">
     <div class="table-ar-topbar">
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(false)">⬅ Daftar Misi</button>
-      <div class="ar-pill" style="color:#fde047;">🧊 Studio 3D • Misi 1</div>
+      <div class="ar-pill" id="studio-m1-judul" style="color:#fde047;">🧊 Studio 3D • Misi 1</div>
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(true)" aria-label="Kembali ke beranda">🏠</button>
     </div>
     <div class="table-viewer-stage" id="studio-m1-stage">
       <div class="table-gesture-hint">☝️ Geser: Putar • 🤏 Cubit: Perbesar</div>
-      <div class="misi-media-bar">
-        <button type="button" class="ar-media-btn" onclick="studioM1 && studioM1.ulang()" title="Ulang animasi" aria-label="Ulang animasi dari awal">⏮</button>
-        <button type="button" class="ar-media-btn utama" id="btn-studio-m1-playpause" onclick="studioM1 && studioM1.jedaPutar()" title="Jeda" aria-label="Jeda animasi">⏸</button>
-      </div>
       <div id="studio-m1-muat">Memuat objek 3D...</div>
     </div>
   </div>
@@ -4163,11 +4154,6 @@
 
     <div class="table-viewer-stage">
       <div class="table-gesture-hint">☝️ Geser: Putar 360° &amp; Samping • 🤏 Cubit: Perbesar</div>
-      <!-- Tampil saat misi berjalan (panel bawah studio tersembunyi) -->
-      <div class="misi-media-bar hanya-misi">
-        <button type="button" class="ar-media-btn" onclick="putarUlangAnimasiMeja()" title="Ulang animasi" aria-label="Ulang animasi dari awal">⏮</button>
-        <button type="button" class="ar-media-btn utama" id="btn-misi-meja-playpause" onclick="toggleAnimasiMeja()" title="Jeda" aria-label="Jeda animasi">⏸</button>
-      </div>
       <model-viewer
         id="table-model-viewer"
         src="./models/m1_kubus.glb?v=3"
@@ -4938,8 +4924,6 @@
       const jeda = !!viewer.paused;
       btn.textContent = jeda ? "▶ Putar" : "⏸ Jeda";
       btn.setAttribute("aria-label", jeda ? "Putar animasi" : "Jeda animasi");
-      const b2 = document.getElementById("btn-misi-meja-playpause");
-      if (b2) { b2.textContent = jeda ? "▶" : "⏸"; b2.title = jeda ? "Putar" : "Jeda"; b2.setAttribute("aria-label", jeda ? "Putar animasi" : "Jeda animasi"); }
     }
     function toggleAnimasiMeja() {
       const viewer = document.getElementById("table-model-viewer");
@@ -4977,12 +4961,11 @@
       document.getElementById("screen-table-ar").classList.remove("hidden");
       pilihModelMeja(idx);
     });
-    // Tombol ⬅ Kembali di studio: ke peta misi bila sedang misi, selain itu ke beranda
-    let studioDariMisi = false;
+    // Tombol ⬅ Kembali di Studio 3D: ke beranda
     function kembaliDariStudio() {
       Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
-      if (studioDariMisi) bukaDaftarMisi(); else pindahTab("beranda");
+      pindahTab("beranda");
     }
 
     // Menu Studio 3D (bottom nav): studio asli VOLAR MTK Legend, semua objek M1–M4 lengkap
@@ -4998,7 +4981,6 @@
       document.getElementById("screen-table-ar").classList.remove("hidden");
       const viewer = document.getElementById("table-model-viewer");
       if (viewer) { viewer.animationName = null; try { viewer.play(); } catch (e) {} }
-      studioDariMisi = false;
       pilihModelMeja(activeArModelIndex || 0);
     }
 
@@ -5131,28 +5113,38 @@
       return dukungARMejaStabil;
     }
 
-    // ---------- Studio 3D Misi 1 (three.js lokal, objek berubah tiap pertanyaan) ----------
+    // ---------- Studio 3D misi (three.js lokal, tetap jalan offline) ----------
+    // Misi 1: adegan alas + kubus satuan (objek berubah tiap pertanyaan).
+    // Misi 2-4: GLB asli dengan animasinya; papan/banner perhitungan disembunyikan agar tidak membocorkan jawaban.
     let studioM1 = null;
-    async function mulaiStudioMisi1() {
+    async function mulaiStudioMisi(idx) {
       sembunyikanSemuaLayar();
       document.getElementById("screen-table-ar").classList.add("hidden");
       document.getElementById("screen-studio-m1").classList.remove("hidden");
+      document.getElementById("studio-m1-judul").textContent = `🧊 Studio 3D • Misi ${idx + 1}`;
       const muat = document.getElementById("studio-m1-muat");
       muat.textContent = "Memuat objek 3D...";
       try {
-        if (!studioM1) studioM1 = await buatStudioMisi1(document.getElementById("studio-m1-stage"));
+        if (!studioM1) studioM1 = await buatStudioMisi(document.getElementById("studio-m1-stage"));
+        await studioM1.pasang(idx);
       } catch (e) {
         console.error(e);
         muat.textContent = "Objek 3D gagal dimuat. Muat ulang halaman lalu coba lagi.";
         return;
       }
       muat.textContent = "";
-      studioM1.mulaiUlang();
-      Misi.mulai(Object.assign({ idx: 0, misi: Misi.MISI1_TANPA_LKPD, player: studioM1.player }, MISI_CALLBACK, {
+      Misi.mulai(Object.assign({
+        idx,
+        misi: idx === 0 ? Misi.MISI1_TANPA_LKPD : undefined,
+        player: studioM1.player,
+        media: studioM1.media
+      }, MISI_CALLBACK, {
         onSelesai: () => keluarStudioMisi1(false),
-        onKeluar: () => {}
+        onKeluar: () => {},
+        onPushRank: () => { keluarStudioMisi1(true); bukaFormPushRank(); }
       }));
     }
+    function mulaiStudioMisi1() { return mulaiStudioMisi(0); }
 
     function keluarStudioMisi1(keBeranda) {
       Misi.tutup();
@@ -5161,11 +5153,12 @@
       if (keBeranda) pindahTab("beranda"); else bukaDaftarMisi();
     }
 
-    async function buatStudioMisi1(wadah) {
+    async function buatStudioMisi(wadah) {
       const THREE = await import("three");
       const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
-      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=4");
+      const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
+      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=5");
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -5186,20 +5179,52 @@
       scene.add(sun);
 
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-      camera.position.set(5.2, 4.4, 6.6);
       const kontrol = new OrbitControls(camera, renderer.domElement);
-      kontrol.target.set(0, 0.8, 0);
       kontrol.enableDamping = true;
       kontrol.enablePan = false;
       kontrol.minDistance = 3; kontrol.maxDistance = 16;
       kontrol.maxPolarAngle = Math.PI * 0.49;
-      kontrol.update();
 
-      const adegan = buatAdeganMisi1();
-      scene.add(adegan.group);
-      await adegan.siap;
+      // GLB misi 2-4 diskalakan agar alas arenanya selebar alas arena Misi 1 (±4,2 satuan)
+      const LEBAR_ALAS = 4.2;
+      const loader = new GLTFLoader();
+      const cacheModel = {};
+      function muatModel(idx) {
+        if (!cacheModel[idx]) {
+          cacheModel[idx] = loader.loadAsync(AR_MODELS[idx].src).then((gltf) => {
+            const root = gltf.scene;
+            root.traverse((o) => {
+              if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+              if (/^Banner_/.test(o.name || "")) o.visible = false;
+            });
+            const mixer = new THREE.AnimationMixer(root);
+            const actions = gltf.animations.map((c) => mixer.clipAction(c));
+            // Ukur lebar objek di akhir animasi (semua bagian sudah muncul), lalu skalakan agar muat seperti Misi 1
+            actions.forEach((x) => x.play());
+            const durasi = Math.max(0, ...gltf.animations.map((c) => c.duration));
+            mixer.setTime(durasi * 0.98);
+            root.updateMatrixWorld(true);
+            const kotak = new THREE.Box3();
+            root.traverse((o) => {
+              if (!o.isMesh) return;
+              for (let q = o; q; q = q.parent) if (!q.visible) return;
+              kotak.expandByObject(o);
+            });
+            const ukuranObj = kotak.getSize(new THREE.Vector3());
+            const lebar = Math.max(ukuranObj.x, ukuranObj.z);
+            if (lebar > 0) root.scale.setScalar(LEBAR_ALAS / lebar);
+            mixer.stopAllAction();
+            return { root, mixer, actions, clips: gltf.animations };
+          });
+        }
+        return cacheModel[idx];
+      }
 
-      // Saat lembar misi terbuka, objek digeser ke atas agar tidak tertutup
+      let adegan = null;
+      let aktif = null;   // { root, mixer, actions, clips } untuk misi 2-4
+      let isi = null;     // objek yang sedang tampil di adegan
+      let animJeda = false;
+
       let geserY = 0;
       function ukuran() {
         const w = wadah.clientWidth || window.innerWidth, h = wadah.clientHeight || window.innerHeight;
@@ -5216,7 +5241,10 @@
         if (!jalan) return;
         requestAnimationFrame(loop);
         const dt = Math.min(0.05, jam.getDelta());
-        if (!animJeda) adegan.update(dt);
+        if (!animJeda) {
+          if (adegan && isi === adegan.group) adegan.update(dt);
+          if (aktif && isi === aktif.root) aktif.mixer.update(dt);
+        }
         const sheet = document.querySelector(".misi-sheet:not(.mini)");
         const tinggi = sheet ? sheet.getBoundingClientRect().height : 0;
         // Bagian layar yang tertutup lembar misi (0..0.65): objek digeser ke tengah sisa layar dan sedikit diperkecil
@@ -5229,30 +5257,55 @@
       }
       function nyala() { if (!jalan) { jalan = true; jam.getDelta(); loop(); } }
 
-      // ⏸/▶ jeda-putar dan ⏮ ulang animasi (objek asli saat eksplorasi, kubus jatuh saat pertanyaan)
-      let animJeda = false;
-      function setJeda(j) {
-        animJeda = j;
-        const b = document.getElementById("btn-studio-m1-playpause");
-        if (b) { b.textContent = j ? "▶" : "⏸"; b.title = j ? "Putar" : "Jeda"; b.setAttribute("aria-label", j ? "Putar animasi" : "Jeda animasi"); }
+      function ulangModel() {
+        if (!aktif) return;
+        aktif.mixer.stopAllAction();
+        aktif.actions.forEach((a) => a.reset().play());
       }
 
-      return {
+      const studio = {
         player: {
-          putar: () => Promise.resolve(false),
-          adegan: (nama) => { setJeda(false); return adegan.setTahap(nama); }
+          putar(nama) {
+            if (!aktif || isi !== aktif.root) return Promise.resolve(false);
+            return Misi.pemutarMixer(() => aktif.mixer, () => aktif.clips).putar(nama);
+          },
+          adegan(nama) {
+            animJeda = false;
+            return adegan && isi === adegan.group ? adegan.setTahap(nama) : Promise.resolve();
+          }
         },
-        ulang() { setJeda(false); adegan.ulang(); },
-        jedaPutar() { setJeda(!animJeda); },
-        mulaiUlang() {
-          setJeda(false);
-          adegan.setTahap("asli", true);
+        // Dipakai tombol kecil ⏮ dan ⏸/▶ di atas lembar misi
+        media: {
+          ulang() {
+            animJeda = false;
+            if (adegan && isi === adegan.group) adegan.ulang(); else ulangModel();
+          },
+          setJeda(j) { animJeda = !!j; },
+          dijeda: () => animJeda
+        },
+        async pasang(idx) {
+          let baru;
+          if (idx === 0) {
+            if (!adegan) { adegan = buatAdeganMisi1(); await adegan.siap; }
+            baru = adegan.group;
+            adegan.setTahap("asli", true);
+          } else {
+            aktif = await muatModel(idx);
+            baru = aktif.root;
+            ulangModel();
+          }
+          if (isi && isi !== baru) scene.remove(isi);
+          scene.add(baru);
+          isi = baru;
+          animJeda = false;
           camera.position.set(5.2, 4.4, 6.6);
-          kontrol.target.set(0, 0.8, 0);
+          kontrol.target.set(0, idx === 0 ? 0.8 : 1.1, 0);
+          kontrol.update();
           nyala();
         },
         jeda() { jalan = false; }
       };
+      return studio;
     }
 
     async function mulaiMisiTanpaLKPD(idx) {
@@ -5270,8 +5323,7 @@
         location.href = `./meja-stabil.html?m=${idx}&misi=1`;
         return;
       }
-      if (idx === 0) { mulaiStudioMisi1(); return; }
-      mulaiMisiStudio(idx);
+      mulaiStudioMisi(idx);
     }
 
     const MISI_CALLBACK = {
@@ -5279,21 +5331,6 @@
       onKeluar: () => {},
       onPushRank: () => { tutupModeMejaKeBeranda(); bukaFormPushRank(); }
     };
-
-    function mulaiMisiStudio(idx) {
-      studioDariMisi = true;
-      sembunyikanSemuaLayar();
-      document.getElementById("screen-ar").classList.add("hidden");
-      document.getElementById("screen-table-ar").classList.remove("hidden");
-      const viewer = document.getElementById("table-model-viewer");
-      const srcSama = viewer.getAttribute("src") === AR_MODELS[idx].src;
-      pilihModelMeja(idx);
-      const mulai = () => Misi.mulai(Object.assign({ idx, player: Misi.pemutarModelViewer(viewer) }, MISI_CALLBACK, {
-        onKeluar: () => { viewer.animationName = null; viewer.play(); }
-      }));
-      if (srcSama && viewer.loaded) mulai();
-      else viewer.addEventListener("load", mulai, { once: true });
-    }
 
     function mulaiMisiMarker() {
       const idx = activeArModelIndex;
