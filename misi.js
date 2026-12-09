@@ -50,10 +50,10 @@
           terima: ["3×4×3"], nilai: 36, tombol: ANGKA,
           petunjuk: ["Satu lapisan = 3 × 4 kubus. Berapa lapisan yang bertumpuk?", "Kalikan isi satu lapisan dengan banyak lapisan: 3 × 4 × 3."] },
         { tanya: "Jika panjang balok = <b>p</b>, lebar = <b>l</b>, dan tinggi = <b>t</b>, tuliskan rumus volume balok.",
-          terima: ["p×l×t"], tombol: SIMBOL,
+          terima: ["p×l×t"], tombol: SIMBOL, awalan: "V =", animasiUlang: true,
           petunjuk: ["Tadi kamu menghitung 3 × 4 × 3. Angka 3, 4, dan 3 itu panjang, lebar, dan tinggi.", "Ganti 3 × 4 × 3 dengan p × l × t."] },
         { tanya: "Lapisan pertama (p × l) adalah <b>luas alas</b> balok, kita tulis <b>La</b>. Tuliskan volume balok memakai La dan t.",
-          terima: ["La×t"], tombol: SIMBOL,
+          terima: ["La×t"], tombol: SIMBOL, awalan: "V =", animasiUlang: true,
           petunjuk: ["p × l × t = (p × l) × t.", "Ganti p × l dengan La."] },
         { info: "<b>Temuanmu:</b> volume balok = p × l × t = <b>luas alas × tinggi</b>.",
           award: { judul: "Misi 2 Tuntas!", rumus: "V = p × l × t = La × t", teks: "Kamu menemukan bahwa volume balok adalah <b>isi satu lapisan (luas alas)</b> dikali <b>banyak lapisan (tinggi)</b>." } }
@@ -271,6 +271,7 @@
    *   player: { putar(namaKlip) => Promise<boolean> }  true bila klip ada dan selesai diputar
    *   onSelesai(idx): dipanggil saat misi tuntas
    *   onKeluar(): dipanggil saat siswa menutup misi
+   *   onLanjutMisi(idxBerikut): opsional; bila ada, pop up penghargaan menawarkan tombol langsung lanjut ke misi berikutnya
    *   onPushRank(): dipanggil dari tombol di akhir Misi 4
    *   media: { ulang(), setJeda(jeda:boolean), dijeda() => boolean }  opsional; bila ada, tombol kecil
    *          ⏮ dan ⏸/▶ tampil tepat di atas lembar misi dan ikut naik-turun bersamanya
@@ -390,6 +391,8 @@
       await jeda(400);
       if (!st.hidup || st.i !== idxSaatIni) return;
     }
+    // Soal rumus: animasi objek berulang dari awal sampai akhir selama siswa menjawab
+    if (l.tanya && l.animasiUlang && player.bebas) { try { player.bebas(); } catch (e) {} }
     if (l.tanya) return langkahTanya(st, l);
     return langkahInfo(st, l);
   }
@@ -491,7 +494,16 @@
       pr.onclick = () => { tutupAward(); simpanTuntas(st.opsi.idx); const cb = st.opsi.onPushRank; tutup(); cb(); };
       aksi.appendChild(pr);
     }
-    const b = el("button", l.akhir && st.opsi.onPushRank ? "misi-btn-dua" : "misi-btn-utama", st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜");
+    const berikut = st.opsi.idx + 1;
+    const adaBerikut = !l.akhir && st.opsi.onLanjutMisi && berikut < MISI.length;
+    if (adaBerikut) {
+      const nx = el("button", "misi-btn-utama", `Lanjut ke Misi ${berikut + 1} ➜`);
+      nx.type = "button";
+      nx.onclick = () => { tutupAward(); simpanTuntas(st.opsi.idx); const cb = st.opsi.onLanjutMisi; tutup(); cb(berikut); };
+      aksi.appendChild(nx);
+    }
+    const b = el("button", (l.akhir && st.opsi.onPushRank) || adaBerikut ? "misi-btn-dua" : "misi-btn-utama",
+      adaBerikut ? "Peta Misi" : (st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜"));
     b.type = "button";
     b.onclick = () => { tutupAward(); lanjut(st); };
     aksi.appendChild(b);
@@ -526,8 +538,11 @@
     w.appendChild(umpan);
 
     function gambar() {
-      layar.classList.toggle("kosong", !st.tokens.length);
-      layar.textContent = st.tokens.length ? st.tokens.map(tampilToken).join(" ") : "Ketuk tombol di bawah untuk menulis jawaban";
+      const awalan = l.awalan ? `${l.awalan} ` : "";
+      layar.classList.toggle("kosong", !st.tokens.length && !awalan);
+      layar.textContent = st.tokens.length
+        ? awalan + st.tokens.map(tampilToken).join(" ")
+        : (awalan ? awalan + "…" : "Ketuk tombol di bawah untuk menulis jawaban");
     }
     function ketik(t) {
       if (t === "⌫") st.tokens.pop();

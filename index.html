@@ -28,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=9"></script>
+  <script src="./misi.js?v=11"></script>
 
   <style>
     /* ===================================================================== */
@@ -3640,14 +3640,49 @@
     #studio-m1-muat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 700 14px var(--font-hud); pointer-events: none; }
     body.misi-aktif #studio-m1-stage { padding-bottom: 0; }
 
-    /* BOTTOM NAV 5 TAB (Beranda, CP & TP, Studio 3D, Tentang, AI & Ref.) */
+    /* LEADERBOARD (podium 3 besar) */
+    .lbp-filter { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .lbp-filter select { flex: 1; min-height: 42px; }
+    .lbp-segar { flex-shrink: 0; font-size: 18px; }
+    .lbp-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; margin: 26px 0 16px; }
+    .lbp-kol { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
+    .lbp-mahkota { font-size: 26px; line-height: 1; margin-bottom: -2px; animation: lbpMahkota 2s ease-in-out infinite; }
+    @keyframes lbpMahkota { 50% { transform: translateY(-4px); } }
+    .lbp-logo { width: 64px; height: 64px; object-fit: contain; display: grid; place-items: center; font-size: 40px; }
+    .lbp-j1 .lbp-logo { width: 84px; height: 84px; }
+    .lbp-nama { font-weight: 800; font-size: 13.5px; line-height: 1.2; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .lbp-kelas { font-size: 11.5px; color: var(--muted); }
+    .lbp-tier { font-family: var(--font-display, inherit); font-weight: 800; font-size: 12.5px; letter-spacing: .5px; text-transform: uppercase; }
+    .lbp-ke { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--gold-text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; margin-top: 2px; }
+    .lbp-alas { width: 100%; margin-top: 8px; border-radius: 14px 14px 4px 4px; display: grid; place-items: center; color: #fff; font: 900 28px var(--font-display, inherit);
+      background: linear-gradient(180deg, rgba(155, 107, 255, .55), rgba(60, 30, 140, .55)); border: 1.5px solid rgba(214, 196, 255, .5); }
+    .lbp-j1 .lbp-alas { height: 96px; background: linear-gradient(180deg, #f5c451, #b7791f); border-color: #fde68a; box-shadow: 0 0 24px -6px rgba(245, 196, 81, .8); }
+    .lbp-j2 .lbp-alas { height: 70px; background: linear-gradient(180deg, #cbd5e1, #64748b); border-color: #e2e8f0; }
+    .lbp-j3 .lbp-alas { height: 52px; background: linear-gradient(180deg, #f0a46b, #9a4f1c); border-color: #fbc59a; }
+    .lbp-kosong-kol { opacity: .45; }
+    .lbp-kosong { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 24px 10px; font-size: 14px; }
+    .lbp-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .lbp-baris { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
+    .lbp-baris.saya { border-color: var(--gold-text); box-shadow: 0 0 14px -6px var(--gold-text); }
+    .lbp-no { width: 24px; text-align: center; font-weight: 900; color: var(--muted); flex-shrink: 0; }
+    .lbp-logo-kecil { width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; display: grid; place-items: center; font-size: 22px; }
+    .lbp-isi { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .lbp-isi b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--text); }
+    .lbp-isi small { font-size: 11.5px; color: var(--muted); }
+    .lbp-tier-kecil { flex-shrink: 0; font-weight: 800; font-size: 11.5px; text-transform: uppercase; text-align: right; max-width: 38%; }
+    .lbp-ket { font-size: 12px; text-align: center; margin-bottom: 90px; }
+    #info-singkat { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -140%); z-index: 400; max-width: min(92vw, 460px); padding: 10px 16px; border-radius: 14px;
+      background: var(--card); color: var(--text); border: 1.5px solid var(--gold-text); font-weight: 700; font-size: 13.5px; line-height: 1.4; box-shadow: 0 10px 24px rgba(0,0,0,.4); transition: transform .3s ease; }
+    #info-singkat.tampil { transform: translate(-50%, 0); }
+
+    /* BOTTOM NAV 5 TAB (Beranda, CP & TP, Studio 3D, Tentang, Peringkat) */
     .pl-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
     .pl-nav button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     @media (max-width: 400px) {
-      .pl-nav button { font-size: 11.5px; letter-spacing: 0.3px; }
+      .pl-nav button { font-size: 10.5px; letter-spacing: 0; }
       .pl-nav svg { width: 19px; height: 19px; }
     }
-    @media (max-width: 340px) { .pl-nav button { font-size: 10.5px; letter-spacing: 0; } }
+    @media (max-width: 340px) { .pl-nav button { font-size: 9.5px; letter-spacing: 0; } }
   </style>
 </head>
 <body>
@@ -3690,7 +3725,7 @@
     <button type="button" data-tab="cptp" onclick="pindahTab('cptp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>CP &amp; TP</button>
     <button type="button" data-tab="studio" onclick="bukaStudio3D()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.500 17 9.250v5.500L12 17.500l-5-2.750v-5.500z"/><path d="m7 9.250 5 2.750 5-2.750M12 12v5.500"/><path d="M3.500 13.500C2.800 9 7 4.500 12 4.500c3 0 5.600 1.300 7 3.300" stroke-linecap="round"/><path d="m19.600 5 .2 3.200-3.100-.4" stroke-linecap="round"/></svg>Studio 3D</button>
     <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg>Tentang</button>
-    <button type="button" data-tab="airef" onclick="pindahTab('airef')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>AI &amp; Ref.</button>
+    <button type="button" data-tab="leaderboard" onclick="pindahTab('leaderboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 20V10h6v10"/><path d="M3 20v-6h6M15 20v-8h6v8"/><path d="M2 20h20"/><path d="m12 3 1 2 2 .3-1.5 1.4.4 2.1L12 7.8l-1.9 1 .4-2.1L9 5.3l2-.3z"/></svg>Leaderboard</button>
   </nav>
 
   <!-- APP BAR ATAS -->
@@ -3821,36 +3856,45 @@
         <div class="pl-h3">Kontak pengembang</div>
         <p class="pl-p">Email: puguh.sri2@guru.smp.belajar.id<br />Instagram &amp; TikTok: @puguh.pambudi_</p>
       </section>
-    </div>
-
-    <!-- ===== TAB 4: AI & REFERENSI ===== -->
-    <div id="screen-airef" class="pl-tab hidden">
-      <p class="pl-kicker">Transparansi</p>
-      <h1 class="pl-h1">AI &amp; Referensi</h1>
-      <section class="pl-card">
-        <div class="pl-h3">AI yang digunakan</div>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">AI yang digunakan</span></summary>
         <ul class="pl-list">
           <li><b>Claude</b>: membantu menulis kode.</li>
           <li><b>ChatGPT</b>: membuat gambar.</li>
           <li><b>Gemini</b>: membantu mendesain tampilan.</li>
         </ul>
-        <div class="pl-h3">Platform &amp; pustaka</div>
+      </details>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Platform &amp; pustaka</span></summary>
         <ul class="pl-list">
           <li><b>Visual Studio Code</b>: menulis kode.</li>
-          <li><b>Three.js (WebXR)</b>: mode Meja AR tanpa marker.</li>
-          <li><b>Google model-viewer</b>: Studio 3D.</li>
+          <li><b>Three.js (WebXR)</b>: Studio 3D misi dan mode Meja AR tanpa marker.</li>
+          <li><b>Google model-viewer</b>: menu Studio 3D.</li>
           <li><b>Blender</b>: model dan animasi 3D.</li>
           <li><b>Google Apps Script dan Google Sheets</b>: bank soal dan papan peringkat Push Rank.</li>
           <li><b>GitHub Pages</b>: hosting aplikasi web.</li>
         </ul>
-      </section>
-      <section class="pl-card">
-        <div class="pl-h3">Referensi materi</div>
+      </details>
+      <details class="pl-card pl-lipat">
+        <summary><span class="pl-h3">Referensi materi</span></summary>
         <ul class="pl-list">
           <li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2025). <i>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran</i>. Kemendikdasmen.</li>
           <li>Bartol, W. C. (1893). <i>The Elements of Solid Geometry</i>.</li>
         </ul>
-      </section>
+      </details>
+    </div>
+
+    <!-- ===== TAB 5: LEADERBOARD ===== -->
+    <div id="screen-leaderboard" class="pl-tab hidden">
+      <p class="pl-kicker">Push Rank</p>
+      <h1 class="pl-h1">Leaderboard</h1>
+      <div class="lbp-filter">
+        <select id="lbp-kelas" class="select-field-sm" onchange="renderLeaderboardTab()" aria-label="Pilih kelas"></select>
+        <button type="button" class="pl-ibtn lbp-segar" onclick="muatLeaderboardTab()" title="Muat ulang" aria-label="Muat ulang leaderboard">⟳</button>
+      </div>
+      <div id="lbp-podium" class="lbp-podium"></div>
+      <div id="lbp-list" class="lbp-list"></div>
+      <p class="pl-muted lbp-ket">Peringkat disusun dari rank Push Rank. Siswa yang mengulang ditandai dengan nomor percobaannya.</p>
     </div>
 
     <!-- V2: DAFTAR 4 MISI -->
@@ -4067,6 +4111,9 @@
       <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
         <button type="button" class="btn btn-primary" style="width:100%; padding:14px;" onclick="bukaModeTinjauSoal()">
           🔍 Tinjau Pembahasan Soal (Lihat Benar/Salah)
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-kerjakan-lagi" style="width:100%;" onclick="bukaFormPushRank()">
+          🔁 Kerjakan Lagi
         </button>
         <button type="button" class="btn btn-secondary" style="width:100%;" onclick="kembaliKeBeranda()">
           🏠 Kembali ke Beranda Utama
@@ -4528,7 +4575,7 @@
     // 4. NAVIGASI LAYAR UTAMA, WEBAR MINDAR & MODE MEJA 360° (MODEL-VIEWER)
     // =========================================================================
     function sembunyikanSemuaLayar() {
-      ["screen-home", "screen-cptp", "screen-dev", "screen-airef", "screen-misi", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
+      ["screen-home", "screen-cptp", "screen-dev", "screen-leaderboard", "screen-misi", "screen-login", "screen-exam", "screen-review", "screen-result"].forEach(id => {
         document.getElementById(id).classList.add("hidden");
       });
       document.getElementById("bottom-bar").classList.add("hidden");
@@ -4542,6 +4589,11 @@
       isiFormIdentitas(bacaIdentitas());
       sembunyikanSemuaLayar();
       document.getElementById("screen-login").classList.remove("hidden");
+      perbaruiTombolMulaiKuis();
+      ["input-nama", "input-absen", "input-kelas"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.pantauPr) { el.dataset.pantauPr = "1"; el.addEventListener("input", perbaruiTombolMulaiKuis); el.addEventListener("change", perbaruiTombolMulaiKuis); }
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -4984,6 +5036,92 @@
       pilihModelMeja(activeArModelIndex || 0);
     }
 
+    // ---------- Tab Leaderboard: podium 3 besar + daftar, hanya nama rank (tanpa benar/salah) ----------
+    let lbTabData = null;
+    async function muatLeaderboardTab() {
+      const podium = document.getElementById("lbp-podium");
+      if (!lbTabData) podium.innerHTML = `<div class="lbp-kosong">Memuat leaderboard...</div>`;
+      try {
+        const res = await fetch(`${GAS_API_URL}?action=getLeaderboard&kelas=ALL`);
+        const json = await res.json();
+        if (json.status !== "success") throw new Error("gagal");
+        lbTabData = rapikanLeaderboard(json.data || []);
+      } catch (e) {
+        if (!lbTabData) {
+          podium.innerHTML = `<div class="lbp-kosong">Leaderboard belum bisa dimuat. Periksa koneksi internet, lalu tekan ⟳.</div>`;
+          document.getElementById("lbp-list").innerHTML = "";
+          return;
+        }
+      }
+      isiPilihanKelasLb();
+      renderLeaderboardTab();
+    }
+    function isiPilihanKelasLb() {
+      const sel = document.getElementById("lbp-kelas");
+      const saya = (bacaIdentitas() || {}).kelas || "";
+      const lama = sel.value;
+      const kelasAda = Array.from(new Set((lbTabData || []).map((it) => it.kelas).filter(Boolean))).sort();
+      let opsi = "";
+      if (saya) opsi += `<option value="${escHtml(saya)}">Kelas Saya (${escHtml(saya)})</option>`;
+      opsi += `<option value="ALL">Semua Kelas</option>`;
+      kelasAda.filter((k) => k !== saya).forEach((k) => { opsi += `<option value="${escHtml(k)}">Kelas ${escHtml(k)}</option>`; });
+      sel.innerHTML = opsi;
+      sel.value = lama && Array.from(sel.options).some((o) => o.value === lama) ? lama : (saya || "ALL");
+    }
+    function renderLeaderboardTab() {
+      const kelas = document.getElementById("lbp-kelas").value || "ALL";
+      const daftar = (lbTabData || []).filter((it) => kelas === "ALL" || it.kelas === kelas);
+      const podium = document.getElementById("lbp-podium");
+      const list = document.getElementById("lbp-list");
+      if (!daftar.length) {
+        podium.innerHTML = `<div class="lbp-kosong">Belum ada siswa di leaderboard ${kelas === "ALL" ? "" : "kelas " + escHtml(kelas)}.</div>`;
+        list.innerHTML = "";
+        return;
+      }
+      const lencana = (it, besar) => {
+        const t = getTierByNameClient(it.tierName);
+        return t.logo ? `<img src="${t.logo}" alt="" class="${besar ? "lbp-logo" : "lbp-logo-kecil"}" style="filter:drop-shadow(0 0 10px ${t.color});">` : `<span class="${besar ? "lbp-logo" : "lbp-logo-kecil"} lbp-perisai">🛡️</span>`;
+      };
+      const tierNama = (it) => getTierByNameClient(it.tierName);
+      const ke = (it) => labelPercobaan(it) ? `<span class="lbp-ke">${labelPercobaan(it)}</span>` : "";
+      const blok = (it, juara) => {
+        if (!it) return `<div class="lbp-kol lbp-j${juara} lbp-kosong-kol"><div class="lbp-nama">-</div><div class="lbp-alas"><b>${juara}</b></div></div>`;
+        const t = tierNama(it);
+        return `<div class="lbp-kol lbp-j${juara}">
+          ${juara === 1 ? '<div class="lbp-mahkota">👑</div>' : ""}
+          ${lencana(it, true)}
+          <div class="lbp-nama">${escHtml(it.nama)}</div>
+          <div class="lbp-kelas">${escHtml(it.kelas)}</div>
+          <div class="lbp-tier" style="color:${t.color};">${escHtml(t.name)}</div>
+          ${ke(it)}
+          <div class="lbp-alas"><b>${juara}</b></div>
+        </div>`;
+      };
+      podium.innerHTML = blok(daftar[1], 2) + blok(daftar[0], 1) + blok(daftar[2], 3);
+      const saya = bacaIdentitas();
+      const kSaya = saya ? kunciSiswa(saya.nama, saya.absen, saya.kelas) : "";
+      list.innerHTML = daftar.slice(3).map((it, i) => {
+        const t = tierNama(it);
+        const milikku = kSaya && kunciSiswa(it.nama, it.absen, it.kelas) === kSaya ? " saya" : "";
+        return `<div class="lbp-baris${milikku}">
+          <span class="lbp-no">${i + 4}</span>
+          ${lencana(it, false)}
+          <span class="lbp-isi"><b>${escHtml(it.nama)}</b><small>${escHtml(it.kelas)}${it.status === "FINAL" ? "" : " • sedang mengerjakan"}</small>${ke(it)}</span>
+          <span class="lbp-tier-kecil" style="color:${t.color};">${escHtml(t.name)}</span>
+        </div>`;
+      }).join("");
+    }
+
+    // Info singkat di atas layar (hilang sendiri)
+    function tampilInfoSingkat(teks) {
+      let el = document.getElementById("info-singkat");
+      if (!el) { el = document.createElement("div"); el.id = "info-singkat"; document.body.appendChild(el); }
+      el.textContent = teks;
+      el.classList.add("tampil");
+      clearTimeout(tampilInfoSingkat._t);
+      tampilInfoSingkat._t = setTimeout(() => el.classList.remove("tampil"), 4500);
+    }
+
     function tutupModeMejaKeBeranda() {
       Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
@@ -4995,7 +5133,7 @@
     // =========================================================================
     // PRISMA LEGENDS: TAB BAWAH, PIL IDENTITAS, DAN KARTU BERANDA
     // =========================================================================
-    const TAB_LAYAR = { beranda: "screen-home", cptp: "screen-cptp", dev: "screen-dev", airef: "screen-airef" };
+    const TAB_LAYAR = { beranda: "screen-home", cptp: "screen-cptp", dev: "screen-dev", leaderboard: "screen-leaderboard" };
     function pindahTab(tab) {
       Misi.tutup();
       ["screen-ar", "screen-table-ar"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -5006,6 +5144,7 @@
       document.querySelectorAll("#pl-nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
       document.getElementById("pl-nav").classList.remove("hidden");
       if (tab === "beranda") perbaruiBeranda();
+      if (tab === "leaderboard") muatLeaderboardTab();
       window.scrollTo({ top: 0 });
     }
     // Bottom nav hanya tampil di tab utama
@@ -5139,6 +5278,7 @@
         player: studioM1.player,
         media: studioM1.media
       }, MISI_CALLBACK, {
+        onLanjutMisi: (n) => mulaiStudioMisi(n),
         onSelesai: () => keluarStudioMisi1(false),
         onKeluar: () => {},
         onPushRank: () => { keluarStudioMisi1(true); bukaFormPushRank(); }
@@ -5376,6 +5516,69 @@
     let isLeaderboardMinimized = true;
     let globalLeaderboardCache = [];
 
+    // ---------- Percobaan ulang & progres bertahap Push Rank ----------
+    // Percobaan ke-2 dst. dikirim dengan nama "Nama [P2]" sehingga tersimpan sebagai baris baru di Sheets
+    // (percobaan lama tetap ada). Di semua leaderboard, baris milik siswa yang sama digabung: yang tampil
+    // percobaan dengan rank terbaik, diberi label "Percobaan ke-N".
+    const PROGRES_KEY = "PRISMA_LEGENDS_PUSHRANK_PROGRES";
+    const RE_PERCOBAAN = /\s*\[P(\d+)\]\s*$/i;
+    let percobaanAktif = 1;
+    const escHtml = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function uraiNama(nama) {
+      const n = String(nama || "");
+      const m = n.match(RE_PERCOBAAN);
+      return { nama: m ? n.replace(RE_PERCOBAAN, "") : n, percobaan: m ? parseInt(m[1], 10) : 1 };
+    }
+    const kunciSiswa = (nama, absen, kelas) => `${String(kelas).toLowerCase()}|${String(absen).trim()}|${String(nama).trim().toLowerCase()}`;
+    function rapikanLeaderboard(list) {
+      const urut = (list || []).map((it, i) => Object.assign({}, it, uraiNama(it.nama), { _i: i, namaServer: it.nama }));
+      urut.sort((a, b) => ((Number(b.skor) || 0) - (Number(a.skor) || 0)) || (a._i - b._i));
+      const lihat = new Set(), hasil = [];
+      urut.forEach((it) => {
+        const k = kunciSiswa(it.nama, it.absen, it.kelas);
+        if (lihat.has(k)) return;
+        lihat.add(k);
+        hasil.push(it);
+      });
+      hasil.forEach((it, i) => { it.rank = i + 1; });
+      return hasil;
+    }
+    const labelPercobaan = (it) => it && it.percobaan > 1 ? `Percobaan ke-${it.percobaan}` : "";
+    function namaUntukServer() {
+      return percobaanAktif > 1 ? `${studentInfo.nama} [P${percobaanAktif}]` : studentInfo.nama;
+    }
+    function bacaProgres() { try { return JSON.parse(localStorage.getItem(PROGRES_KEY)) || null; } catch (e) { return null; } }
+    function simpanProgres(selesai) {
+      if (!listQuestions.length || !studentInfo.nama) return;
+      const data = {
+        siswa: kunciSiswa(studentInfo.nama, studentInfo.absen, studentInfo.kelas),
+        percobaan: percobaanAktif,
+        soal: listQuestions.map(idSoal),
+        locked: lockedAnswers, temp: tempSelected, ragu: raguFlags,
+        index: currentIndex, selesai: !!selesai, waktu: Date.now()
+      };
+      try { localStorage.setItem(PROGRES_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    const idSoal = (q) => String(q.id || q.ID_Soal || q.idSoal || q.pertanyaan || "");
+    // Status Push Rank siswa di perangkat ini: { lanjut: bool, terkunci, percobaanBerikut }
+    function statusPushRank(identitas) {
+      const pr = bacaProgres();
+      if (!identitas || !pr || pr.siswa !== kunciSiswa(identitas.nama, identitas.absen, identitas.kelas)) return { lanjut: false, percobaanBerikut: 1 };
+      if (pr.selesai) return { lanjut: false, percobaanBerikut: (pr.percobaan || 1) + 1 };
+      const terkunci = (pr.locked || []).filter((x) => x !== null && x !== undefined).length;
+      return { lanjut: true, terkunci, total: (pr.soal || []).length, percobaan: pr.percobaan || 1, percobaanBerikut: pr.percobaan || 1 };
+    }
+    function perbaruiTombolMulaiKuis() {
+      const btn = document.getElementById("btn-mulai-kuis");
+      if (!btn || btn.disabled) return;
+      const nama = document.getElementById("input-nama").value.trim();
+      const absen = document.getElementById("input-absen").value.trim();
+      const kelas = document.getElementById("input-kelas").value;
+      const st = statusPushRank(nama && absen && kelas ? { nama, absen, kelas } : null);
+      btn.innerText = st.lanjut ? `▶ LANJUTKAN PUSH RANK (${st.terkunci}/${st.total})`
+        : st.percobaanBerikut > 1 ? `🔁 MULAI PERCOBAAN KE-${st.percobaanBerikut}` : "⚔️ MULAI PUSH RANK";
+    }
+
     async function mulaiKuisPushRank() {
       const nama = document.getElementById("input-nama").value.trim();
       const absen = document.getElementById("input-absen").value.trim();
@@ -5394,14 +5597,49 @@
       btn.innerText = "Memuat Arena Soal...";
 
       try {
-        const res = await fetch(`${GAS_API_URL}?action=getSoal`);
+        const [res, resLb] = await Promise.all([
+          fetch(`${GAS_API_URL}?action=getSoal`),
+          fetch(`${GAS_API_URL}?action=getLeaderboard&kelas=ALL`).catch(() => null)
+        ]);
         const json = await res.json();
+        let lbMentah = [];
+        try { const j2 = resLb ? await resLb.json() : null; if (j2 && j2.status === "success") lbMentah = j2.data || []; } catch (e) {}
         if (json.status === "success" && json.data && json.data.length > 0) {
           listQuestions = json.data;
           currentIndex = 0;
           lockedAnswers = new Array(listQuestions.length).fill(null);
           tempSelected = new Array(listQuestions.length).fill(null);
           raguFlags = new Array(listQuestions.length).fill(false);
+
+          // Percobaan ke berapa: dari progres di HP ini dan dari data di server (bila pernah di HP lain)
+          const st = statusPushRank(studentInfo);
+          const kSiswa = kunciSiswa(nama, absen, kelas);
+          let maksFinal = 0, maksLive = 0;
+          lbMentah.forEach((it) => {
+            const u = uraiNama(it.nama);
+            if (kunciSiswa(u.nama, it.absen, it.kelas) !== kSiswa) return;
+            if (it.status === "FINAL") maksFinal = Math.max(maksFinal, u.percobaan);
+            else maksLive = Math.max(maksLive, u.percobaan);
+          });
+          percobaanAktif = st.lanjut ? st.percobaan : Math.max(st.percobaanBerikut, maksFinal + 1, maksLive, 1);
+          let pesanLanjut = "";
+          if (st.lanjut) {
+            // Lanjutkan progres: jawaban dipetakan per soal sehingga tetap aman bila urutan soal berubah
+            const pr = bacaProgres();
+            const posisi = {};
+            (pr.soal || []).forEach((id, k) => { posisi[id] = k; });
+            listQuestions.forEach((q, k) => {
+              const lama = posisi[idSoal(q)];
+              if (lama === undefined) return;
+              lockedAnswers[k] = (pr.locked || [])[lama] ?? null;
+              tempSelected[k] = (pr.temp || [])[lama] ?? null;
+              raguFlags[k] = !!(pr.ragu || [])[lama];
+            });
+            const belum = listQuestions.findIndex((_, k) => lockedAnswers[k] === null || lockedAnswers[k] === undefined);
+            currentIndex = belum >= 0 ? belum : Math.min(pr.index || 0, listQuestions.length - 1);
+            pesanLanjut = `Melanjutkan Push Rank: ${lockedAnswers.filter((x) => x !== null && x !== undefined).length} dari ${listQuestions.length} soal sudah terkunci.`;
+          }
+          simpanProgres(false);
           isFromSummary = false;
           tutupPopupKunci();
           isQuizSubmitted = false;
@@ -5419,9 +5657,12 @@
           document.getElementById("btn-toggle-lb").innerText = "▼ Lihat Top 5";
 
           initGridNav();
+          updateNavGridStatus();
           perbaruiKartuBadgeSiswa(false);
-          renderSoal(0);
+          renderSoal(currentIndex);
           muatLiveLeaderboardSiswa();
+          if (pesanLanjut) tampilInfoSingkat(pesanLanjut);
+          else if (percobaanAktif > 1) tampilInfoSingkat(`Percobaan ke-${percobaanAktif} dimulai. Hasil percobaan sebelumnya tetap tersimpan.`);
         } else {
           alert("Belum ada soal tersedia di Spreadsheet.");
         }
@@ -5430,6 +5671,7 @@
       } finally {
         btn.disabled = false;
         btn.innerText = "⚔️ MULAI PUSH RANK";
+        perbaruiTombolMulaiKuis();
       }
     }
 
@@ -5522,7 +5764,7 @@
         const res = await fetch(`${GAS_API_URL}?action=getLeaderboard&kelas=ALL`);
         const json = await res.json();
         if (json.status === "success") {
-          globalLeaderboardCache = json.data || [];
+          globalLeaderboardCache = rapikanLeaderboard(json.data || []);
           renderLiveLeaderboardSiswa();
         }
       } catch (e) {}
@@ -5555,7 +5797,7 @@
         const rowCls = idx === 0 ? "top1" : (idx === 1 ? "top2" : (idx === 2 ? "top3" : ""));
         return `
           <div class="lb-row ${rowCls}">
-            <span>${idx + 1}. <b>${item.nama}</b> <small style="color:var(--muted);">(${item.kelas})</small></span>
+            <span>${idx + 1}. <b>${escHtml(item.nama)}</b> <small style="color:var(--muted);">(${item.kelas})</small>${labelPercobaan(item) ? ` <small class="lbp-ke">${labelPercobaan(item)}</small>` : ""}</span>
             <span class="tier-badge" style="background:${tObj.color};">${logoHtml}${tObj.name}</span>
           </div>
         `;
@@ -5740,6 +5982,7 @@
       playLockClickSound();
       perbaruiKartuBadgeSiswa(true);
       updateNavGridStatus();
+      simpanProgres(false);
       kirimProgresLive();
     }
 
@@ -5753,7 +5996,7 @@
             method: "POST",
             body: JSON.stringify({
               action: "syncProgress",
-              nama: studentInfo.nama,
+              nama: namaUntukServer(),
               absen: studentInfo.absen,
               kelas: studentInfo.kelas,
               skor: stat.skor,
@@ -5767,7 +6010,7 @@
           });
           const json = await res.json();
           if (seq === syncSeq && !isQuizSubmitted && json.status === "success" && json.data && json.data.leaderboard) {
-            globalLeaderboardCache = json.data.leaderboard;
+            globalLeaderboardCache = rapikanLeaderboard(json.data.leaderboard);
             renderLiveLeaderboardSiswa();
           }
         } catch (e) {}
@@ -5904,7 +6147,8 @@
     }
 
     function konfirmasiKeluarKuis() {
-      if (confirm("Keluar dari kuis dan kembali ke beranda?")) {
+      if (isQuizSubmitted || confirm("Berhenti dulu? Jawaban yang sudah dikunci tersimpan. Kamu bisa melanjutkan Push Rank kapan saja lewat tombol Lanjutkan Push Rank.")) {
+        if (!isQuizSubmitted) simpanProgres(false);
         tutupPopupKunci();
         kembaliKeBeranda();
       }
@@ -5935,13 +6179,14 @@
       const tier = getTierInfoClient(stat.skor);
       isQuizSubmitted = true;
       isFromSummary = false;
+      simpanProgres(true);
 
       try {
         const res = await fetch(GAS_API_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "syncProgress",
-            nama: studentInfo.nama,
+            nama: namaUntukServer(),
             absen: studentInfo.absen,
             kelas: studentInfo.kelas,
             skor: stat.skor,
@@ -5955,7 +6200,7 @@
         });
         const json = await res.json();
         if (json.status === "success" && json.data && json.data.leaderboard) {
-          globalLeaderboardCache = json.data.leaderboard;
+          globalLeaderboardCache = rapikanLeaderboard(json.data.leaderboard);
         }
       } catch (e) {}
 
@@ -5975,11 +6220,13 @@
       document.getElementById("screen-result").classList.remove("hidden");
 
       const kelasList = globalLeaderboardCache.filter(item => item.kelas === studentInfo.kelas);
-      const myIdx = kelasList.findIndex(item => item.nama.toLowerCase() === studentInfo.nama.toLowerCase() && item.absen === studentInfo.absen);
+      const myIdx = kelasList.findIndex(item => kunciSiswa(item.nama, item.absen, item.kelas) === kunciSiswa(studentInfo.nama, studentInfo.absen, studentInfo.kelas));
       const myRank = myIdx >= 0 ? myIdx + 1 : 1;
 
       document.getElementById("victory-student-name").innerText = studentInfo.nama;
-      document.getElementById("victory-student-sub").innerText = `Kelas ${studentInfo.kelas} • Absen ${studentInfo.absen}`;
+      document.getElementById("victory-student-sub").innerText = `Kelas ${studentInfo.kelas} • Absen ${studentInfo.absen}` + (percobaanAktif > 1 ? ` • Percobaan ke-${percobaanAktif}` : "");
+      const btnUlang = document.getElementById("btn-kerjakan-lagi");
+      if (btnUlang) btnUlang.innerText = `🔁 Kerjakan Lagi (Percobaan ke-${percobaanAktif + 1})`;
       document.getElementById("victory-achievement-title").innerText = getAchievementTitleClient(stat.skor);
 
       document.getElementById("final-my-rank").innerText = `#${myRank}`;
@@ -6016,7 +6263,7 @@
           const lMini = tObj.logo ? `<img src="${tObj.logo}" style="width:14px; height:14px; object-fit:contain;">` : "";
           podiumHtml += `
             <div class="mini-podium-row ${i === 0 ? 'mp-1' : ''}">
-              <div class="mini-podium-name">${medals[i]} ${item.nama}</div>
+              <div class="mini-podium-name">${medals[i]} ${escHtml(item.nama)}${labelPercobaan(item) ? ` <small class="lbp-ke">${labelPercobaan(item)}</small>` : ""}</div>
               <div><span class="tier-badge" style="background:${tObj.color}; font-size:9.5px;">${lMini}${tObj.name}</span></div>
             </div>
           `;
@@ -6054,7 +6301,7 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--border); font-size:13px;">
             <div style="flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-              ${idx + 1}. <b>${item.nama}</b> <small style="color:var(--muted);">(${item.kelas})</small>
+              ${idx + 1}. <b>${escHtml(item.nama)}</b> <small style="color:var(--muted);">(${item.kelas})</small>${labelPercobaan(item) ? ` <small class="lbp-ke">${labelPercobaan(item)}</small>` : ""}
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
               <span class="tier-badge" style="background:${tObj.color};">${lMini}${tObj.name}</span>
@@ -6151,7 +6398,7 @@
         const json = await res.json();
         if (json.status !== "success") return;
 
-        const fullList = json.data || [];
+        const fullList = rapikanLeaderboard(json.data || []);
         const topList = (limit > 0) ? fullList.slice(0, limit) : fullList;
 
         document.getElementById("proj-stat-summary").innerText =
@@ -6216,7 +6463,7 @@
               <div style="display:flex; align-items:center;">
                 <div style="font-weight:900; font-size:18px; width:38px; color:var(--gold-text);">${item.rank}.</div>
                 <div>
-                  <div style="font-weight:800; font-size:16px;">${item.nama} ${tierBadge}${deltaBadge}</div>
+                  <div style="font-weight:800; font-size:16px;">${escHtml(item.nama)}${labelPercobaan(item) ? ` <small class="lbp-ke">${labelPercobaan(item)}</small>` : ""} ${tierBadge}${deltaBadge}</div>
                   <div style="font-size:11.5px; color:var(--muted);">Kelas ${item.kelas} • Absen ${item.absen} • ${statusLabel}</div>
                 </div>
               </div>
