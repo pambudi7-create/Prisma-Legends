@@ -15,7 +15,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const ALAS_SRC = "./models/alas.glb?v=1";
 // Objek asli Misi 1 buatan Puguh (Blender) untuk tahap eksplorasi bebas
 const ASLI_SRC = "./models/m1_kubus.glb?v=3";
-const SKALA_ASLI = 0.9;         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
+const SKALA_ASLI = 0.9;
+// Node papan di m1_kubus.glb yang tidak ditampilkan saat eksplorasi (anak-anaknya ikut tersembunyi)
+const PAPAN_DISEMBUNYIKAN = ["Banner_Judul_Group"];         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
 const SISI = 0.96;              // sedikit lebih kecil dari 1 agar tiap kubus tetap terlihat terpisah
 const DURASI_GESER = 0.45;      // detik
 const DURASI_JATUH = 0.55;
@@ -140,6 +142,12 @@ export function buatAdeganMisi1() {
   const siapAsli = loader.loadAsync(ASLI_SRC).then((gltf) => {
     gltf.scene.scale.setScalar(SKALA_ASLI);
     gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // Eksplorasi bebas: papan judul/perhitungan di atas kubus disembunyikan agar siswa
+    // menemukan sendiri. Papan tetap ada di berkas GLB dan tampil di menu Studio 3D.
+    PAPAN_DISEMBUNYIKAN.forEach((nama) => {
+      const papan = gltf.scene.getObjectByName(nama);
+      if (papan) papan.visible = false;
+    });
     wadahAsli.add(gltf.scene);
     mixerAsli = new THREE.AnimationMixer(gltf.scene);
     gltf.animations.forEach((c) => mixerAsli.clipAction(c).play());

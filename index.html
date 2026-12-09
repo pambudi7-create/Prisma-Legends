@@ -3640,6 +3640,15 @@
     #studio-m1-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
     #studio-m1-muat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 700 14px var(--font-hud); pointer-events: none; }
     body.misi-aktif #studio-m1-stage { padding-bottom: 0; }
+
+    /* BOTTOM NAV 5 TAB (Beranda, CP & TP, Studio 3D, Tentang, AI & Ref.) */
+    .pl-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+    .pl-nav button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 400px) {
+      .pl-nav button { font-size: 11.5px; letter-spacing: 0.3px; }
+      .pl-nav svg { width: 19px; height: 19px; }
+    }
+    @media (max-width: 340px) { .pl-nav button { font-size: 10.5px; letter-spacing: 0; } }
   </style>
 </head>
 <body>
@@ -3665,6 +3674,7 @@
       <ol class="pl-steps">
         <li><b>Tanpa akun.</b> Aplikasi langsung bisa dipakai. Nama, nomor absen, dan kelas hanya diminta saat masuk Push Rank, lalu tersimpan di HP ini. Juri atau tamu dapat memilih kelas <b>Tamu / Juri</b>.</li>
         <li><b>Eksplorasi AR.</b> Pilih <b>Dengan LKPD</b> bila kamu punya LKPD cetak, lalu scan markernya. Pilih <b>Tanpa LKPD</b> bila hanya memakai HP: HP dengan ARCore akan menaruh objek di meja, HP lain menampilkannya di Studio 3D.</li>
+        <li><b>Studio 3D.</b> Buka menu <b>Studio 3D</b> di bagian bawah untuk melihat semua objek (Kubus, Balok, Prisma Segitiga, Prisma Segilima) lengkap dengan papan perhitungan dan animasinya. Geser untuk memutar, cubit untuk memperbesar.</li>
         <li><b>Kerjakan misi berurutan</b> dari Misi 1 sampai Misi 4. Amati animasinya, lalu jawab pertanyaan dengan tombol di layar. Ada petunjuk bila jawabanmu belum tepat. Misi tidak dinilai.</li>
         <li><b>Push Rank.</b> Setelah menemukan rumusnya, uji pemahamanmu di kuis dan naikkan rank-mu.</li>
         <li><b>Tombol ☀️/🌙</b> mengganti tema gelap dan terang.</li>
@@ -3685,6 +3695,7 @@
   <nav id="pl-nav" class="pl-nav" aria-label="Menu utama">
     <button type="button" data-tab="beranda" class="on" onclick="pindahTab('beranda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Beranda</button>
     <button type="button" data-tab="cptp" onclick="pindahTab('cptp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>CP &amp; TP</button>
+    <button type="button" data-tab="studio" onclick="bukaStudio3D()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.500 17 9.250v5.500L12 17.500l-5-2.750v-5.500z"/><path d="m7 9.250 5 2.750 5-2.750M12 12v5.500"/><path d="M3.500 13.500C2.800 9 7 4.500 12 4.500c3 0 5.600 1.300 7 3.300" stroke-linecap="round"/><path d="m19.600 5 .2 3.200-3.100-.4" stroke-linecap="round"/></svg>Studio 3D</button>
     <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg>Tentang</button>
     <button type="button" data-tab="airef" onclick="pindahTab('airef')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>AI &amp; Ref.</button>
   </nav>
@@ -4982,6 +4993,22 @@
       bukaModeAR();
     }
 
+    // Menu Studio 3D (bottom nav): studio asli VOLAR MTK Legend, semua objek M1–M4 lengkap
+    // dengan papan perhitungan dan animasinya, tanpa misi.
+    function bukaStudio3D() {
+      Misi.tutup();
+      if (typeof hentikanKameraMindAR === "function" && document.querySelector("#ar-container a-scene")) hentikanKameraMindAR();
+      document.getElementById("screen-ar").classList.add("hidden");
+      document.getElementById("screen-studio-m1").classList.add("hidden");
+      if (studioM1) studioM1.jeda();
+      sembunyikanSemuaLayar();
+      document.getElementById("btn-top-exit").classList.add("hidden");
+      document.getElementById("screen-table-ar").classList.remove("hidden");
+      const viewer = document.getElementById("table-model-viewer");
+      if (viewer) { viewer.animationName = null; try { viewer.play(); } catch (e) {} }
+      pilihModelMeja(activeArModelIndex || 0);
+    }
+
     function tutupModeMejaKeBeranda() {
       Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
@@ -5006,7 +5033,7 @@
       if (tab === "beranda") perbaruiBeranda();
       window.scrollTo({ top: 0 });
     }
-    // Bottom nav hanya tampil di empat tab utama
+    // Bottom nav hanya tampil di tab utama
     const _sembunyikanAsli = sembunyikanSemuaLayar;
     sembunyikanSemuaLayar = function () {
       _sembunyikanAsli();
@@ -5155,7 +5182,7 @@
       const THREE = await import("three");
       const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
-      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=2");
+      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=3");
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
