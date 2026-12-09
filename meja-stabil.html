@@ -8,7 +8,7 @@
   <link rel="icon" href="./icons/icon-192.png" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; height: 100%; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html, body { overscroll-behavior: none; margin: 0; height: 100%; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     .hidden { display: none !important; }
 
     /* ---------- Layar awal (sebelum masuk AR) ---------- */
@@ -166,9 +166,36 @@
     // Kembali ke tampilan 3D di layar (index.html) dengan model yang sama
     const MODE_MISI = new URLSearchParams(location.search).has("misi");
     let tujuanKeluar = null;
+    let sedangKembali = false;
     window.kembaliKeAplikasi = () => {
-      location.href = tujuanKeluar || (MODE_MISI ? "./index.html?daftarMisi=1" : `./index.html?meja=${activeIdx}`);
+      if (sedangKembali) return;
+      const url = tujuanKeluar || (MODE_MISI ? "./index.html?daftarMisi=1" : `./index.html?meja=${activeIdx}`);
+      let dariIndex = false;
+      try { dariIndex = sessionStorage.getItem("PL_DARI_INDEX") === "1"; } catch (e) {}
+      if (dariIndex && history.length > 1) {
+        // Mundur ke index.html yang membuka halaman ini, agar riwayat tidak menumpuk dan
+        // tombol Back HP di beranda tetap bisa keluar dari aplikasi.
+        sedangKembali = true;
+        try { sessionStorage.setItem("PL_TUJUAN_KEMBALI", url.split("?")[1] || ""); sessionStorage.removeItem("PL_DARI_INDEX"); } catch (e) {}
+        history.go(history.state && history.state.plKembali ? -2 : -1);
+        // Cadangan bila mundur tidak berpindah halaman
+        const cadangan = setTimeout(() => { sedangKembali = false; location.replace(url); }, 1500);
+        window.addEventListener("pagehide", () => clearTimeout(cadangan), { once: true });
+        return;
+      }
+      location.replace(url);
     };
+    // Tombol Back HP: akhiri sesi AR dulu (lalu kembali ke aplikasi), bukan meninggalkan halaman diam-diam
+    const pasangJebakanKembali = () => {
+      if (history.state && history.state.plKembali) return;
+      try { history.pushState({ plKembali: 1 }, "", location.href); } catch (e) {}
+    };
+    ["pointerdown", "keydown"].forEach((ev) => document.addEventListener(ev, pasangJebakanKembali, { capture: true, passive: true }));
+    window.addEventListener("popstate", () => {
+      if (sedangKembali || (history.state && history.state.plKembali)) return;
+      if (typeof session !== "undefined" && session) { try { session.end(); return; } catch (e) {} }
+      kembaliKeAplikasi();
+    });
 
     let activeIdx = Math.min(3, Math.max(0, parseInt(new URLSearchParams(location.search).get("m") || "0", 10) || 0));
 
@@ -183,7 +210,7 @@
         ? `./index.html?studioMisi=${activeIdx}&alasan=${alasan}`
         : `./index.html?meja=${activeIdx}`;
       if (session) { tujuanKeluar = tujuan; session.end(); }
-      else location.href = tujuan;
+      else { tujuanKeluar = tujuan; kembaliKeAplikasi(); }
     };
     if (!MODE_MISI) $("btn-studio").classList.add("hidden"); // di luar misi sudah ada tautan "Kembali ke tampilan 3D"
     // Tidak ada pengalihan otomatis: pesan ditampilkan, siswa sendiri yang memilih langkah berikutnya.
