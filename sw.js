@@ -1,4 +1,4 @@
-const CACHE_NAME = "prisma-legends-v4.4";
+const CACHE_NAME = "prisma-legends-v4.5";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
