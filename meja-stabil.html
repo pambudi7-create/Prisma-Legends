@@ -23,7 +23,12 @@
     .btn-main { width: 100%; max-width: 420px; border: 0; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 900; color: #1f2937; background: linear-gradient(135deg, #fde68a, #f59e0b); }
     .btn-main:disabled { opacity: .5; }
     .btn-link { background: none; border: 0; color: #93c5fd; font-size: 14px; text-decoration: underline; padding: 6px; }
-    #start-msg { font-size: 13px; color: #fca5a5; max-width: 420px; }
+    #start-msg { max-width: 420px; width: 100%; }
+    #start-msg:empty { display: none; }
+    .info-box { background: #1e293b; border: 1.5px solid #fbbf24; border-radius: 14px; padding: 12px 14px; text-align: left; font-size: 14px; line-height: 1.5; color: #f1f5f9; }
+    .info-box b { color: #fde68a; }
+    .info-box ol { margin: 6px 0 0; padding-left: 20px; }
+    .btn-install { display: block; width: 100%; max-width: 420px; margin: 0 auto; border: 0; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 900; color: #052e16; background: linear-gradient(135deg, #86efac, #22c55e); text-align: center; text-decoration: none; }
     .btn-studio { width: 100%; max-width: 420px; border: 1.5px solid #60a5fa; border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 800; color: #e2e8f0; background: #1e293b; }
     #btn-scan-studio { pointer-events: auto; margin-top: 4px; border: 1.5px solid #93c5fd; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 800; color: #fff; background: rgba(30, 58, 138, .92); }
 
@@ -102,6 +107,7 @@
     </div>
     <button type="button" class="btn-main" id="btn-start" disabled>Memuat model 3D...</button>
     <div id="start-msg" aria-live="polite"></div>
+    <a class="btn-install hidden" id="btn-install-arcore" href="https://play.google.com/store/apps/details?id=com.google.ar.core" target="_blank" rel="noopener">⬇️ Pasang Google Play Services for AR</a>
     <button type="button" class="btn-studio" id="btn-studio">🧊 Kerjakan di Studio 3D (tanpa kamera)</button>
     <button type="button" class="btn-link" onclick="kembaliKeAplikasi()">⬅ Kembali ke tampilan 3D di layar</button>
   </div>
@@ -180,10 +186,15 @@
       else location.href = tujuan;
     };
     if (!MODE_MISI) $("btn-studio").classList.add("hidden"); // di luar misi sudah ada tautan "Kembali ke tampilan 3D"
-    let timerCadangan = null;
-    function alihkanKeStudio(pesan, alasan, simpan) {
-      startMsg.textContent = pesan + (MODE_MISI ? " Kamu dialihkan ke Studio 3D dalam 4 detik..." : "");
-      if (MODE_MISI) { clearTimeout(timerCadangan); timerCadangan = setTimeout(() => keStudio3D(alasan, simpan), 4000); }
+    // Tidak ada pengalihan otomatis: pesan ditampilkan, siswa sendiri yang memilih langkah berikutnya.
+    let alasanCadangan = "pilih";
+    const IS_ANDROID = /Android/i.test(navigator.userAgent);
+    function tampilkanPesanAR(html, alasan, tawarkanPasang) {
+      alasanCadangan = alasan;
+      startMsg.innerHTML = `<div class="info-box">${html}</div>`;
+      $("btn-install-arcore").classList.toggle("hidden", !(tawarkanPasang && IS_ANDROID));
+      $("btn-studio").classList.remove("hidden");
+      $("btn-studio").textContent = MODE_MISI ? "🧊 Kerjakan di Studio 3D saja" : "🧊 Lihat di layar saja (Studio 3D)";
     }
 
     // ---------------- Three.js dasar ----------------
@@ -333,7 +344,9 @@
       const supported = navigator.xr && await navigator.xr.isSessionSupported("immersive-ar").catch(() => false);
       if (!supported) {
         startBtn.textContent = "AR belum didukung di HP ini";
-        alihkanKeStudio("Meja AR butuh HP Android dengan Google Play Services for AR (ARCore) dan Chrome. Tidak apa-apa, objek yang sama bisa diamati di Studio 3D.", "tidak-didukung", "");
+        tampilkanPesanAR(
+          "<b>HP ini belum bisa memakai Meja AR.</b><br>Meja AR hanya jalan di HP Android yang mendukung AR, dibuka lewat Chrome.<br>Tidak apa-apa: misinya sama persis di <b>Studio 3D</b>. Tekan tombol di bawah bila sudah siap.",
+          "tidak-didukung", false);
         return;
       }
       try {
@@ -388,6 +401,8 @@
     }
 
     startBtn.addEventListener("click", async () => {
+      startMsg.textContent = "";
+      $("btn-install-arcore").classList.add("hidden");
       try {
         session = await navigator.xr.requestSession("immersive-ar", {
           requiredFeatures: ["hit-test"],
@@ -398,9 +413,15 @@
         console.warn("requestSession gagal", e);
         session = null;
         if (e && e.name === "NotAllowedError") {
-          alihkanKeStudio("📷 Izin kamera belum diberikan, jadi Meja AR belum bisa dibuka.", "izin-kamera", "");
+          tampilkanPesanAR(
+            "<b>📷 Kamera belum diizinkan.</b><br>Tekan <b>Mulai AR</b> lagi, lalu pilih <b>Izinkan</b> saat ditanya soal kamera.",
+            "izin-kamera", false);
         } else {
-          alihkanKeStudio("Kamera AR belum bisa dibuka di HP ini (mungkin Google Play Services for AR belum terpasang).", "gagal", "gagal");
+          tampilkanPesanAR(
+            "<b>Meja AR belum bisa dibuka.</b> Biasanya karena aplikasi <b>Google Play Services for AR</b> belum terpasang.<ol>" +
+            (IS_ANDROID ? "<li>Tekan tombol hijau untuk memasangnya dari Play Store.</li><li>Kembali ke sini, lalu tekan <b>Mulai AR</b> lagi.</li>" : "<li>Buka aplikasi ini di HP Android lewat Chrome.</li>") +
+            "</ol>Bila tetap tidak bisa, kerjakan misinya di <b>Studio 3D</b>.",
+            "gagal", true);
         }
         return;
       }
@@ -524,7 +545,11 @@
       $(id).addEventListener("beforexrselect", (e) => e.preventDefault());
     });
     $("btn-scan-studio").addEventListener("click", () => keStudio3D("meja", ""));
-    $("btn-studio").addEventListener("click", () => { clearTimeout(timerCadangan); keStudio3D("pilih", MODE_MISI ? "pilih" : ""); });
+    $("btn-studio").addEventListener("click", () => {
+      // Simpan pilihan agar misi berikutnya langsung ke Studio 3D (bisa diubah lagi dari peta misi)
+      const simpan = !MODE_MISI ? "" : (alasanCadangan === "gagal" || alasanCadangan === "tidak-didukung") ? "gagal" : alasanCadangan === "pilih" ? "pilih" : "";
+      keStudio3D(alasanCadangan, simpan);
+    });
     $("btn-exit").addEventListener("click", () => session && session.end());
     $("btn-replace").addEventListener("click", resetPenempatan);
     $("btn-anim").addEventListener("click", ulangAnimasi);
