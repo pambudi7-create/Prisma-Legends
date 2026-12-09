@@ -1,7 +1,7 @@
 {
   "name": "PRISMA LEGENDS",
   "short_name": "PRISMA LEGENDS",
-  "description": "AR volume prisma, LKPD, dan kuis Push Rank Matematika kelas 8",
+  "description": "AR volume prisma, misi penemuan, dan kuis Push Rank Matematika kelas 8",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

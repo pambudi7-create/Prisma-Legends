@@ -1,5 +1,5 @@
 /* =========================================================================
-   PRISMA LEGENDS • ADEGAN 3D MISI 1 (JALUR TANPA LKPD)
+   PRISMA LEGENDS • ADEGAN 3D MISI 1
    -------------------------------------------------------------------------
    Alas arena (models/alas.glb, buatan Blender) + kubus satuan yang dibuat
    lewat kode. Satuan dunia: 1 = rusuk kubus satuan. Permukaan atas alas di
@@ -16,6 +16,8 @@ const ALAS_SRC = "./models/alas.glb?v=1";
 // Objek asli Misi 1 buatan Puguh (Blender) untuk tahap eksplorasi bebas
 const ASLI_SRC = "./models/m1_kubus.glb?v=3";
 const SKALA_ASLI = 0.9;         // objek asli sedikit diperkecil agar muat di layar bersama lembar misi
+// Node papan di m1_kubus.glb yang tidak ditampilkan saat eksplorasi (anak-anaknya ikut tersembunyi)
+const PAPAN_DISEMBUNYIKAN = ["Banner_Judul_Group"];
 const SISI = 0.96;              // sedikit lebih kecil dari 1 agar tiap kubus tetap terlihat terpisah
 const DURASI_GESER = 0.45;      // detik
 const DURASI_JATUH = 0.55;
@@ -104,7 +106,7 @@ function buatKubus() {
 
 /**
  * Buat adegan Misi 1.
- * @returns {{ group: THREE.Group, siap: Promise<void>, setTahap(nama: string, langsung?: boolean): Promise<void>, update(dt: number): void, tahap(): string }}
+ * @returns {{ group: THREE.Group, siap: Promise<void>, setTahap(nama: string, langsung?: boolean): Promise<void>, update(dt: number): void, ulang(): Promise<void>, tahap(): string }}
  */
 export function buatAdeganMisi1() {
   const group = new THREE.Group();
@@ -140,6 +142,12 @@ export function buatAdeganMisi1() {
   const siapAsli = loader.loadAsync(ASLI_SRC).then((gltf) => {
     gltf.scene.scale.setScalar(SKALA_ASLI);
     gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // Eksplorasi bebas: papan judul/perhitungan di atas kubus disembunyikan agar siswa
+    // menemukan sendiri. Papan tetap ada di berkas GLB dan tampil di menu Studio 3D.
+    PAPAN_DISEMBUNYIKAN.forEach((nama) => {
+      const papan = gltf.scene.getObjectByName(nama);
+      if (papan) papan.visible = false;
+    });
     wadahAsli.add(gltf.scene);
     mixerAsli = new THREE.AnimationMixer(gltf.scene);
     gltf.animations.forEach((c) => mixerAsli.clipAction(c).play());
@@ -207,5 +215,17 @@ export function buatAdeganMisi1() {
     }
   }
 
-  return { group, siap, setTahap, update, tahap: () => tahapIni };
+  // Ulang animasi tahap saat ini: objek asli kembali ke detik 0, kubus dijatuhkan lagi dari atas
+  function ulang() {
+    if (tahapIni === "asli" && wadahAsli.visible) {
+      if (mixerAsli) mixerAsli.setTime(0);
+      return Promise.resolve();
+    }
+    if (!SUSUNAN[tahapIni]) return Promise.resolve();
+    animasi.splice(0).forEach((a) => a.res());
+    kubus.forEach((k) => { k.visible = false; });
+    return setTahap(tahapIni);
+  }
+
+  return { group, siap, setTahap, update, ulang, tahap: () => tahapIni };
 }

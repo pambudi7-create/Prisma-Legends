@@ -18,9 +18,8 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <!-- A-Frame & MindAR Image Tracking -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- Scan marker (A-Frame & MindAR) tidak dipakai lagi: aplikasi hanya punya satu jalur eksplorasi
+       (Studio 3D / Meja AR), jadi pustakanya tidak dimuat agar aplikasi lebih ringan dan tetap jalan offline. -->
 
   <!-- three.js lokal (vendor/three) untuk Studio 3D Misi 1: tetap jalan tanpa internet -->
   <script type="importmap">
@@ -29,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=6"></script>
+  <script src="./misi.js?v=9"></script>
 
   <style>
     /* ===================================================================== */
@@ -3640,6 +3639,15 @@
     #studio-m1-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
     #studio-m1-muat { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: 700 14px var(--font-hud); pointer-events: none; }
     body.misi-aktif #studio-m1-stage { padding-bottom: 0; }
+
+    /* BOTTOM NAV 5 TAB (Beranda, CP & TP, Studio 3D, Tentang, AI & Ref.) */
+    .pl-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+    .pl-nav button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 400px) {
+      .pl-nav button { font-size: 11.5px; letter-spacing: 0.3px; }
+      .pl-nav svg { width: 19px; height: 19px; }
+    }
+    @media (max-width: 340px) { .pl-nav button { font-size: 10.5px; letter-spacing: 0; } }
   </style>
 </head>
 <body>
@@ -3664,17 +3672,12 @@
       <div class="pl-h2">Petunjuk Penggunaan</div>
       <ol class="pl-steps">
         <li><b>Tanpa akun.</b> Aplikasi langsung bisa dipakai. Nama, nomor absen, dan kelas hanya diminta saat masuk Push Rank, lalu tersimpan di HP ini. Juri atau tamu dapat memilih kelas <b>Tamu / Juri</b>.</li>
-        <li><b>Eksplorasi AR.</b> Pilih <b>Dengan LKPD</b> bila kamu punya LKPD cetak, lalu scan markernya. Pilih <b>Tanpa LKPD</b> bila hanya memakai HP: HP dengan ARCore akan menaruh objek di meja, HP lain menampilkannya di Studio 3D.</li>
+        <li><b>Eksplorasi AR.</b> Cukup HP. Tekan <b>Mulai Eksplorasi</b> di beranda. HP dengan ARCore akan menaruh objek di meja, HP lain menampilkannya di Studio 3D. Pakai tombol ⏮ untuk mengulang animasi dan ⏸ / ▶ untuk menjeda atau memutarnya lagi.</li>
+        <li><b>Studio 3D.</b> Buka menu <b>Studio 3D</b> di bagian bawah untuk melihat semua objek (Kubus, Balok, Prisma Segitiga, Prisma Segilima) lengkap dengan papan perhitungan dan animasinya. Geser untuk memutar, cubit untuk memperbesar.</li>
         <li><b>Kerjakan misi berurutan</b> dari Misi 1 sampai Misi 4. Amati animasinya, lalu jawab pertanyaan dengan tombol di layar. Ada petunjuk bila jawabanmu belum tepat. Misi tidak dinilai.</li>
         <li><b>Push Rank.</b> Setelah menemukan rumusnya, uji pemahamanmu di kuis dan naikkan rank-mu.</li>
         <li><b>Tombol ☀️/🌙</b> mengganti tema gelap dan terang.</li>
       </ol>
-      <div class="pl-h3">Tips scan marker LKPD</div>
-      <ul class="pl-list">
-        <li>Cetak marker minimal 10 cm di kertas doff, letakkan rata di meja.</li>
-        <li>Gunakan ruangan terang dan jangan sampai bayangan HP menutupi marker.</li>
-        <li>Posisikan marker di tengah layar, HP miring sekitar 45°.</li>
-      </ul>
       <div class="pl-h3">Untuk guru</div>
       <p class="pl-p">Ketuk ikon 🔒 di sebelah nama aplikasi, lalu masukkan PIN Guru untuk membuka dasbor proyektor dan kelola soal.</p>
       <button type="button" class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="tutupModalInfo()">Mengerti</button>
@@ -3685,27 +3688,10 @@
   <nav id="pl-nav" class="pl-nav" aria-label="Menu utama">
     <button type="button" data-tab="beranda" class="on" onclick="pindahTab('beranda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Beranda</button>
     <button type="button" data-tab="cptp" onclick="pindahTab('cptp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>CP &amp; TP</button>
+    <button type="button" data-tab="studio" onclick="bukaStudio3D()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.500 17 9.250v5.500L12 17.500l-5-2.750v-5.500z"/><path d="m7 9.250 5 2.750 5-2.750M12 12v5.500"/><path d="M3.500 13.500C2.800 9 7 4.500 12 4.500c3 0 5.600 1.300 7 3.300" stroke-linecap="round"/><path d="m19.600 5 .2 3.200-3.100-.4" stroke-linecap="round"/></svg>Studio 3D</button>
     <button type="button" data-tab="dev" onclick="pindahTab('dev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg>Tentang</button>
     <button type="button" data-tab="airef" onclick="pindahTab('airef')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>AI &amp; Ref.</button>
   </nav>
-
-  <!-- V2: PILIHAN JALUR EKSPLORASI (DENGAN / TANPA LKPD CETAK) -->
-  <div id="modal-jalur" class="modal-backdrop hidden" onclick="tutupPilihanEksplorasi()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="home-section-title" style="text-align:center;">🚀 Pilih Cara Eksplorasi</div>
-      <div class="pilih-jalur">
-        <button type="button" class="jalur-btn" onclick="pilihJalur('lkpd')">
-          <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-          <span><b>Dengan LKPD Cetak</b><span class="ket">Untuk di kelas. Scan marker pada LKPD, lalu misi muncul di atas kertasmu.</span></span>
-        </button>
-        <button type="button" class="jalur-btn" onclick="pilihJalur('tanpa')">
-          <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-          <span><b>Tanpa LKPD</b><span class="ket">Cukup HP. Bila HP mendukung ARCore, objek ditaruh di meja; bila tidak, tampil di Studio 3D.</span></span>
-        </button>
-      </div>
-      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="tutupPilihanEksplorasi()">Batal</button>
-    </div>
-  </div>
 
   <!-- APP BAR ATAS -->
   <div class="app-bar">
@@ -3742,7 +3728,7 @@
           <div>
             <span class="pl-chip">4 MISI</span>
             <h2 class="pl-card-title">Eksplorasi AR</h2>
-            <p class="pl-card-desc">Amati prisma 3D di LKPD, di meja, atau di Studio 3D, lalu jawab pertanyaan tiap misi.</p>
+            <p class="pl-card-desc">Amati prisma 3D di meja atau di Studio 3D, lalu jawab pertanyaan tiap misi.</p>
           </div>
           <svg class="pl-art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><polygon points="20,40 60,40 60,85 20,85" class="f1"/><polygon points="20,40 40,22 80,22 60,40" class="f2"/><polygon points="60,40 80,22 80,67 60,85" class="f3"/><g stroke-opacity=".35"><line x1="33" y1="40" x2="33" y2="85"/><line x1="47" y1="40" x2="47" y2="85"/><line x1="20" y1="55" x2="60" y2="55"/><line x1="20" y1="70" x2="60" y2="70"/></g><polygon points="20,40 60,40 60,85 20,85" class="hl"/></svg>
         </div>
@@ -3808,7 +3794,7 @@
       <details class="pl-card pl-lipat">
         <summary><span class="pl-h3">Deskripsi</span></summary>
         <p class="pl-p"><b>PRISMA LEGENDS</b> adalah aplikasi web pembelajaran volume prisma untuk siswa SMP kelas 8. Siswa mengamati bangun ruang tiga dimensi lewat Augmented Reality (AR), menyelesaikan 4 misi penemuan terbimbing secara berurutan, lalu menguji pemahamannya di kuis Push Rank.</p>
-        <p class="pl-p">Aplikasi ini bisa dipakai dengan atau tanpa LKPD cetak. Siswa tidak langsung diberi rumus, tetapi diajak menemukannya sendiri.</p>
+        <p class="pl-p">Aplikasi ini cukup dipakai dengan HP, tanpa bahan cetak. Siswa tidak langsung diberi rumus, tetapi diajak menemukannya sendiri.</p>
       </details>
       <details class="pl-card pl-lipat">
         <summary><span class="pl-h3">Latar belakang aplikasi</span></summary>
@@ -3851,7 +3837,6 @@
         <div class="pl-h3">Platform &amp; pustaka</div>
         <ul class="pl-list">
           <li><b>Visual Studio Code</b>: menulis kode.</li>
-          <li><b>MindAR</b> dan <b>A-Frame</b>: pelacakan marker AR di LKPD.</li>
           <li><b>Three.js (WebXR)</b>: mode Meja AR tanpa marker.</li>
           <li><b>Google model-viewer</b>: Studio 3D.</li>
           <li><b>Blender</b>: model dan animasi 3D.</li>
@@ -3868,7 +3853,7 @@
       </section>
     </div>
 
-    <!-- V2: DAFTAR 4 MISI (JALUR TANPA LKPD) -->
+    <!-- V2: DAFTAR 4 MISI -->
     <div id="screen-misi" class="card hidden">
       <div class="home-section-title">🧭 Peta Misi</div>
       <div class="mode-badge" id="misi-mode-badge">Memeriksa kemampuan HP...</div>
@@ -4140,11 +4125,11 @@
   <!-- ===================================================================== -->
   <!-- LAYAR MODE MEJA AR 360° & SURFACE TRACKING (MODEL-VIEWER ARCORE)      -->
   <!-- ===================================================================== -->
-  <!-- STUDIO 3D MISI 1 (Tanpa LKPD): alas arena + kubus satuan dari kode -->
+  <!-- STUDIO 3D MISI 1: alas arena + kubus satuan dari kode -->
   <div id="screen-studio-m1" class="hidden">
     <div class="table-ar-topbar">
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(false)">⬅ Daftar Misi</button>
-      <div class="ar-pill" style="color:#fde047;">🧊 Studio 3D • Misi 1</div>
+      <div class="ar-pill" id="studio-m1-judul" style="color:#fde047;">🧊 Studio 3D • Misi 1</div>
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="keluarStudioMisi1(true)" aria-label="Kembali ke beranda">🏠</button>
     </div>
     <div class="table-viewer-stage" id="studio-m1-stage">
@@ -4155,7 +4140,7 @@
 
   <div id="screen-table-ar" class="hidden">
     <div class="table-ar-topbar">
-      <button type="button" class="ar-pill" style="cursor:pointer;" onclick="kembaliKeScanLKPD()">⬅ Scan LKPD</button>
+      <button type="button" class="ar-pill" style="cursor:pointer; white-space:nowrap; flex-shrink:0;" onclick="kembaliDariStudio()">⬅ Kembali</button>
       <div class="ar-pill" id="table-active-badge" style="color:#fde047;">🧊 Mode Meja 360°</div>
       <button type="button" class="ar-pill" style="cursor:pointer;" onclick="tutupModeMejaKeBeranda()">🏠</button>
     </div>
@@ -4976,10 +4961,27 @@
       document.getElementById("screen-table-ar").classList.remove("hidden");
       pilihModelMeja(idx);
     });
-    function kembaliKeScanLKPD() {
+    // Tombol ⬅ Kembali di Studio 3D: ke beranda
+    function kembaliDariStudio() {
       Misi.tutup();
       document.getElementById("screen-table-ar").classList.add("hidden");
-      bukaModeAR();
+      pindahTab("beranda");
+    }
+
+    // Menu Studio 3D (bottom nav): studio asli VOLAR MTK Legend, semua objek M1–M4 lengkap
+    // dengan papan perhitungan dan animasinya, tanpa misi.
+    function bukaStudio3D() {
+      Misi.tutup();
+      if (typeof hentikanKameraMindAR === "function" && document.querySelector("#ar-container a-scene")) hentikanKameraMindAR();
+      document.getElementById("screen-ar").classList.add("hidden");
+      document.getElementById("screen-studio-m1").classList.add("hidden");
+      if (studioM1) studioM1.jeda();
+      sembunyikanSemuaLayar();
+      document.getElementById("btn-top-exit").classList.add("hidden");
+      document.getElementById("screen-table-ar").classList.remove("hidden");
+      const viewer = document.getElementById("table-model-viewer");
+      if (viewer) { viewer.animationName = null; try { viewer.play(); } catch (e) {} }
+      pilihModelMeja(activeArModelIndex || 0);
     }
 
     function tutupModeMejaKeBeranda() {
@@ -5006,7 +5008,7 @@
       if (tab === "beranda") perbaruiBeranda();
       window.scrollTo({ top: 0 });
     }
-    // Bottom nav hanya tampil di empat tab utama
+    // Bottom nav hanya tampil di tab utama
     const _sembunyikanAsli = sembunyikanSemuaLayar;
     sembunyikanSemuaLayar = function () {
       _sembunyikanAsli();
@@ -5066,20 +5068,10 @@
     });
 
     // =========================================================================
-    // V2: JALUR EKSPLORASI & MISI LKPD DIGITAL (TANPA PENILAIAN)
+    // V2: EKSPLORASI & MISI DIGITAL (TANPA PENILAIAN)
     // =========================================================================
-    function bukaPilihanEksplorasi() { document.getElementById("modal-jalur").classList.remove("hidden"); }
-    function tutupPilihanEksplorasi() { document.getElementById("modal-jalur").classList.add("hidden"); }
-
-    function pilihJalur(jalur) {
-      tutupPilihanEksplorasi();
-      if (jalur === "lkpd") {
-        document.getElementById("btn-mulai-misi-ar").classList.remove("tampil");
-        bukaModeAR();
-      } else {
-        bukaDaftarMisi();
-      }
-    }
+    // Satu jalur saja: tombol Eksplorasi langsung membuka peta misi (Studio 3D / Meja AR)
+    function bukaPilihanEksplorasi() { bukaDaftarMisi(); }
 
     function bukaDaftarMisi() {
       sembunyikanSemuaLayar();
@@ -5121,28 +5113,38 @@
       return dukungARMejaStabil;
     }
 
-    // ---------- Studio 3D Misi 1 (three.js lokal, objek berubah tiap pertanyaan) ----------
+    // ---------- Studio 3D misi (three.js lokal, tetap jalan offline) ----------
+    // Misi 1: adegan alas + kubus satuan (objek berubah tiap pertanyaan).
+    // Misi 2-4: GLB asli dengan animasinya; papan/banner perhitungan disembunyikan agar tidak membocorkan jawaban.
     let studioM1 = null;
-    async function mulaiStudioMisi1() {
+    async function mulaiStudioMisi(idx) {
       sembunyikanSemuaLayar();
       document.getElementById("screen-table-ar").classList.add("hidden");
       document.getElementById("screen-studio-m1").classList.remove("hidden");
+      document.getElementById("studio-m1-judul").textContent = `🧊 Studio 3D • Misi ${idx + 1}`;
       const muat = document.getElementById("studio-m1-muat");
       muat.textContent = "Memuat objek 3D...";
       try {
-        if (!studioM1) studioM1 = await buatStudioMisi1(document.getElementById("studio-m1-stage"));
+        if (!studioM1) studioM1 = await buatStudioMisi(document.getElementById("studio-m1-stage"));
+        await studioM1.pasang(idx);
       } catch (e) {
         console.error(e);
         muat.textContent = "Objek 3D gagal dimuat. Muat ulang halaman lalu coba lagi.";
         return;
       }
       muat.textContent = "";
-      studioM1.mulaiUlang();
-      Misi.mulai(Object.assign({ idx: 0, misi: Misi.MISI1_TANPA_LKPD, player: studioM1.player }, MISI_CALLBACK, {
+      Misi.mulai(Object.assign({
+        idx,
+        misi: idx === 0 ? Misi.MISI1_TANPA_LKPD : undefined,
+        player: studioM1.player,
+        media: studioM1.media
+      }, MISI_CALLBACK, {
         onSelesai: () => keluarStudioMisi1(false),
-        onKeluar: () => {}
+        onKeluar: () => {},
+        onPushRank: () => { keluarStudioMisi1(true); bukaFormPushRank(); }
       }));
     }
+    function mulaiStudioMisi1() { return mulaiStudioMisi(0); }
 
     function keluarStudioMisi1(keBeranda) {
       Misi.tutup();
@@ -5151,11 +5153,12 @@
       if (keBeranda) pindahTab("beranda"); else bukaDaftarMisi();
     }
 
-    async function buatStudioMisi1(wadah) {
+    async function buatStudioMisi(wadah) {
       const THREE = await import("three");
       const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
-      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=2");
+      const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
+      const { buatAdeganMisi1 } = await import("./adegan-misi1.js?v=5");
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -5176,20 +5179,55 @@
       scene.add(sun);
 
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-      camera.position.set(5.2, 4.4, 6.6);
       const kontrol = new OrbitControls(camera, renderer.domElement);
-      kontrol.target.set(0, 0.8, 0);
       kontrol.enableDamping = true;
       kontrol.enablePan = false;
       kontrol.minDistance = 3; kontrol.maxDistance = 16;
       kontrol.maxPolarAngle = Math.PI * 0.49;
-      kontrol.update();
 
-      const adegan = buatAdeganMisi1();
-      scene.add(adegan.group);
-      await adegan.siap;
+      // GLB misi 2-4 diskalakan agar alas arenanya selebar alas arena Misi 1 (±4,2 satuan)
+      const LEBAR_ALAS = 4.2;
+      const loader = new GLTFLoader();
+      const cacheModel = {};
+      function muatModel(idx) {
+        if (!cacheModel[idx]) {
+          cacheModel[idx] = loader.loadAsync(AR_MODELS[idx].src).then((gltf) => {
+            const root = gltf.scene;
+            root.traverse((o) => {
+              if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+              if (/^Banner_/.test(o.name || "")) o.visible = false;
+            });
+            const mixer = new THREE.AnimationMixer(root);
+            const actions = gltf.animations.map((c) => mixer.clipAction(c));
+            // Ukur lebar objek di akhir animasi (semua bagian sudah muncul), lalu skalakan agar muat seperti Misi 1
+            actions.forEach((x) => x.play());
+            const durasi = Math.max(0, ...gltf.animations.map((c) => c.duration));
+            mixer.setTime(durasi * 0.98);
+            root.updateMatrixWorld(true);
+            const kotak = new THREE.Box3();
+            root.traverse((o) => {
+              if (!o.isMesh) return;
+              for (let q = o; q; q = q.parent) if (!q.visible) return;
+              kotak.expandByObject(o);
+            });
+            const ukuranObj = kotak.getSize(new THREE.Vector3());
+            const lebar = Math.max(ukuranObj.x, ukuranObj.z);
+            if (lebar > 0) root.scale.setScalar(LEBAR_ALAS / lebar);
+            mixer.stopAllAction();
+            return { root, mixer, actions, clips: gltf.animations };
+          });
+        }
+        return cacheModel[idx];
+      }
 
-      // Saat lembar misi terbuka, objek digeser ke atas agar tidak tertutup
+      let adegan = null;
+      let aktif = null;   // { root, mixer, actions, clips } untuk misi 2-4
+      let isi = null;     // objek yang sedang tampil di adegan
+      let animJeda = false;
+      // Misi 2-4: animasi diputar per potongan sesuai soal (lihat Misi.kendaliMixer)
+      const kendali = Misi.kendaliMixer(() => aktif && aktif.mixer);
+      const pakaiAdegan = () => adegan && isi === adegan.group;
+
       let geserY = 0;
       function ukuran() {
         const w = wadah.clientWidth || window.innerWidth, h = wadah.clientHeight || window.innerHeight;
@@ -5206,7 +5244,8 @@
         if (!jalan) return;
         requestAnimationFrame(loop);
         const dt = Math.min(0.05, jam.getDelta());
-        adegan.update(dt);
+        if (pakaiAdegan()) { if (!animJeda) adegan.update(dt); }
+        else if (aktif && isi === aktif.root) kendali.update(dt);
         const sheet = document.querySelector(".misi-sheet:not(.mini)");
         const tinggi = sheet ? sheet.getBoundingClientRect().height : 0;
         // Bagian layar yang tertutup lembar misi (0..0.65): objek digeser ke tengah sisa layar dan sedikit diperkecil
@@ -5219,19 +5258,55 @@
       }
       function nyala() { if (!jalan) { jalan = true; jam.getDelta(); loop(); } }
 
-      return {
+      function ulangModel() {
+        if (!aktif) return;
+        aktif.mixer.stopAllAction();
+        aktif.actions.forEach((a) => a.reset().play());
+      }
+
+      const studio = {
         player: {
           putar: () => Promise.resolve(false),
-          adegan: (nama) => adegan.setTahap(nama)
+          putarSegmen: (dari, sampai) => pakaiAdegan() ? Promise.resolve(false) : kendali.putarSegmen(dari, sampai),
+          akhirSegmen: () => { if (!pakaiAdegan()) kendali.akhirSegmen(); },
+          bebas: () => { if (!pakaiAdegan()) kendali.bebas(); },
+          adegan(nama) {
+            animJeda = false;
+            return pakaiAdegan() ? adegan.setTahap(nama) : Promise.resolve();
+          }
         },
-        mulaiUlang() {
-          adegan.setTahap("asli", true);
+        // Dipakai tombol kecil ⏮ dan ⏸/▶ di atas lembar misi
+        media: {
+          ulang() {
+            if (pakaiAdegan()) { animJeda = false; adegan.ulang(); } else kendali.media.ulang();
+          },
+          setJeda(j) { if (pakaiAdegan()) animJeda = !!j; else kendali.media.setJeda(j); },
+          dijeda: () => pakaiAdegan() ? animJeda : kendali.media.dijeda()
+        },
+        async pasang(idx) {
+          let baru;
+          if (idx === 0) {
+            if (!adegan) { adegan = buatAdeganMisi1(); await adegan.siap; }
+            baru = adegan.group;
+            adegan.setTahap("asli", true);
+          } else {
+            aktif = await muatModel(idx);
+            baru = aktif.root;
+            ulangModel();
+            kendali.bebas();
+          }
+          if (isi && isi !== baru) scene.remove(isi);
+          scene.add(baru);
+          isi = baru;
+          animJeda = false;
           camera.position.set(5.2, 4.4, 6.6);
-          kontrol.target.set(0, 0.8, 0);
+          kontrol.target.set(0, idx === 0 ? 0.8 : 1.1, 0);
+          kontrol.update();
           nyala();
         },
         jeda() { jalan = false; }
       };
+      return studio;
     }
 
     async function mulaiMisiTanpaLKPD(idx) {
@@ -5249,8 +5324,7 @@
         location.href = `./meja-stabil.html?m=${idx}&misi=1`;
         return;
       }
-      if (idx === 0) { mulaiStudioMisi1(); return; }
-      mulaiMisiStudio(idx);
+      mulaiStudioMisi(idx);
     }
 
     const MISI_CALLBACK = {
@@ -5258,20 +5332,6 @@
       onKeluar: () => {},
       onPushRank: () => { tutupModeMejaKeBeranda(); bukaFormPushRank(); }
     };
-
-    function mulaiMisiStudio(idx) {
-      sembunyikanSemuaLayar();
-      document.getElementById("screen-ar").classList.add("hidden");
-      document.getElementById("screen-table-ar").classList.remove("hidden");
-      const viewer = document.getElementById("table-model-viewer");
-      const srcSama = viewer.getAttribute("src") === AR_MODELS[idx].src;
-      pilihModelMeja(idx);
-      const mulai = () => Misi.mulai(Object.assign({ idx, player: Misi.pemutarModelViewer(viewer) }, MISI_CALLBACK, {
-        onKeluar: () => { viewer.animationName = null; viewer.play(); }
-      }));
-      if (srcSama && viewer.loaded) mulai();
-      else viewer.addEventListener("load", mulai, { once: true });
-    }
 
     function mulaiMisiMarker() {
       const idx = activeArModelIndex;
