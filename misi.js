@@ -17,6 +17,8 @@
   const SIMBOL = ["p", "l", "t", "×", "La", "½", "+"];
   const SEGILIMA = ["V1", "V2", "V3", "+", "La1", "La2", "La3", "×", "La", "t"];
 
+  const AWARD_M1 = { judul: "Misi 1 Tuntas!", rumus: "Volume = banyak kubus satuan", teks: "Kamu menemukan bahwa volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!" };
+
   const MISI = [
     {
       judul: "Misi 1 • Kubus Satuan",
@@ -31,7 +33,7 @@
         { tanya: "Sekarang <b>4 kubus satuan</b> saling menumpuk. Berapa volumenya?",
           terima: ["4"], cukupNilai: true, tombol: ANGKA,
           petunjuk: ["Volume = banyaknya kubus satuan.", "Ada 4 kubus, masing-masing bervolume 1."] },
-        { info: "<b>Temuanmu:</b> volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!" }
+        { info: "<b>Temuanmu:</b> volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!", award: AWARD_M1 }
       ]
     },
     {
@@ -39,11 +41,11 @@
       langkah: [
         { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
           info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati balok ini beserta animasinya. Perhatikan bagaimana kubus-kubus satuan tersusun <b>lapis demi lapis</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
-        { anim: "lapis1" },
+        { anim: "lapis1", dari: 0, sampai: 7.5 },
         { tanya: "Ini <b>lapisan pertama</b> balok. Tanpa menghitung satu per satu, bagaimana cara menghitung banyak kubus satuan pada lapisan ini? Tulis perhitungannya.",
           terima: ["3×4"], nilai: 12, tombol: ANGKA,
           petunjuk: ["Lihat sisi depan: ada berapa kubus berjajar? Lalu ada berapa baris ke belakang?", "Ada 3 kubus berjajar dan 4 baris ke belakang."] },
-        { anim: "lapis2_3" },
+        { anim: "lapis2_3", dari: 7.5, sampai: 10.5 },
         { tanya: "Lapisan pertama dihitung dengan 3 × 4, dan ternyata ada <b>3 lapisan</b>. Bagaimana cara menghitung banyak kubus satuan dalam seluruh balok?",
           terima: ["3×4×3"], nilai: 36, tombol: ANGKA,
           petunjuk: ["Satu lapisan = 3 × 4 kubus. Berapa lapisan yang bertumpuk?", "Kalikan isi satu lapisan dengan banyak lapisan: 3 × 4 × 3."] },
@@ -53,7 +55,8 @@
         { tanya: "Lapisan pertama (p × l) adalah <b>luas alas</b> balok, kita tulis <b>La</b>. Tuliskan volume balok memakai La dan t.",
           terima: ["La×t"], tombol: SIMBOL,
           petunjuk: ["p × l × t = (p × l) × t.", "Ganti p × l dengan La."] },
-        { info: "<b>Temuanmu:</b> volume balok = p × l × t = <b>luas alas × tinggi</b>." }
+        { info: "<b>Temuanmu:</b> volume balok = p × l × t = <b>luas alas × tinggi</b>.",
+          award: { judul: "Misi 2 Tuntas!", rumus: "V = p × l × t = La × t", teks: "Kamu menemukan bahwa volume balok adalah <b>isi satu lapisan (luas alas)</b> dikali <b>banyak lapisan (tinggi)</b>." } }
       ]
     },
     {
@@ -61,7 +64,7 @@
       langkah: [
         { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
           info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati objek ini beserta animasinya. Perhatikan apa yang terjadi pada <b>balok</b> dan bentuk apa yang muncul. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
-        { anim: "belah" },
+        { anim: "belah", dari: 0, sampai: 7.9 },
         { info: "Balok 3 × 4 × 3 dibelah diagonal menjadi <b>2 prisma segitiga</b> yang sama besar." },
         { tanya: "Volume balok tadi 36 satuan volume. Berapa volume <b>satu</b> prisma segitiga?",
           terima: ["18"], cukupNilai: true, tombol: ANGKA.concat(["½"]),
@@ -69,10 +72,12 @@
         { tanya: "Tuliskan volume prisma segitiga memakai <b>p</b>, <b>l</b>, dan <b>t</b>.",
           terima: ["½×p×l×t"], tombol: SIMBOL,
           petunjuk: ["Prisma segitiga = setengah balok.", "Volume balok p × l × t, lalu kalikan dengan ½."] },
+        { anim: "alas", dari: 7.9, sampai: 11.8 },
         { tanya: "Alas prisma ini segitiga siku-siku dengan luas ½ × p × l, kita tulis <b>La</b>. Tuliskan volume prisma segitiga memakai La dan t.",
           terima: ["La×t"], tombol: SIMBOL,
           petunjuk: ["½ × p × l × t = (½ × p × l) × t.", "Ganti ½ × p × l dengan La."] },
-        { info: "<b>Temuanmu:</b> volume prisma segitiga juga <b>luas alas × tinggi</b>, sama seperti balok!" }
+        { info: "<b>Temuanmu:</b> volume prisma segitiga juga <b>luas alas × tinggi</b>, sama seperti balok!",
+          award: { judul: "Misi 3 Tuntas!", rumus: "V = La × t", teks: "Prisma segitiga adalah <b>setengah balok</b>. Karena itu volumenya ½ × p × l × t, yaitu <b>luas alas segitiga × tinggi</b>." } }
       ]
     },
     {
@@ -80,20 +85,22 @@
       langkah: [
         { eksplorasi: true, labelLanjut: "Mulai Misi ➜",
           info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati prisma segilima ini beserta animasinya. Perhatikan bagian-bagian yang <b>menyusunnya</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya." },
-        { anim: "pecah" },
+        { anim: "pecah", dari: 0, sampai: 7.7 },
         { info: "Prisma segilima ini terurai menjadi <b>3 prisma segitiga</b> yang tingginya sama, yaitu t." },
         { tanya: "Volume ketiga prisma segitiga itu V₁, V₂, dan V₃. Bagaimana menghitung volume prisma segilima?",
           terima: ["V1+V2+V3"], tombol: SEGILIMA,
           petunjuk: ["Prisma segilima tersusun dari ketiga prisma segitiga itu.", "Jumlahkan: V₁ + V₂ + V₃."] },
+        { anim: "alas", dari: 7.7, sampai: 10.4 },
         { tanya: "Dari Misi 3, tiap prisma segitiga bervolume luas alas × tinggi, misalnya V₁ = La₁ × t. Tuliskan volume prisma segilima memakai La₁, La₂, La₃, dan t.",
           terima: ["La1×t+La2×t+La3×t"], tombol: SEGILIMA,
           petunjuk: ["Ganti V₁ dengan La₁ × t, begitu juga V₂ dan V₃.", "La₁ × t + La₂ × t + La₃ × t."] },
-        { anim: "gabung" },
+        { anim: "gabung", dari: 10.4, sampai: 14.5 },
         { info: "La₁ × t + La₂ × t + La₃ × t = (La₁ + La₂ + La₃) × t. Ketiga alas segitiga itu menyusun alas segilima, jadi <b>La₁ + La₂ + La₃ = La</b>." },
         { tanya: "Tuliskan volume prisma segilima memakai <b>La</b> dan <b>t</b>.",
           terima: ["La×t"], tombol: SEGILIMA,
           petunjuk: ["(La₁ + La₂ + La₃) × t, dengan La₁ + La₂ + La₃ = La.", "La × t."] },
-        { info: "<b>Kesimpulan besar:</b> untuk prisma apa pun, <b>Volume = Luas alas × tinggi</b>. Siap membuktikannya di Push Rank?", akhir: true }
+        { info: "<b>Kesimpulan besar:</b> untuk prisma apa pun, <b>Volume = Luas alas × tinggi</b>. Siap membuktikannya di Push Rank?", akhir: true,
+          award: { judul: "Rumus Ditemukan!", rumus: "V = La × t", teks: "Prisma segilima tersusun dari prisma-prisma segitiga. Untuk <b>prisma apa pun</b>: volume = <b>luas alas × tinggi</b>. Siap membuktikannya di Push Rank?" } }
       ]
     }
   ];
@@ -121,7 +128,8 @@
         terima: ["8"], cukupNilai: true, tombol: ANGKA,
         benarTeks: "✅ Tepat! Kubus besar ini volumenya <b>8 satuan volume</b>." },
       { adegan: "delapan",
-        info: "<b>Temuanmu:</b> volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!" }
+        info: "<b>Temuanmu:</b> volume sebuah bangun ruang adalah <b>banyaknya kubus satuan</b> yang mengisinya. Bawa temuan ini ke Misi 2!",
+        award: AWARD_M1 }
     ]
   };
 
@@ -215,6 +223,28 @@
   .misi-amati{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--score-text,#67e8f9)}
   .misi-amati .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#22d3ee);animation:misiDenyut 1s infinite}
   @keyframes misiDenyut{50%{opacity:.25}}
+  .misi-award{position:fixed;inset:0;z-index:2147483002;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:radial-gradient(circle at 50% 40%,rgba(80,50,180,.92),rgba(8,6,30,.96));overflow:hidden;animation:misiMasuk .35s ease-out;font-family:Urbanist,system-ui,sans-serif}
+  .misi-award-kartu{position:relative;z-index:1;width:100%;max-width:420px;text-align:center;color:#fff;padding:26px 20px 20px;border-radius:28px;
+    background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:2px solid rgba(253,224,71,.75);
+    box-shadow:0 0 40px rgba(253,224,71,.35),0 20px 40px rgba(0,0,0,.5);animation:misiPop .55s cubic-bezier(.2,1.4,.4,1)}
+  .misi-award-piala{font-size:76px;line-height:1;filter:drop-shadow(0 6px 18px rgba(253,224,71,.6));animation:misiGoyang 1.6s ease-in-out infinite}
+  .misi-award-tag{margin-top:10px;font-size:12px;font-weight:900;letter-spacing:3px;color:#fde047}
+  .misi-award-judul{font-size:30px;font-weight:900;margin:4px 0 2px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .misi-award-bintang{color:#fde047;font-size:22px;letter-spacing:6px;margin-bottom:12px}
+  .misi-award-rumus{display:inline-block;font-size:22px;font-weight:900;color:#1a1033;background:linear-gradient(135deg,#fde68a,#f59e0b);
+    padding:10px 18px;border-radius:16px;box-shadow:0 6px 18px rgba(245,158,11,.45);margin-bottom:12px}
+  .misi-award-teks{font-size:15px;line-height:1.55;margin:0 0 16px;color:#e9e5ff}
+  .misi-award-teks b{color:#fde047}
+  .misi-award-aksi{display:flex;gap:8px}
+  .misi-award-aksi button{flex:1;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:900}
+  .misi-konfeti{position:absolute;inset:0;pointer-events:none}
+  .misi-konfeti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;opacity:.9;animation:misiJatuh 3s linear infinite}
+  @keyframes misiJatuh{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+  @keyframes misiPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+  @keyframes misiMasuk{from{opacity:0}to{opacity:1}}
+  @keyframes misiGoyang{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}
+  @media (prefers-reduced-motion: reduce){.misi-konfeti{display:none}.misi-award-piala{animation:none}}
   .misi-media{position:fixed;left:0;right:0;margin:0 auto;max-width:560px;z-index:2147483001;display:flex;justify-content:flex-end;gap:6px;
     padding:0 12px;pointer-events:none;transition:bottom .2s ease}
   .misi-media button{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--border,#263c7c);padding:0;
@@ -269,6 +299,7 @@
     if (!aktif) return;
     aktif.hidup = false;
     aktif.sheet.remove();
+    if (aktif.award) aktif.award.remove();
     if (aktif.media) aktif.media.hapus();
     aktif = null;
     document.body.classList.remove("misi-aktif");
@@ -342,16 +373,31 @@
       if (cb) cb(idx);
       return;
     }
-    if (l.adegan && st.opsi.player && st.opsi.player.adegan) {
-      try { st.opsi.player.adegan(l.adegan); } catch (e) {}
+    const player = st.opsi.player || {};
+    // Eksplorasi bebas: animasi objek berulang terus
+    if (l.eksplorasi && player.bebas) { try { player.bebas(); } catch (e) {} }
+    let janjiAdegan = null;
+    if (l.adegan && player.adegan) {
+      try { janjiAdegan = player.adegan(l.adegan); } catch (e) {}
     }
     if (st.media) setTimeout(() => { if (st.media) { st.media.segarkan(); st.media.posisi(); } }, 0);
     if (l.anim) return langkahAnim(st, l);
+    // Objek berubah (mis. kubus jatuh) sebelum soal: soal disembunyikan dulu sampai animasinya selesai
+    if (l.tanya && janjiAdegan && typeof janjiAdegan.then === "function" && st.i > 0) {
+      const idxSaatIni = st.i;
+      tampilAmati(st, () => {});
+      await Promise.race([janjiAdegan, jeda(4000)]);
+      await jeda(400);
+      if (!st.hidup || st.i !== idxSaatIni) return;
+    }
     if (l.tanya) return langkahTanya(st, l);
     return langkahInfo(st, l);
   }
 
-  async function langkahAnim(st, l) {
+  const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Lembar misi diciutkan (soal disembunyikan) selama animasi berjalan
+  function tampilAmati(st, onLewati) {
     const w = kerangka(st);
     const baris = el("div", "misi-amati", '<span class="dot"></span><span>Amati animasinya...</span>');
     w.appendChild(baris);
@@ -359,20 +405,37 @@
     aksi.style.marginTop = "10px";
     const lewat = el("button", "misi-btn-dua", "Lewati ➜");
     lewat.type = "button";
+    lewat.onclick = onLewati;
     aksi.appendChild(lewat);
     w.appendChild(aksi);
-    // Sembunyikan lembar agar objek terlihat penuh selama animasi
     st.sheet.classList.add("mini");
+    const tbl = st.sheet.querySelector(".misi-mini");
+    if (tbl) tbl.textContent = "Tampilkan ▴";
+  }
+
+  async function langkahAnim(st, l) {
     const idxSaatIni = st.i;
-    const selesai = () => { if (st.hidup && st.i === idxSaatIni) lanjut(st); };
-    lewat.onclick = selesai;
+    const player = st.opsi.player || {};
+    let sudah = false;
+    const selesai = () => { if (!sudah && st.hidup && st.i === idxSaatIni) { sudah = true; lanjut(st); } };
+    // Potongan animasi (detik dari..sampai) yang sesuai dengan soal berikutnya, lalu berhenti
+    if (typeof l.sampai === "number" && player.putarSegmen) {
+      tampilAmati(st, () => { if (player.akhirSegmen) player.akhirSegmen(); selesai(); });
+      if (st.media) st.media.segarkan();
+      try { await player.putarSegmen(l.dari || 0, l.sampai); } catch (e) {}
+      await jeda(500);
+      selesai();
+      return true;
+    }
+    tampilAmati(st, selesai);
     let ada = false;
-    try { ada = await st.opsi.player.putar(l.anim); } catch (e) { ada = false; }
+    try { ada = await player.putar(l.anim); } catch (e) { ada = false; }
     selesai();
     return ada;
   }
 
   function langkahInfo(st, l) {
+    if (l.award) return tampilAward(st, l);
     const w = kerangka(st);
     w.appendChild(el("p", "misi-teks", l.info));
     const aksi = el("div", "misi-aksi");
@@ -388,6 +451,55 @@
     b.onclick = () => lanjut(st);
     aksi.appendChild(b);
     w.appendChild(aksi);
+  }
+
+  // Pop up layar penuh: penghargaan karena berhasil menemukan rumus di akhir misi
+  function tampilAward(st, l) {
+    const a = l.award;
+    // Lembar misi diciutkan di belakang pop up
+    const w = kerangka(st);
+    w.appendChild(el("p", "misi-teks", l.info));
+    st.sheet.classList.add("mini");
+    const root = st.opsi.root || document.body;
+    const ov = el("div", "misi-award");
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-label", a.judul);
+    ov.addEventListener("beforexrselect", (e) => e.preventDefault());
+    const konf = el("div", "misi-konfeti");
+    const warna = ["#fde047", "#22d3ee", "#a78bfa", "#fb7185", "#34d399", "#f59e0b"];
+    for (let k = 0; k < 36; k++) {
+      const c = el("i");
+      c.style.left = `${Math.round(Math.random() * 100)}%`;
+      c.style.background = warna[k % warna.length];
+      c.style.animationDelay = `${(Math.random() * 1.6).toFixed(2)}s`;
+      c.style.animationDuration = `${(2.4 + Math.random() * 1.8).toFixed(2)}s`;
+      c.style.transform = `rotate(${Math.round(Math.random() * 360)}deg)`;
+      konf.appendChild(c);
+    }
+    const kartu = el("div", "misi-award-kartu");
+    kartu.appendChild(el("div", "misi-award-piala", "🏆"));
+    kartu.appendChild(el("div", "misi-award-tag", "PENGHARGAAN"));
+    kartu.appendChild(el("div", "misi-award-judul", a.judul));
+    kartu.appendChild(el("div", "misi-award-bintang", "★ ★ ★"));
+    kartu.appendChild(el("div", "misi-award-rumus", a.rumus));
+    kartu.appendChild(el("p", "misi-award-teks", a.teks));
+    const aksi = el("div", "misi-award-aksi");
+    const tutupAward = () => ov.remove();
+    if (l.akhir && st.opsi.onPushRank) {
+      const pr = el("button", "misi-btn-utama", "⚔️ Ke Push Rank");
+      pr.type = "button";
+      pr.onclick = () => { tutupAward(); simpanTuntas(st.opsi.idx); const cb = st.opsi.onPushRank; tutup(); cb(); };
+      aksi.appendChild(pr);
+    }
+    const b = el("button", l.akhir && st.opsi.onPushRank ? "misi-btn-dua" : "misi-btn-utama", st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜");
+    b.type = "button";
+    b.onclick = () => { tutupAward(); lanjut(st); };
+    aksi.appendChild(b);
+    kartu.appendChild(aksi);
+    ov.append(konf, kartu);
+    root.appendChild(ov);
+    st.award = ov;
+    if (navigator.vibrate) { try { navigator.vibrate([40, 60, 40]); } catch (e) {} }
   }
 
   function langkahTanya(st, l) {
@@ -440,6 +552,13 @@
         cek.textContent = "Lanjut ➜";
         cek.onclick = () => lanjut(st);
         if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
+        // Bila langkah berikutnya memutar animasi, soal otomatis disembunyikan agar siswa fokus ke animasi
+        const berikut = st.misi.langkah[st.i + 1];
+        const adaAnimasi = berikut && (berikut.anim || (berikut.adegan && berikut.adegan !== l.adegan));
+        if (adaAnimasi) {
+          const idxSaatIni = st.i;
+          setTimeout(() => { if (st.hidup && st.i === idxSaatIni) lanjut(st); }, 1300);
+        }
         return;
       }
       if (h.status === "format") { pesan("info", "Jawabanmu belum lengkap. Pastikan tidak diawali atau diakhiri tanda × atau +."); return; }
@@ -496,6 +615,48 @@
     };
   }
 
+  // Pengendali animasi GLB untuk misi: berulang bebas saat eksplorasi, atau diputar per potongan
+  // (detik dari..sampai) lalu berhenti agar objek sesuai dengan soal. Host memanggil update(dt) tiap frame.
+  function kendaliMixer(getMixer) {
+    let mode = "bebas", dari = 0, sampai = 0, selesaiSeg = true, jedaUser = false, res = null;
+    const mx = () => getMixer();
+    function tuntaskan() { selesaiSeg = true; if (res) { const r = res; res = null; r(true); } }
+    const k = {
+      update(dt) {
+        const m = mx();
+        if (!m || jedaUser) return;
+        if (mode === "bebas") { m.update(dt); return; }
+        if (selesaiSeg) return;
+        if (m.time + dt >= sampai) { m.setTime(sampai); tuntaskan(); }
+        else m.update(dt);
+      },
+      bebas() { mode = "bebas"; jedaUser = false; tuntaskan(); const m = mx(); if (m) m.setTime(0); },
+      putarSegmen(d, s) {
+        mode = "segmen"; dari = d; sampai = s; jedaUser = false;
+        if (res) { const r = res; res = null; r(false); }
+        selesaiSeg = false;
+        const m = mx(); if (m) m.setTime(dari);
+        return new Promise((r) => { res = r; });
+      },
+      akhirSegmen() { if (mode === "segmen") { const m = mx(); if (m) m.setTime(sampai); jedaUser = false; tuntaskan(); } },
+      media: {
+        ulang() {
+          jedaUser = false;
+          const m = mx(); if (!m) return;
+          if (mode === "segmen") { selesaiSeg = false; m.setTime(dari); } else m.setTime(0);
+        },
+        setJeda(j) {
+          // ▶ setelah potongan selesai: putar ulang potongan itu
+          if (!j && mode === "segmen" && selesaiSeg) { k.media.ulang(); return; }
+          jedaUser = !!j;
+        },
+        dijeda: () => jedaUser || (mode === "segmen" && selesaiSeg)
+      },
+      mode: () => mode
+    };
+    return k;
+  }
+
   // Untuk <model-viewer>
   function pemutarModelViewer(viewer) {
     return {
@@ -514,7 +675,7 @@
   }
 
   window.Misi = {
-    DATA: MISI, MISI1_TANPA_LKPD, mulai, tutup, bacaTuntas, terbuka,
+    DATA: MISI, MISI1_TANPA_LKPD, mulai, tutup, bacaTuntas, terbuka, kendaliMixer,
     aktif: () => !!aktif,
     pemutarMixer, pemutarModelViewer,
     _uji: { kanonik, periksa, tokenDariTeks, nilaiAngka }

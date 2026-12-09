@@ -70,7 +70,7 @@
     body.misi-aktif .ar-bottom { display: none !important; }
     body.mode-misi #model-row { display: none; }
   </style>
-  <script src="./misi.js?v=8"></script>
+  <script src="./misi.js?v=9"></script>
   <script type="importmap">
     {
       "imports": {
@@ -423,16 +423,24 @@
     }
 
     // ---------------- Misi digital di Meja AR ----------------
+    // Pengendali animasi potongan untuk Misi 2-4 (lihat Misi.kendaliMixer di misi.js)
+    const kendaliMisi = Misi.kendaliMixer(() => mixer);
     function mulaiMisi() {
       const m1 = pakaiAdegan(activeIdx) && adeganM1;
+      if (!m1) kendaliMisi.bebas();
       Misi.mulai({
         idx: activeIdx,
         root: overlay,
         misi: m1 ? Misi.MISI1_TANPA_LKPD : undefined,
         player: m1
           ? { putar: () => Promise.resolve(false), adegan: (nama) => { setAnimJeda(false); return adeganM1.setTahap(nama); } }
-          : Misi.pemutarMixer(() => mixer, () => currentClips),
-        media: { ulang: ulangAnimasi, setJeda: setAnimJeda, dijeda: () => animJeda },
+          : {
+              putar: () => Promise.resolve(false),
+              putarSegmen: (dari, sampai) => kendaliMisi.putarSegmen(dari, sampai),
+              akhirSegmen: () => kendaliMisi.akhirSegmen(),
+              bebas: () => kendaliMisi.bebas()
+            },
+        media: m1 ? { ulang: ulangAnimasi, setJeda: setAnimJeda, dijeda: () => animJeda } : kendaliMisi.media,
         onSelesai: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onKeluar: () => { if (session) session.end(); else kembaliKeAplikasi(); },
         onPushRank: () => { tujuanKeluar = "./index.html?pushRank=1"; if (session) session.end(); else kembaliKeAplikasi(); }
@@ -514,7 +522,11 @@
 
     renderer.setAnimationLoop((t, frame) => {
       const dt = clock.getDelta();
-      if (mixer && !animJeda) mixer.update(dt);
+      if (mixer) {
+        // Misi 2-4: animasi per potongan sesuai soal; di luar misi berjalan biasa
+        if (Misi.aktif() && !pakaiAdegan(activeIdx)) kendaliMisi.update(dt);
+        else if (!animJeda) mixer.update(dt);
+      }
       if (adeganM1 && !animJeda) adeganM1.update(dt);
       if (frame && refSpace) {
         // 1) Cari permukaan datar (hanya bidang horizontal seperti meja/lantai)

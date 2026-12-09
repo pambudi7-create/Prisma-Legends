@@ -28,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=8"></script>
+  <script src="./misi.js?v=9"></script>
 
   <style>
     /* ===================================================================== */
@@ -5224,6 +5224,9 @@
       let aktif = null;   // { root, mixer, actions, clips } untuk misi 2-4
       let isi = null;     // objek yang sedang tampil di adegan
       let animJeda = false;
+      // Misi 2-4: animasi diputar per potongan sesuai soal (lihat Misi.kendaliMixer)
+      const kendali = Misi.kendaliMixer(() => aktif && aktif.mixer);
+      const pakaiAdegan = () => adegan && isi === adegan.group;
 
       let geserY = 0;
       function ukuran() {
@@ -5241,10 +5244,8 @@
         if (!jalan) return;
         requestAnimationFrame(loop);
         const dt = Math.min(0.05, jam.getDelta());
-        if (!animJeda) {
-          if (adegan && isi === adegan.group) adegan.update(dt);
-          if (aktif && isi === aktif.root) aktif.mixer.update(dt);
-        }
+        if (pakaiAdegan()) { if (!animJeda) adegan.update(dt); }
+        else if (aktif && isi === aktif.root) kendali.update(dt);
         const sheet = document.querySelector(".misi-sheet:not(.mini)");
         const tinggi = sheet ? sheet.getBoundingClientRect().height : 0;
         // Bagian layar yang tertutup lembar misi (0..0.65): objek digeser ke tengah sisa layar dan sedikit diperkecil
@@ -5265,23 +5266,22 @@
 
       const studio = {
         player: {
-          putar(nama) {
-            if (!aktif || isi !== aktif.root) return Promise.resolve(false);
-            return Misi.pemutarMixer(() => aktif.mixer, () => aktif.clips).putar(nama);
-          },
+          putar: () => Promise.resolve(false),
+          putarSegmen: (dari, sampai) => pakaiAdegan() ? Promise.resolve(false) : kendali.putarSegmen(dari, sampai),
+          akhirSegmen: () => { if (!pakaiAdegan()) kendali.akhirSegmen(); },
+          bebas: () => { if (!pakaiAdegan()) kendali.bebas(); },
           adegan(nama) {
             animJeda = false;
-            return adegan && isi === adegan.group ? adegan.setTahap(nama) : Promise.resolve();
+            return pakaiAdegan() ? adegan.setTahap(nama) : Promise.resolve();
           }
         },
         // Dipakai tombol kecil ⏮ dan ⏸/▶ di atas lembar misi
         media: {
           ulang() {
-            animJeda = false;
-            if (adegan && isi === adegan.group) adegan.ulang(); else ulangModel();
+            if (pakaiAdegan()) { animJeda = false; adegan.ulang(); } else kendali.media.ulang();
           },
-          setJeda(j) { animJeda = !!j; },
-          dijeda: () => animJeda
+          setJeda(j) { if (pakaiAdegan()) animJeda = !!j; else kendali.media.setJeda(j); },
+          dijeda: () => pakaiAdegan() ? animJeda : kendali.media.dijeda()
         },
         async pasang(idx) {
           let baru;
@@ -5293,6 +5293,7 @@
             aktif = await muatModel(idx);
             baru = aktif.root;
             ulangModel();
+            kendali.bebas();
           }
           if (isi && isi !== baru) scene.remove(isi);
           scene.add(baru);
