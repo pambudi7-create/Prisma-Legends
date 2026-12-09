@@ -24,6 +24,8 @@
     .btn-main:disabled { opacity: .5; }
     .btn-link { background: none; border: 0; color: #93c5fd; font-size: 14px; text-decoration: underline; padding: 6px; }
     #start-msg { font-size: 13px; color: #fca5a5; max-width: 420px; }
+    .btn-studio { width: 100%; max-width: 420px; border: 1.5px solid #60a5fa; border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 800; color: #e2e8f0; background: #1e293b; }
+    #btn-scan-studio { pointer-events: auto; margin-top: 4px; border: 1.5px solid #93c5fd; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 800; color: #fff; background: rgba(30, 58, 138, .92); }
 
     /* ---------- Overlay di dalam sesi AR (DOM Overlay) ---------- */
     #ar-overlay { position: fixed; inset: 0; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -99,7 +101,8 @@
       4. 🤏 Cubit = perbesar/perkecil • ☝️ Geser 1 jari = putar objek.
     </div>
     <button type="button" class="btn-main" id="btn-start" disabled>Memuat model 3D...</button>
-    <div id="start-msg"></div>
+    <div id="start-msg" aria-live="polite"></div>
+    <button type="button" class="btn-studio" id="btn-studio">🧊 Kerjakan di Studio 3D (tanpa kamera)</button>
     <button type="button" class="btn-link" onclick="kembaliKeAplikasi()">⬅ Kembali ke tampilan 3D di layar</button>
   </div>
 
@@ -116,6 +119,7 @@
         <div id="scan-text">Geser HP pelan ke kiri-kanan</div>
         <div id="scan-sub">HP miring ±45° ke arah meja, lalu geser (bukan diputar)</div>
       </div>
+      <button type="button" id="btn-scan-studio" class="hidden">🧊 Meja tak terdeteksi? Pindah ke Studio 3D</button>
     </div>
     <div class="ar-bottom">
       <div class="media-bar">
@@ -161,6 +165,26 @@
     };
 
     let activeIdx = Math.min(3, Math.max(0, parseInt(new URLSearchParams(location.search).get("m") || "0", 10) || 0));
+
+    // ---------------- Cadangan Studio 3D ----------------
+    // HP tanpa ARCore / kamera AR gagal dibuka / meja tak terdeteksi: lanjut di Studio 3D (index.html),
+    // sehingga misi tetap bisa dikerjakan. Pilihan "gagal" & "pilih" disimpan agar misi berikutnya
+    // langsung ke Studio 3D (bisa dicoba lagi dari daftar misi).
+    const PAKAI_STUDIO_KEY = "PRISMA_LEGENDS_PAKAI_STUDIO";
+    window.keStudio3D = (alasan, simpan) => {
+      if (simpan) { try { localStorage.setItem(PAKAI_STUDIO_KEY, simpan); } catch (e) {} }
+      const tujuan = MODE_MISI
+        ? `./index.html?studioMisi=${activeIdx}&alasan=${alasan}`
+        : `./index.html?meja=${activeIdx}`;
+      if (session) { tujuanKeluar = tujuan; session.end(); }
+      else location.href = tujuan;
+    };
+    if (!MODE_MISI) $("btn-studio").classList.add("hidden"); // di luar misi sudah ada tautan "Kembali ke tampilan 3D"
+    let timerCadangan = null;
+    function alihkanKeStudio(pesan, alasan, simpan) {
+      startMsg.textContent = pesan + (MODE_MISI ? " Kamu dialihkan ke Studio 3D dalam 4 detik..." : "");
+      if (MODE_MISI) { clearTimeout(timerCadangan); timerCadangan = setTimeout(() => keStudio3D(alasan, simpan), 4000); }
+    }
 
     // ---------------- Three.js dasar ----------------
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -308,8 +332,8 @@
       startBtn.textContent = "Memuat model 3D...";
       const supported = navigator.xr && await navigator.xr.isSessionSupported("immersive-ar").catch(() => false);
       if (!supported) {
-        startBtn.textContent = "AR tidak didukung di perangkat ini";
-        startMsg.textContent = "Mode ini butuh HP Android dengan Google Play Services for AR (ARCore) dan browser Chrome. Silakan pakai Mode Meja biasa.";
+        startBtn.textContent = "AR belum didukung di HP ini";
+        alihkanKeStudio("Meja AR butuh HP Android dengan Google Play Services for AR (ARCore) dan Chrome. Tidak apa-apa, objek yang sama bisa diamati di Studio 3D.", "tidak-didukung", "");
         return;
       }
       try {
@@ -346,6 +370,7 @@
       scanState = state;
       scanGuide.classList.toggle("hidden", state === "");
       scanGuide.classList.toggle("ketemu", state === "ketemu");
+      $("btn-scan-studio").classList.toggle("hidden", state !== "cari-lama");
       if (state === "cari") {
         $("scan-text").textContent = "Geser HP pelan ke kiri-kanan";
         $("scan-sub").textContent = "HP miring ±45° ke arah meja, lalu geser (bukan diputar)";
@@ -370,17 +395,29 @@
           domOverlay: { root: overlay }
         });
       } catch (e) {
-        startMsg.textContent = "Tidak bisa memulai AR: " + (e && e.message ? e.message : e);
+        console.warn("requestSession gagal", e);
+        session = null;
+        if (e && e.name === "NotAllowedError") {
+          alihkanKeStudio("📷 Izin kamera belum diberikan, jadi Meja AR belum bisa dibuka.", "izin-kamera", "");
+        } else {
+          alihkanKeStudio("Kamera AR belum bisa dibuka di HP ini (mungkin Google Play Services for AR belum terpasang).", "gagal", "gagal");
+        }
         return;
       }
-      await pasangModel(activeIdx);
-      overlay.classList.remove("hidden");
-      $("start-screen").classList.add("hidden");
-      renderer.domElement.style.display = "block";
-      await renderer.xr.setSession(session);
-      refSpace = renderer.xr.getReferenceSpace();
-      const viewerSpace = await session.requestReferenceSpace("viewer");
-      hitSource = await session.requestHitTestSource({ space: viewerSpace });
+      try {
+        await pasangModel(activeIdx);
+        overlay.classList.remove("hidden");
+        $("start-screen").classList.add("hidden");
+        renderer.domElement.style.display = "block";
+        await renderer.xr.setSession(session);
+        refSpace = renderer.xr.getReferenceSpace();
+        const viewerSpace = await session.requestReferenceSpace("viewer");
+        hitSource = await session.requestHitTestSource({ space: viewerSpace });
+      } catch (e) {
+        console.warn("Sesi AR gagal disiapkan", e);
+        keStudio3D("gagal", "gagal");
+        return;
+      }
       resetPenempatan();
       session.addEventListener("select", onSelect);
       session.addEventListener("end", onSessionEnd);
@@ -483,9 +520,11 @@
     }
 
     // Tombol overlay: cegah ketukan tombol ikut dianggap "taruh objek"
-    [ "btn-exit", "btn-replace", "btn-anim", "btn-playpause", "btn-hint", "btn-next" ].forEach((id) => {
+    [ "btn-exit", "btn-replace", "btn-anim", "btn-playpause", "btn-hint", "btn-next", "btn-scan-studio" ].forEach((id) => {
       $(id).addEventListener("beforexrselect", (e) => e.preventDefault());
     });
+    $("btn-scan-studio").addEventListener("click", () => keStudio3D("meja", ""));
+    $("btn-studio").addEventListener("click", () => { clearTimeout(timerCadangan); keStudio3D("pilih", MODE_MISI ? "pilih" : ""); });
     $("btn-exit").addEventListener("click", () => session && session.end());
     $("btn-replace").addEventListener("click", resetPenempatan);
     $("btn-anim").addEventListener("click", ulangAnimasi);
