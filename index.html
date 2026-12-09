@@ -28,7 +28,7 @@
 
   <!-- Google Model-Viewer untuk Mode Meja 360° & Deteksi Bidang Datar (ARCore/WebXR) -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script src="./misi.js?v=10"></script>
+  <script src="./misi.js?v=11"></script>
 
   <style>
     /* ===================================================================== */
@@ -5139,6 +5139,7 @@
         player: studioM1.player,
         media: studioM1.media
       }, MISI_CALLBACK, {
+        onLanjutMisi: (n) => mulaiStudioMisi(n),
         onSelesai: () => keluarStudioMisi1(false),
         onKeluar: () => {},
         onPushRank: () => { keluarStudioMisi1(true); bukaFormPushRank(); }

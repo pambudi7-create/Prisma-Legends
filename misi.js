@@ -271,6 +271,7 @@
    *   player: { putar(namaKlip) => Promise<boolean> }  true bila klip ada dan selesai diputar
    *   onSelesai(idx): dipanggil saat misi tuntas
    *   onKeluar(): dipanggil saat siswa menutup misi
+   *   onLanjutMisi(idxBerikut): opsional; bila ada, pop up penghargaan menawarkan tombol langsung lanjut ke misi berikutnya
    *   onPushRank(): dipanggil dari tombol di akhir Misi 4
    *   media: { ulang(), setJeda(jeda:boolean), dijeda() => boolean }  opsional; bila ada, tombol kecil
    *          ⏮ dan ⏸/▶ tampil tepat di atas lembar misi dan ikut naik-turun bersamanya
@@ -493,7 +494,16 @@
       pr.onclick = () => { tutupAward(); simpanTuntas(st.opsi.idx); const cb = st.opsi.onPushRank; tutup(); cb(); };
       aksi.appendChild(pr);
     }
-    const b = el("button", l.akhir && st.opsi.onPushRank ? "misi-btn-dua" : "misi-btn-utama", st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜");
+    const berikut = st.opsi.idx + 1;
+    const adaBerikut = !l.akhir && st.opsi.onLanjutMisi && berikut < MISI.length;
+    if (adaBerikut) {
+      const nx = el("button", "misi-btn-utama", `Lanjut ke Misi ${berikut + 1} ➜`);
+      nx.type = "button";
+      nx.onclick = () => { tutupAward(); simpanTuntas(st.opsi.idx); const cb = st.opsi.onLanjutMisi; tutup(); cb(berikut); };
+      aksi.appendChild(nx);
+    }
+    const b = el("button", (l.akhir && st.opsi.onPushRank) || adaBerikut ? "misi-btn-dua" : "misi-btn-utama",
+      adaBerikut ? "Peta Misi" : (st.i === st.misi.langkah.length - 1 ? "Selesai ✓" : "Lanjut ➜"));
     b.type = "button";
     b.onclick = () => { tutupAward(); lanjut(st); };
     aksi.appendChild(b);
