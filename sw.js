@@ -1,10 +1,10 @@
-const CACHE_NAME = "prisma-legends-v4.5";
+const CACHE_NAME = "prisma-legends-v4.6";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./meja-stabil.html",
-  "./misi.js?v=11",
+  "./misi.js?v=12",
   "./adegan-misi1.js?v=5",
   "./models/alas.glb?v=1",
   "./models/m1_kubus.glb?v=3",
