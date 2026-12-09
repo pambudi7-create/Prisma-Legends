@@ -116,15 +116,15 @@
         info: "<b>Eksplorasi bebas.</b> Putar, perbesar, dan amati kubus ini beserta animasinya. Panjang, lebar, dan tingginya masing-masing <b>1 satuan</b>. Kubus seperti ini disebut <b>kubus satuan</b>. Tombol kecil di atas kotak ini: <b>⏮</b> mengulang animasi dari awal, <b>⏸</b> menjeda, dan <b>▶</b> memutarnya lagi. Kalau sudah puas mengamati, mulai misinya.",
         labelLanjut: "Mulai Misi ➜" },
       { adegan: "satu", ulang: true,
-        tanya: "<b>Pertanyaan 1 dari 3.</b> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
+        tanya: "<span class=\"misi-no\">1/3</span> Kubus satuan ini rusuknya 1 satuan. Berapa <b>volumenya</b>? (dalam satuan volume)",
         terima: ["1"], cukupNilai: true, tombol: ANGKA,
         benarTeks: "✅ Tepat! Volume 1 kubus satuan = <b>1 satuan volume</b>." },
       { adegan: "dua", ulang: true,
-        tanya: "<b>Pertanyaan 2 dari 3.</b> Sekarang ada <b>2 kubus satuan</b>. Berapa volumenya?",
+        tanya: "<span class=\"misi-no\">2/3</span> Sekarang ada <b>2 kubus satuan</b>. Berapa volumenya?",
         terima: ["2"], cukupNilai: true, tombol: ANGKA,
         benarTeks: "✅ Tepat! 2 kubus satuan = <b>2 satuan volume</b>." },
       { adegan: "delapan", ulang: true,
-        tanya: "<b>Pertanyaan 3 dari 3.</b> <b>8 kubus satuan</b> disusun menjadi 1 kubus besar. Berapa volume kubus besar ini?",
+        tanya: "<span class=\"misi-no\">3/3</span> Berapa volume <b>kubus besar</b> ini dalam satuan volume?",
         terima: ["8"], cukupNilai: true, tombol: ANGKA,
         benarTeks: "✅ Tepat! Kubus besar ini volumenya <b>8 satuan volume</b>." },
       { adegan: "delapan",
@@ -202,6 +202,7 @@
   .misi-bar>i{display:block;height:100%;background:var(--accent,#22d3ee);transition:width .3s}
   .misi-teks{font-size:14.5px;line-height:1.5;margin:0 0 10px}
   .misi-teks b{color:var(--gold-text,#22d3ee)}
+  .misi-no{display:inline-block;font-size:10.5px;font-weight:800;line-height:1;padding:3px 7px;margin-right:6px;border-radius:999px;vertical-align:2px;letter-spacing:.5px;color:var(--muted,#94a3b8);border:1px solid currentColor;opacity:.85}
   .misi-layar{min-height:40px;border:1px solid var(--border,#263c7c);border-radius:12px;background:var(--surface,#0e1a3f);padding:6px 12px;
     font-size:19px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
   .misi-layar.kosong{color:var(--muted,#9fb3e0);font-size:13px;font-weight:700}
