@@ -112,6 +112,8 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* Matikan tarik-untuk-memuat-ulang (pull-to-refresh) browser: geser ke bawah tidak lagi me-refresh aplikasi */
+    html, body { overscroll-behavior-y: none; }
 
     body {
       margin: 0; padding: 0;
@@ -4210,7 +4212,7 @@
         ar-scale="auto"
         ar-placement="floor"
         camera-controls
-        touch-action="pan-y"
+        touch-action="none"
         autoplay
         shadow-intensity="1"
         exposure="1.12"
@@ -5000,7 +5002,7 @@
         alert("HP Anda tidak mendukung fitur Taruh di Meja. Kamu tetap bisa mengamati objek 3D di layar ini: geser untuk memutar, cubit untuk memperbesar, dan tekan 'Samping'.");
         return;
       }
-      location.href = `./meja-stabil.html?m=${activeArModelIndex}`;
+      tandaiPergiKeMeja(); location.href = `./meja-stabil.html?m=${activeArModelIndex}`;
     }
 
     // Kembali dari AR meja (index.html?meja=N): langsung tampilkan tampilan 3D layar untuk model yang sama
@@ -5008,7 +5010,8 @@
       const params = new URLSearchParams(location.search);
       if (!params.has("meja")) return;
       const idx = Math.min(3, Math.max(0, parseInt(params.get("meja"), 10) || 0));
-      history.replaceState(null, "", location.pathname);
+      window.plMulaiDiMeja = true; // agar pengendali beranda di bawah tidak menimpa Studio 3D
+      history.replaceState(history.state, "", location.pathname);
       document.getElementById("screen-home").classList.add("hidden");
       document.getElementById("screen-table-ar").classList.remove("hidden");
       pilihModelMeja(idx);
@@ -5203,7 +5206,7 @@
     }
     document.addEventListener("DOMContentLoaded", () => {
       const p = new URLSearchParams(location.search);
-      if (!p.has("meja") && !p.has("daftarMisi") && !p.has("pushRank")) pindahTab("beranda");
+      if (!window.plMulaiDiMeja && !p.has("meja") && !p.has("daftarMisi") && !p.has("pushRank")) pindahTab("beranda");
     });
 
     // =========================================================================
@@ -5461,7 +5464,7 @@
         return;
       }
       if (await cekDukunganMeja()) {
-        location.href = `./meja-stabil.html?m=${idx}&misi=1`;
+        tandaiPergiKeMeja(); location.href = `./meja-stabil.html?m=${idx}&misi=1`;
         return;
       }
       mulaiStudioMisi(idx);
@@ -5495,10 +5498,10 @@
     document.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(location.search);
       if (params.has("daftarMisi")) {
-        history.replaceState(null, "", location.pathname);
+        history.replaceState(history.state, "", location.pathname);
         bukaDaftarMisi();
       } else if (params.has("pushRank")) {
-        history.replaceState(null, "", location.pathname);
+        history.replaceState(history.state, "", location.pathname);
         bukaFormPushRank();
       }
     });
@@ -6574,6 +6577,87 @@
         btn.innerText = "💾 Simpan Soal ke Spreadsheet";
       }
     }
+
+    // =========================================================================
+    // TOMBOL KEMBALI (BACK) HP: TUTUP SATU TINGKAT, BUKAN LANGSUNG KELUAR
+    // =========================================================================
+    // Satu entri riwayat "jebakan" dipasang setelah siswa menyentuh layar. Tombol Back HP
+    // memakai entri itu (popstate), lalu aplikasi menutup layar/pop up yang terbuka satu tingkat.
+    // Di beranda: Back pertama hanya memberi peringatan, Back kedua baru keluar.
+    // Entri dipasang saat ada sentuhan/ketukan agar tidak dilewati Chrome (intervensi riwayat).
+    const PL_JEBAKAN = "plKembali";
+    const plAdaJebakan = () => !!(history.state && history.state[PL_JEBAKAN]);
+    function plPasangJebakan() {
+      if (plAdaJebakan()) return;
+      try { history.pushState({ [PL_JEBAKAN]: 1 }, "", location.href); } catch (e) {}
+    }
+    ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, plPasangJebakan, { capture: true, passive: true }));
+
+    const plTampil = (id) => { const el = document.getElementById(id); return !!el && !el.classList.contains("hidden"); };
+
+    // Mengembalikan true bila Back sudah ditangani (tetap di aplikasi)
+    function tanganiTombolKembali() {
+      if (plTampil("screen-projector")) { tutupModeProyektor(); return true; }
+      if (plTampil("rankup-splash-modal")) { tutupModalRankUp(); return true; }
+      if (plTampil("kunci-popup")) { tutupPopupKunci(); return true; }
+      if (plTampil("modal-info")) { tutupModalInfo(); return true; }
+      if (plTampil("screen-ar")) { tutupModeAR(); if (!document.querySelector(".pl-tab:not(.hidden), #screen-misi:not(.hidden), #screen-table-ar:not(.hidden)")) pindahTab("beranda"); return true; }
+      if (plTampil("screen-studio-m1")) { keluarStudioMisi1(false); return true; }
+      if (plTampil("screen-table-ar")) { kembaliDariStudio(); return true; }
+      if (plTampil("screen-exam")) {
+        if (plTampil("submitted-notice-banner")) kembaliKeKartuHasil(); else konfirmasiKeluarKuis();
+        return true;
+      }
+      if (plTampil("screen-review")) { kembaliKeUjian(); return true; }
+      if (plTampil("screen-result") || plTampil("screen-login") || plTampil("screen-misi")) { kembaliKeBeranda(); return true; }
+      if (!plTampil("screen-home")) { pindahTab("beranda"); return true; }
+      return false;
+    }
+
+    window.addEventListener("popstate", () => {
+      if (plAdaJebakan()) return; // maju (forward) ke entri jebakan: abaikan
+      // Selain beranda: pasang jebakan lagi dulu (confirm() kuis bisa menahan), lalu tutup satu tingkat
+      if (!plTampil("screen-home") || document.querySelector("#modal-info:not(.hidden), #rankup-splash-modal:not(.hidden), #kunci-popup:not(.hidden), #screen-projector:not(.hidden), #screen-table-ar:not(.hidden), #screen-ar:not(.hidden), #screen-studio-m1:not(.hidden)")) {
+        plPasangJebakan();
+        tanganiTombolKembali();
+        return;
+      }
+      // Beranda: jangan pasang jebakan, Back berikutnya keluar. Sentuhan apa pun memasangnya lagi.
+      tampilInfoSingkat("Tekan tombol Kembali sekali lagi untuk keluar dari Prisma Legends.");
+    });
+
+    // ---------- Pulang dari Meja AR (meja-stabil.html) lewat history.back() ----------
+    // Agar riwayat tidak menumpuk (index → meja → index → ...), meja-stabil kembali dengan history.back()
+    // dan menitipkan tujuan (daftarMisi / meja=N / pushRank) di sessionStorage.
+    const PL_KEMBALI_KEY = "PL_TUJUAN_KEMBALI";
+    function tandaiPergiKeMeja() {
+      plPasangJebakan();
+      try { sessionStorage.setItem("PL_DARI_INDEX", "1"); sessionStorage.removeItem(PL_KEMBALI_KEY); } catch (e) {}
+    }
+    function plAmbilTujuanKembali() {
+      let q = null;
+      try { q = sessionStorage.getItem(PL_KEMBALI_KEY); sessionStorage.removeItem(PL_KEMBALI_KEY); } catch (e) {}
+      return q;
+    }
+    // Muat baru: ubah tujuan jadi parameter URL agar ditangani pengendali ?meja / ?daftarMisi / ?pushRank yang sudah ada
+    (() => {
+      const q = plAmbilTujuanKembali();
+      if (q && !location.search) history.replaceState(history.state, "", location.pathname + "?" + q);
+    })();
+    // Dipulihkan dari back/forward cache: tidak ada DOMContentLoaded, jadi arahkan langsung
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      const q = plAmbilTujuanKembali();
+      if (!q) return;
+      const p = new URLSearchParams(q);
+      if (p.has("daftarMisi")) bukaDaftarMisi();
+      else if (p.has("pushRank")) bukaFormPushRank();
+      else if (p.has("meja")) {
+        sembunyikanSemuaLayar();
+        document.getElementById("screen-table-ar").classList.remove("hidden");
+        pilihModelMeja(Math.min(3, Math.max(0, parseInt(p.get("meja"), 10) || 0)));
+      }
+    });
   </script>
 </body>
 </html>
